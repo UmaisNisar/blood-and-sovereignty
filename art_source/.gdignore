@@ -1,0 +1,2 @@
+# Godot skips this folder. Art source files (.aseprite, layered files) live here;
+# only exported, final PNGs go under res://assets/.

@@ -1,0 +1,20 @@
+# Godot 4 cache and generated files
+.godot/
+/android/
+
+# Exported builds
+/builds/
+
+# GdUnit4 test reports
+/reports/
+
+# Machine-specific notes for Claude Code (paths, GPU indices)
+CLAUDE.local.md
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

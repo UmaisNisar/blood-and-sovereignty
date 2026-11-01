@@ -1,0 +1,14 @@
+# Normalise text line endings (Godot's default)
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.aseprite binary
+*.ase binary
+*.psd binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
