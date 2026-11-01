@@ -17,8 +17,8 @@ Version 0.1, 2026-11-01. Status: draft for owner review.
   gothic action-adventure first. Political features are delivered through Adrian's perspective (places,
   people, reports, missions), never as spreadsheet-style management.
 
-Estimates are deliberately not given. They depend on team size and the art source (Q-22, Q-23), which
-are still open. Add them once those are known.
+Estimates are deliberately not given. The developer is solo and the art budget is $0 (Q-22, Q-23), but
+the release date is still open. Add estimates once the M3 outcome is known.
 
 ---
 
@@ -63,14 +63,54 @@ are still open. Add them once those are known.
 - **Needs:** nothing.
 
 ### M3: Art direction test and asset pipeline decision (can run alongside M4–M8)
-- **Goal:** lock the look before any production art is made or bought.
-- **Includes:** a single test scene at final quality: one street corner and one interior, Adrian's sprite
-  (idle and walk in four directions), one NPC, one portrait, night ambience, candlelight, rain and fog.
-  Validate the palette, resolution, sprite size and outline rules from the Art Bible on real pixels.
-- **Done when:** the owner approves the test scene; the Art Bible is updated from "proposed" to
-  "established" wherever the test confirmed it; the asset source and pipeline are decided and recorded.
-- **Needs:** **Q-05** (era), **Q-26** (regional flavour), **Q-22** (art source and AI policy), **Q-23**
-  (budget, commercial release).
+- **Status:** **planning complete (2026-11-01); ready to start** once the owner approves the first
+  implementation task. The detailed plan, with a measurable definition of done, is in
+  `.claude/plans/m3-art-direction.md`.
+- **Goal:** a repeatable, **$0** art pipeline, and an honest answer on how far it can carry the Art
+  Bible's look. It never blocks technical development: where the pipeline fails, use greybox or
+  labelled placeholders.
+- **Pipeline (decided, Q-22):**
+  - AI-assisted: generated references are converted into pixel art, cleaned up and animated by hand in
+    Pixelorama or LibreSprite, checked automatically, and approved individually.
+  - Reference images come from ChatGPT's built-in image generation; no other services or
+    subscriptions.
+  - Each asset records its actual production method (generative AI, AI-assisted, procedural,
+    human-made); uncertain Steam cases are flagged for review.
+  - Free, commercially usable third-party assets where they fit.
+  - A provenance ledger; Steam disclosure of shipped AI content; unapproved assets excluded from
+    release (Art Bible §10, §11).
+- **Includes:**
+  - **Minimal tooling first:** palette files, the conversion script, and a first asset checker with
+    tests.
+  - **Experiment E1**, static references first:
+    - **E1a:** a ChatGPT reference sheet for Adrian (front, side and back). Front and side are
+      converted to 32×32 and cleaned up. Checks: proportions and silhouette, front and side
+      consistency, palette and outline consistency, readability in the M2 trial room, and cleanup
+      time.
+    - **E1b** (only if E1a passes): two walk keyframes, to estimate four-direction animation
+      feasibility and cost. No full walk cycle in E1.
+  - **Environment path:** an AI-assisted tile test (E2) alongside time-boxed free-asset research; then
+    one cohesive approach, or greybox.
+  - **Full tooling:** the remaining checks, plus a ledger check that fails a release-mode run on
+    placeholders or unapproved AI-assisted assets.
+  - **The test scene:**
+    - a Gravenholm street corner at night, and one candlelit interior;
+    - Adrian idle and walking in four directions, plus a portrait;
+    - rain, fog, and the **Enhanced Senses** effect (the world dims; clues turn crimson).
+  - Deferred: the NPC and the attack-swing presentation test. No combat or animation-system work.
+- **Done when:**
+  - the owner approves the test scene;
+  - every asset has a ledger row; every asset made for the project has a provenance entry with its
+    production method and an individual approval status;
+  - one outcome is recorded:
+    - **A:** the standards are established and a style spec sheet is written, including the prompt
+      template;
+    - **B:** placeholders, with a limitations report;
+    - **Mixed:** some of each.
+- **Needs:** nothing blocking; Q-05 and Q-26 were decided on 2026-11-01.
+  - Before E1a's first image, the owner turns off ChatGPT's "Improve the model for everyone" setting
+    and confirms the live terms.
+  - D12 (licence tolerance) is needed only if third-party assets are used.
 
 ### M4: Player movement and world foundation
 - **Includes:** the persistent `Main` scene; the location template; `SceneRouter` with fades, spawn
@@ -206,7 +246,9 @@ are still open. Add them once those are known.
   working in an exported Windows build, not just in the editor.
 - **Needs:** Q-02 if the prologue is included; Q-24 and Q-25 (audio, voice); Q-37 (content rating);
   everything from M3–M11; Q-50 **for Sable's economic operator only** (the slice's key figure is fully
-  developed first). The slice must include at least one meaningful combat encounter (Q-44).
+  developed first). **Production art:** if M3 ended with placeholders (outcome B), decide before M12
+  whether the slice is built at placeholder quality or production art is sourced first. The art budget
+  is $0 unless the owner approves spending. The slice must include at least one meaningful combat encounter (Q-44).
 
 ### M13: Slice review and scope gate
 - **Includes:** playtests with at least 3–5 people; time how long the slice took to build; compare with
@@ -246,8 +288,18 @@ Full audio pass; options menu (text speed, rebinding, screen shake, volume); per
 low-end Windows machine; credits generated from the licence ledger.
 
 ### M19: Release preparation
-Windows export pipeline; save compatibility check between versions; store page assets; any platform
-integration (for example Steam) only if Q-23 confirms a commercial release.
+Windows export pipeline; save compatibility check between versions; store page assets (Q-52 decides
+whether AI-generated images may be used); any platform integration (for example Steam) only if Q-23
+confirms a commercial release.
+
+Release builds:
+- **Include only `release-approved` assets.** Placeholders, and any asset made for the project that has
+  not been individually approved (whatever its production method), are excluded. The ledger check runs
+  in release mode.
+- **Steam Content Survey:**
+  1. Re-check Valve's current rules and each generation service's terms.
+  2. Resolve every case in `assets/PROVENANCE.md` flagged `uncertain: review`.
+  3. Disclose all shipped Pre-Generated AI content.
 
 ---
 
@@ -255,9 +307,10 @@ integration (for example Steam) only if Q-23 confirms a commercial release.
 
 | Decide by | Questions |
 |---|---|
-| **Before M3** (soon) | Q-04, Q-05, Q-22, Q-23, Q-26 |
+| **Before M3** | None outstanding (Q-05, Q-22 and Q-26 decided, Q-23 partly decided, 2026-11-01) |
 | Before M4–M8 | Q-09, Q-19, Q-20, Q-27 |
 | Before M9–M10 | Q-16, Q-18, Q-21 |
 | Before M11 | None outstanding (Q-41 to Q-48 and Q-51 were decided on 2026-11-01) |
-| Before M12 | Q-24, Q-25, Q-37, Q-50 for Sable's economic operator (and Q-02 if the prologue is in the slice) |
+| Before M12 | Q-04 (narrative), Q-24, Q-25, Q-37, Q-50 for Sable's economic operator (and Q-02 if the prologue is in the slice) |
 | Before M14–M17 | The remaining story questions, including Q-01, Q-14 and the rest of Q-50 |
+| Before M19 | Q-52 (AI-generated images in store pages and marketing) |

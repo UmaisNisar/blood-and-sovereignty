@@ -3,7 +3,7 @@
 Version 0.1, 2026-11-01. Status: draft for owner review.
 
 Tags: `[ESTABLISHED]` = from the owner's brief. `[PROPOSED]` = a starting standard, to be **validated in
-the M3 art test** before any production art is made or bought. `[OPEN Q-xx]` = see
+the M3 art test** before any production art is made or acquired. `[OPEN Q-xx]` = see
 [GDD §17](GAME_DESIGN_DOCUMENT.md#17-open-questions).
 
 > **Nothing visual has been made yet.** No placeholder art has been generated and no assets have been
@@ -35,12 +35,29 @@ Three rules follow from that sentence:
 3. **Dark, not black.** The darkest colour is a deep navy, never pure black, and the important things
    (player, NPCs, interactables, enemies) always stand out from the background in brightness (§4.3).
 
-`[OPEN Q-05, Q-26]` The era and regional flavour change architecture, clothing and props. The art test
-cannot start until they are answered. The proposal is about the 1890s.
+`[ESTABLISHED]` (owner, 2026-11-01; Q-05, Q-26) **The 1890s**, and **Gravenholm is a fictional northern
+European port city** with period-inspired gothic architecture rather than strict historical
+reconstruction. Architecture, clothing and props follow from this: gas lamps and candles, brick and
+timber, canals and docks.
 
 **Expectation check:** Eastward's environments are among the most labour-intensive in the genre. We aim
 for its *atmosphere*, achieved through lighting, weather and a few hero props per room, not its density
 of hand-placed detail. Agree on this before budgeting art.
+
+**Visual references** `[ESTABLISHED]` (owner, 2026-11-01), as broad guides, never as looks to copy:
+- **Stardew Valley** for readability.
+- **Eastward** for environmental detail and atmospheric lighting.
+- **Children of Morta** for character animation and combat presentation.
+
+`[PROPOSED]` What to take from each, and what not to:
+
+| Reference | Take | Do not take |
+|---|---|---|
+| Stardew Valley | Obvious walkable space, characters separated from the ground by value, clear silhouettes on a 16 px grid | Its bright, warm palette (we are cold by default) |
+| Eastward | Lived-in rooms through hero props and clustered clutter; warm light against cool shadow | Its density of hand-placed detail |
+| Children of Morta | Weight, anticipation and follow-through; hit-flash, shake and effect timing; readable wind-ups | Its frame counts and animation density (far beyond the §7 budget) |
+
+Reference images are never traced, and never stored in the repository or the build.
 
 ---
 
@@ -131,11 +148,30 @@ apart, which also matters for colour-blind players.
 - Interactables get a subtle highlight (a one-pixel glint or a warm edge) so they can be found without
   Enhanced Senses. Enhanced Senses adds clarity; it is never the only way to find required items.
 
-### 4.4 Using bought or free assets
+### 4.4 Using free assets
 `[ESTABLISHED]` No random combinations of incompatible packs.
-`[PROPOSED]` Any third-party pack must pass the §12 checklist on a sample **before** purchase or import,
-and it is remapped to the master palette. Prefer one artist or one pack family per category (characters,
-tilesets, UI).
+
+`[ESTABLISHED]` (owner, 2026-11-01):
+- **The art budget is $0.** No paid packs, commissions, paid tools, subscriptions or services.
+  External assets must be free and licensed for commercial use. The other source is art made
+  in-house: by the owner, or through the AI-assisted workflow (§10, §11).
+- Licences are verified **per asset** on the asset's own page, never assumed from the platform (Kenney,
+  OpenGameArt, itch.io and others). CC0 and similarly permissive licences are preferred.
+- Assets stay visually cohesive: unrelated sets are never combined just to fill gaps. Any candidate must
+  pass this Art Bible's palette, readability, grid, lighting and consistency requirements.
+- **The art direction is not forced.** If no free set meets these requirements, the game uses greybox or
+  clearly labelled placeholders, and production art is revisited later without blocking technical work.
+
+`[PROPOSED]` How:
+- Candidates are screened from their public pages first (licence, provenance, grid, perspective,
+  coverage, cohesion).
+- With the owner's approval, the shortlist is downloaded and checked in-engine against the §12
+  checklist.
+- Whether a set is remapped onto the master palette, or its palette becomes the base of the master
+  palette, is decided in M3 after that evaluation (§3).
+- Prefer one author or one family of sets per category (characters, tilesets, UI).
+- **Placeholders** are original, made with free tools, kept under `assets/placeholder/`, flagged in the
+  ledger, never presented as production art, and excluded from release builds.
 
 ---
 
@@ -159,6 +195,10 @@ tilesets, UI).
 
 ### 5.3 Portraits `[PROPOSED]`
 - **64 × 64 px**, bust framing, same palette, slightly more detail than sprites.
+- The M3 art test wants **one** Adrian portrait (one expression). It is the best fit for the AI-assisted
+  workflow (§11): one larger image with no animation. Otherwise it uses a suitable free asset, or a
+  clearly labelled placeholder. The rest of the budget below waits until
+  production art is settled.
 - Expression budget:
 
   | Character tier | Expressions |
@@ -265,6 +305,13 @@ tilesets, UI).
 - **Avoid:** bloom, blur, chromatic aberration, and film grain. They smear pixels and make the image
   muddy, which the brief explicitly rules out.
 - Any full-screen shader must keep the master palette readable. Check it with the §4.3 greyscale test.
+- **Enhanced Senses** (the M3 supernatural-effect test, decided by the owner 2026-11-01): the world dims
+  and relevant clues get a **crimson** treatment, consistent with "red is a signal" (§1). `[PROPOSED]`
+  approach:
+  - the world desaturates and darkens toward the Night ramp through a canvas shader;
+  - clues get a crimson rim or glint, a slow pulse, and a few particles drawn at 1×;
+  - no bloom or blur;
+  - the player and every interactable must still pass the greyscale test while it is active.
 
 ---
 
@@ -287,56 +334,176 @@ tilesets, UI).
 
 ## 10. Asset licensing requirements
 
-`[PROPOSED]` These rules assume a commercial release (`[OPEN Q-23]`). If the game will never be sold,
-some can be relaxed, but following them anyway keeps that option open.
+`[ESTABLISHED]` (owner, 2026-11-01): a commercial Steam release remains a possible goal, so **every
+external asset must have a licence that permits commercial use** and the modifications we make. The
+art, tool and asset budget is **$0** (§4.4). The licence is checked on each asset's own page; platforms and authors mix
+licences.
 
 ### Allowed
-- **CC0 / public domain.**
-- **CC-BY 3.0 or 4.0**: credit in the in-game credits and the ledger.
-- **Commercial licences** that explicitly allow use in commercial games **and** modification (palette
-  remapping counts as modification). Keep a copy of the licence text or purchase receipt.
-- **Commissioned work** with a written agreement covering commercial use and modification.
+- **CC0 / public domain** (preferred).
+- **CC-BY 3.0 or 4.0** and **OGA-BY**: credit in the in-game credits and the ledger.
 - **Fonts under OFL** (credit them; the font cannot be sold on its own).
+- Custom free licences (common on itch.io), **only if** the text explicitly allows commercial use and
+  modification in a game. Archive a copy of the text.
 
-### Check before use
-- **CC-BY-SA**: share-alike applies to the modified asset. Usually workable for art, but decide each case
-  deliberately.
-- Packs with "per-project" or "per-seat" terms: confirm they cover this project and the team.
+### Check before use `[PROPOSED]` (owner decision D12 in the M3 plan)
+- **CC-BY-SA**: modified art stays under the same licence. Decide each case deliberately.
+- Packs with "per-project" or "per-seat" terms: confirm they cover this project.
+
+### Not used while the budget is $0
+- Paid licences, asset services and commissioned work. Any of them needs the owner's explicit approval
+  first. If that happens, commissions need a written agreement covering commercial use and modification
+  (perpetual, worldwide), credit terms, and disclosure of any generative AI used.
 
 ### Not allowed
 - NC (non-commercial) or ND (no-derivatives) licences. ND blocks palette remapping.
 - "Free for personal use" with no commercial terms.
 - No licence stated, or a licence that cannot be verified.
+- GPL-only art `[PROPOSED]`: how it applies to a commercial game is unclear, so it is avoided.
 - Anything ripped from games, films or other media, or fan art of other IP.
-- **AI-generated assets, until the owner decides a policy** `[OPEN Q-22]`. If they are allowed later,
-  Steam requires disclosure of AI-generated content, and their copyright status needs checking.
+- AI-generated assets in a release build **before individual review and approval** (policy below).
+- AI-generated images in player-facing marketing or store pages, until `[OPEN Q-52]` is decided.
+- `[PROPOSED]` Third-party asset packs that are AI-generated, or whose provenance cannot be confirmed:
+  their prompts, references and service terms cannot be checked.
+
+### AI-generated artwork: current project policy
+`[ESTABLISHED]` (owner, 2026-11-01). This replaces the brainstorming-only policy recorded earlier the
+same day.
+
+- **AI-generated artwork may become final game assets.** Image generation may be used to explore and
+  develop Gravenholm's visual identity and to make character, environment, prop, portrait and effect
+  concepts. Approved generated images are turned into game assets through the conversion workflow in
+  §11, never used as they come out of the generator.
+- **Every AI-assisted asset stays out of the release until it has been individually reviewed and
+  approved** by the owner. Its status is recorded in `assets/ASSET_LICENSES.md`.
+- **No unauthorised references.** Never use copyrighted game characters, existing game sprites or
+  another artist's artwork as direct generation references without permission. `[PROPOSED]` This also
+  means no prompts that name a living artist or a specific game's style. Only the project's own
+  approved images are reused as references.
+- **Provenance ledger:** `assets/PROVENANCE.md` covers every asset made for the project. Per asset it
+  records:
+  - the **actual production method** (below);
+  - the tool or code, and who wrote the code;
+  - the creation date;
+  - the prompt and reference inputs;
+  - the manual modifications, with who made them and the time spent;
+  - the Steam classification;
+  - the final approval.
+- **Service terms:** review the terms of each image-generation service before its first use. That
+  covers commercial use of outputs, ownership or licence of outputs, free-tier limits, whether outputs
+  are public, and use of inputs for training. Record the result, and re-check before release. The
+  budget stays $0, so no paid tiers or subscriptions.
+- **Tool (owner decision, 2026-11-01):** reference images come from **ChatGPT's built-in image
+  generation**. No other image services are signed up for, and no subscriptions are bought. Generated
+  references are never assumed to be production-ready pixel art. Claude Code owns the conversion
+  pipeline, image processing, palette validation, asset integration and documentation.
+- **Data controls (owner decision, 2026-11-01):** the owner turns off "Improve the model for everyone"
+  (ChatGPT Settings → Data Controls) before generating any project reference. The live terms are
+  confirmed before the first generation (M3 experiment E1a).
+- **Copyright:** never claim that AI-generated artwork automatically has enforceable copyright. The US
+  Copyright Office's January 2025 report (*Copyright and Artificial Intelligence, Part 2:
+  Copyrightability*) says purely AI-generated material is not protectable, while human selection,
+  arrangement and modification can be. **Record human modifications and original creative
+  contributions** for every AI-assisted asset. This is not legal advice.
+- **Steam disclosure:**
+  - Valve's Content Survey defines **Pre-Generated** AI content as "any kind of content that ships with
+    your game and is consumed by players that is created with the help of AI tools during development"
+    (checked 2026-11-01 at https://partner.steamgames.com/doc/gettingstarted/contentsurvey).
+  - **Pre-generated AI content shipped with the game must be disclosed.** The provenance ledger is the
+    source for that answer.
+  - **AI-assisted programming is not AI-generated player-facing content.** Valve's page says that
+    efficiency gains from AI-powered development tools are "not the focus" of the section.
+  - The same section also asks developers to describe AI services used during development. So re-check
+    the survey wording before release and answer it fully and truthfully.
+- **Production methods** `[ESTABLISHED]` (owner, 2026-11-01). Each asset is classified by what
+  actually happened, never by default:
+
+  | Method | Meaning | Steam Pre-Generated AI content? |
+  |---|---|---|
+  | `generative-ai` | Produced by a generative image model, after only mechanical processing (conversion, quantisation, artefact cleanup) | Yes: disclose |
+  | `ai-assisted` | A generative-AI source **substantially** modified by a human; the changes and the time spent are recorded | Yes (project reading: "created with the help of AI tools") |
+  | `procedural` | Produced by an algorithm or code (noise, gradients, code-specified pixel maps); records who wrote the code, and whether an AI tool wrote it or chose the pixels | No if human-written with no AI input; otherwise **`uncertain: review`** |
+  | `human-made` | Drawn or edited by a person with no generative-AI source | No |
+
+  - Procedural assets are **not** automatically classified as generative AI.
+  - Where Steam's classification is uncertain, the asset is **flagged for review**, not given an
+    invented answer. Flagged cases are re-checked against Valve's current wording before release.
+  - Every asset made for the project, whatever its method, stays out of the release until the owner
+    has reviewed and approved it.
+  - Runtime effects written as code (shaders, particles, rain, fog) are part of the game's code.
+- Generated originals are archived **unmodified**: ChatGPT images carry C2PA metadata, which conversion
+  removes. Rejected generations stay outside the repository. The selected original for an asset is
+  kept in `art_source/ai/<asset_id>/` with its provenance entry.
 
 ### Process
-1. Before importing, add a row to `assets/ASSET_LICENSES.md`: path, source, licence, proof, credit
-   needed, modified or not, date.
-2. Keep proof (licence file, receipt, contract reference) somewhere durable, outside the game build.
+1. Before importing, add a row to `assets/ASSET_LICENSES.md`: path, origin, source, author, licence or
+   terms, the date verified with proof, attribution text, modifications, and status (`placeholder`,
+   `candidate` or `release-approved`). Assets made for the project also get an
+   entry in `assets/PROVENANCE.md` with their production method.
+2. Keep proof (the licence text and page as of the download date) somewhere durable, outside the game
+   build.
 3. The credits screen is generated from or checked against the ledger before every release build.
 
 ---
 
 ## 11. Asset pipeline
 
-`[OPEN]` Decided in **M3**. Proposed defaults to evaluate:
+`[ESTABLISHED]` (owner, 2026-11-01, Q-22, third revision): a **$0, AI-assisted pipeline**. It replaces
+the earlier free-assets-only and hybrid plans.
+
+| Art | Source | Notes |
+|---|---|---|
+| Characters, portraits and props | **The AI-assisted workflow below:** generated references, then conversion, then cleanup and animation by hand in Pixelorama or LibreSprite | Each asset is individually approved before release (§10) |
+| Environment tiles | The AI-assisted workflow, **or** one cohesive set of free, commercially usable assets (§4.4), whichever passes the M3 tests; otherwise greybox | Never mix incompatible sources to fill gaps |
+| Placeholders | Owner-drawn, or pixels specified by Claude in code | Labelled, under `assets/placeholder/`, excluded from release builds; classified by actual production method (§10) |
+| Palette files, import conventions, automated checks, greybox, lighting, rain, fog, shaders, effects, scene assembly | **Claude Code** (technical presentation) | Code, not drawn art |
+
+### 11.1 AI-assisted conversion workflow `[PROPOSED]`, proven in M3
+Image generators do **not** reliably produce production-ready sprite sheets: their pixel grids are
+irregular, their edges are anti-aliased, they use far too many colours, and characters drift between
+views and frames. The workflow therefore treats a generated image as a **reference**, not as an asset.
+
+1. **Brief and prompt template:** a fixed style block (era, region, gothic night, top-down 3/4 view,
+   limited palette, plain background). No artist names, no game titles, no third-party images.
+2. **Generate in ChatGPT** (the owner): one conversation per asset, so follow-up edits keep the
+   subject. Archive each original PNG unmodified, and record the prompt in the provenance ledger.
+3. **Select** one. Keep only the selected source, in `art_source/ai/<asset_id>/`.
+4. **Convert automatically:**
+   - remove the background and crop;
+   - downscale to the target size with area sampling, comparing variants;
+   - quantise to the master palette, without dithering;
+   - make alpha fully opaque or fully transparent;
+   - optionally apply the §4.2 outline.
+5. **Clean up by hand** in Pixelorama or LibreSprite: fake-pixel artefacts, symmetry, faces and
+   readability at 1×. Log the time spent and the changes made; these are the human contribution.
+6. **Animate from the cleaned master frame** (pose edits). Frames are not generated one by one.
+7. **Automated checks:**
+   - size and grid;
+   - palette membership;
+   - transparency;
+   - pixel alignment;
+   - frame consistency (canvas, feet baseline, colour count).
+8. **Review:** the owner approves the asset individually, and its ledger status becomes
+   `release-approved`.
+
+`[PROPOSED]` Tooling defaults (free tools only), proven or replaced in M3:
 
 | Step | Proposal |
 |---|---|
-| Drawing tool | **Aseprite** (paid; LibreSprite is a free fork) |
+| Drawing tool | **Pixelorama** (free, MIT licence) or **LibreSprite** (free, GPL-2.0). The tool's licence does not restrict the art made with it. Aseprite is paid and so excluded |
 | Source files | `art_source/` (excluded from Godot import by `.gdignore`) |
 | Export | PNG at 1×, sprite sheets on a fixed cell grid, one sheet per character per animation set |
 | Godot import | Lossless, no mipmaps, nearest filter. Sprite frames set up in `SpriteFrames` resources |
 | Naming | `snake_case`: `adrian_walk_down.png`, `tiles_exterior_stone.png`, `portrait_adrian_grief.png` |
-| Palette | The master palette is kept as an Aseprite or `.gpl` file in `art_source/palette/` and a PNG swatch in `assets/` |
+| Image generation | **ChatGPT's built-in image generation** (owner decision, 2026-11-01). No other services and no subscriptions. Terms reviewed per §10 before the first use |
+| Conversion and checks | Free scripts (for example Python with Pillow) for conversion; checks run headless alongside the project validator |
+| Palette | The master palette is kept as a `.gpl` file (readable by Pixelorama, LibreSprite and GIMP) in `art_source/palette/`, with a PNG swatch in `assets/` |
 
 ---
 
 ## 12. Asset review checklist
 
-Run this on every new asset or pack sample:
+Run this on every new asset or set sample:
 
 - [ ] Master palette (or remapped onto it), with no pure black or white
 - [ ] 1× scale on the 16 px grid, no mixels
@@ -345,7 +512,11 @@ Run this on every new asset or pack sample:
 - [ ] Characters: 32 × 32 canvas, feet on the baseline, readable silhouette
 - [ ] Passes the greyscale readability test in a real lit scene
 - [ ] Looks right under night ambience **and** near a warm light
-- [ ] Licence recorded in `assets/ASSET_LICENSES.md` with proof
+- [ ] Licence verified on the asset's own page, allows commercial use and modification, and is recorded
+      in `assets/ASSET_LICENSES.md` with proof and attribution text
+- [ ] Production method (§10) and status recorded. Assets made for the project have a provenance entry
+      with human modifications and the Steam classification (uncertain cases flagged). Individual
+      approval before release. Placeholders are flagged
 
 ---
 
@@ -354,4 +525,9 @@ Run this on every new asset or pack sample:
 | Date | Change |
 |---|---|
 | 2026-11-01 | First version from the Milestone 1 brief. All standards are proposals pending the M3 art test |
+| 2026-11-01 | Q-05 and Q-26 decided (§1): the 1890s; a fictional northern European port city with period-inspired gothic architecture. ChatGPT data controls rule added (§10) |
+| 2026-11-01 | Owner corrections: reference images come from ChatGPT's built-in image generation; assets are classified by **actual production method** (generative AI, AI-assisted, procedural, human-made), with uncertain Steam cases flagged for review rather than every code-made asset being treated as generative AI (§10). The provenance ledger is now `assets/PROVENANCE.md` and covers all assets made for the project |
+| 2026-11-01 | Owner decision: **AI-assisted art pipeline** at $0. AI-generated artwork may become final assets after individual review. New provenance ledger, reference rules, service-terms review, copyright and Steam disclosure notes (§10). Conversion workflow (§11.1). Store-page and marketing use is open (Q-52) |
+| 2026-11-01 | Owner decision: **$0 art budget**. The hybrid pipeline is replaced by free, commercially usable assets with per-asset licence checks, plus labelled original placeholders where free assets do not fit (§4.4, §10, §11). Portrait may be a placeholder (§5.3). Free tools only (§11) |
+| 2026-11-01 | Owner decisions: hybrid art pipeline (later replaced, see above) (§4.4, §11), AI-generated image policy (§10), visual references (§1), Enhanced Senses as the M3 effect (§8.3), one Adrian portrait in M3 (§5.3) |
 | 2026-11-01 | M2 trial findings added to §8.1: lighting limits and leaks, unshaded flames, and pixel snapping with a whole-pixel camera keeping light bands and sprites stable in motion (TDD §2.1–2.2) |

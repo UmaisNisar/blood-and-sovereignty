@@ -219,7 +219,7 @@ res://
 ├─ world/                     Locations: world/locations/<district>/<location>.tscn, tilesets
 ├─ ui/                        HUD, dialogue box, menus, HQ screens, theme
 ├─ assets/                    Imported final art, audio and fonts (licence ledger: ASSET_LICENSES.md)
-├─ art_source/                Aseprite and other source files. Has .gdignore, so Godot skips it
+├─ art_source/                Pixel-art source files (Pixelorama, LibreSprite) and the palette. Has .gdignore, so Godot skips it
 ├─ tests/                     Test runner config and cross-system tests
 └─ addons/                    Third-party addons, created only when one is adopted
 ```
@@ -659,6 +659,7 @@ open-world NPC schedules.
 | 2026-11-01 | **M2: Forward+** as the renderer | **Decided by the owner** | Identical visuals to Compatibility, ample performance on an integrated GPU, better diagnostics (§2.1) |
 | 2026-11-01 | **M2: snap 2D transforms to pixel on**, vertex snapping off | **Decided by the owner** on measured evidence; set in `project.godot` | Without it, light bands and edges shimmer and sprites slide against the floor; vertex snapping changed nothing (§2.2) |
 | 2026-11-01 | **M2: camera follows in whole pixels; no `Camera2D` position smoothing; custom smoothing rounds with `floor(v + 0.5)`** | **Decided by the owner**; implemented in M4, which must also validate it visually with real assets | Built-in smoothing plus snapping shook the player by 1 px up to 236 times in 3.5 s; the whole-pixel follow measured clean (§2.2) |
+| 2026-11-01 | **Release builds include only `release-approved` assets.** Placeholders, and assets made for the project that are still awaiting approval (whatever their production method), are excluded. A headless ledger check compares every file under `assets/` with `assets/ASSET_LICENSES.md`; in release mode it fails if any referenced asset is not `release-approved`. The export preset also excludes `assets/placeholder/` | Proposed: the ledger check is built in M3, the export filter when the preset is created (M12) | Owner AI-art policy (Art Bible §10) |
 | 2026-11-01 | **M2: GdUnit4 6.2.2** as the test framework (addon, vendored in `addons/gdUnit4/`, editor plugin not enabled) | Decided by the owner | Reason for the dependency: assertions, test discovery, headless runner and JUnit/HTML reports that would otherwise be hand-built. Verified on 4.7.2 in M2. GUT 9.7.1 was the alternative considered |
 | 2026-11-01 | **M2: `tests/tools/validate_project.gd`** as the headless validation step | Decided | `--import` and a null check on `load()` both miss parse errors; the validator counts engine errors through a `Logger` |
 | 2026-11-01 | **M2:** the nine collision layers named in `project.godot` (§4.4) | Done | Code and scenes use names, not numbers |

@@ -185,7 +185,10 @@ destroy that system and build something different, without becoming what he hate
 `[ESTABLISHED]` **Gravenholm**, a fictional gothic European town secretly governed by four vampire
 families.
 
-- `[OPEN Q-05]` Era. `[PROPOSED]` around the 1890s (gaslight, newspapers, photography, no phones).
+- `[ESTABLISHED]` Era: **the 1890s** (gaslight, newspapers, photography, no phones). Q-05, decided
+  2026-11-01.
+- `[ESTABLISHED]` **Gravenholm is a fictional northern European port city** with period-inspired
+  gothic architecture rather than strict historical reconstruction. Q-26, decided 2026-11-01.
 - `[PROPOSED]` About five compact districts, each tied to a family. See
   [Narrative Bible §1](NARRATIVE_BIBLE.md#1-gravenholm).
 - `[PROPOSED]` **The game is played at night.** Daytime passes at the headquarters while vampires sleep
@@ -1276,8 +1279,10 @@ campaign of open violence may face a united one.
 `[ESTABLISHED]` Stylised gothic pixel art: dark navy and desaturated blue environments, deep crimson
 accents, warm orange candlelight, atmospheric lighting, rain and fog, detailed interiors, distinctive
 character portraits, readable top-down scenes. Beautiful and atmospheric, not muddy. Consistent pixel
-resolution, sprite proportions, palette and animation. No mixing of incompatible asset packs. The asset
-pipeline is decided in a later milestone.
+resolution, sprite proportions, palette and animation. No mixing of incompatible asset packs. The art
+budget is $0 (Q-22). Art comes from an AI-assisted pipeline (generated references converted into pixel
+art and cleaned up by hand, each asset individually approved), from free commercially usable assets
+where they fit, and from labelled placeholders. Presentation is done in-engine (Art Bible §10, §11).
 
 All specifics (resolution, palette, sprite sizes, animation lists, licensing) are in the
 [Art Bible](ART_BIBLE.md).
@@ -1314,8 +1319,12 @@ a small team that is **ambitious for a 4–6 hour game**, and it is the main thr
 biggest risks, in order:
 
 1. **Art volume.** The art direction cites Eastward, whose environments are extremely labour-intensive.
-   With the asset source undecided (Q-22), art is the most likely bottleneck. Mitigation: a strict content
-   budget, reusable modular tilesets, and the art test in the roadmap **before** content production.
+   With a $0 art budget and an AI-assisted pipeline (Q-22), art is the biggest risk. Generators do not
+   produce consistent, production-ready sprite sheets, so every asset needs conversion and hand
+   cleanup, and character consistency across views and frames is the likely failure point. Mitigation:
+   test the riskiest step first (M3 experiment E1: one character in two views); a strict content
+   budget; atmosphere carried by lighting, weather and effects (code); labelled placeholders that never
+   block technical work; and a production-art decision before the M12 vertical slice.
 2. **Stealth** (Q-19). Keep it light or replace it with social stealth.
 3. **The family simulation** (§12.4). Interacting numbers can run away, or turn into a grand-strategy
    game. Mitigation: 0–5 scales, authored events only, at most two family events per dawn, and a
@@ -1350,8 +1359,7 @@ milestone that is blocked without an answer.
 | Q-01 | Who turned Adrian, and why? | Settled: a separate character from Seraphina. Proposed: an older, morally complicated vampire who helped build the families' system (Narrative Bible §11). Identity, motives and history open | Act II writing (M15) |
 | Q-02 | Timeline between Adrian's turning and Clara's death; does the player see her alive? | Playable human prologue; Adrian hides from her | Prologue writing (M12 if the slice includes it) |
 | Q-03 | Who killed Clara; how does Adrian learn it? | Someone in a family Adrian needs | Act II writing |
-| Q-04 | Is Clara's death permanent? | **Yes**, strongly recommended | Now (affects everything) |
-| Q-05 | Era | About the 1890s | **Art test (M3)** |
+| Q-04 | Is Clara's death permanent? | **Yes**, strongly recommended | Before story content is written (M12 at the latest). A narrative decision; **not an M3 blocker** |
 | Q-06 | Why "former" journalist? | Fired for refusing to drop the story | Prologue |
 | Q-07 | Endings | 3 + failure, epilogue cards | Act III writing |
 | Q-08 | What do humans know? Are there human vampire hunters? | Secret, with rumours; no hunter faction (scope) | Act I writing |
@@ -1361,7 +1369,6 @@ milestone that is blocked without an answer.
 | Q-13 | Clara's age and occupation | – | Prologue |
 | Q-14 | Family leaders | – | Act I writing |
 | Q-16 | Can recruits die or betray outside the finale? | Betrayal only by defectors; deaths only in story-flagged missions and the finale | Recruitment (M10) |
-| Q-26 | Regional flavour for names and architecture | – | **Art test (M3)** |
 | Q-30 | Her name | **Working name Seraphina**, provisional until the wider cast is settled | Act II writing (M15), if the cast is settled by then |
 | Q-32 | Is Seraphina connected to Clara? | Open. Documented direction: Clara asked her for help and she refused out of fear. Settled constraint: she is not responsible for Clara's death | Act II writing (M15) |
 | Q-37 | The game's overall content rating (violence, feeding, kidnapping, themes) | To be decided. It affects how feeding, violence and kidnapping are shown | Vertical slice (M12) |
@@ -1382,10 +1389,10 @@ milestone that is blocked without an answer.
 ### Production
 | ID | Question | Why it matters | Needed by |
 |---|---|---|---|
-| Q-22 | Art source: commissioned artist, one coherent asset-pack family, self-made, or a mix? AI-generated art policy? | Biggest cost and schedule factor; licensing; Steam requires disclosure of AI-generated content | **M3** |
-| Q-23 | Team size, budget, target release, commercial release (Steam)? | Decides how much of this scope is realistic, and which licences are acceptable | M3 |
+| Q-23 | Target release date and the final commercial-release decision | **Decided so far (2026-11-01):** solo developer; the art, tool and asset budget is $0; a commercial Steam release stays a possible goal, so all external assets need commercial-use licences. Still open: the release date and a firm commercial decision | Before M12 (scope gate M13 at the latest) |
 | Q-24 | Audio direction (music style, ambience, sound effects source) | Not covered by the brief | Before M12 |
 | Q-25 | Voice acting? | Assumed none | Before M12 |
+| Q-52 | May AI-generated images be used in store pages and other player-facing marketing? | Until decided, the earlier rule stands: no. Valve's Content Survey covers content that ships with the game; store assets were not clearly addressed (checked 2026-11-01) | Before M19 |
 
 ### Resolved questions
 
@@ -1393,9 +1400,12 @@ All decided by the owner on 2026-11-01. The decision is recorded in the section 
 
 | ID | Question | Decision |
 |---|---|---|
+| Q-05 | Era | **The 1890s** (§4; Narrative Bible §1) |
 | Q-10 | Is turning consent-only? | Turning requires informed consent; Adrian can never turn anyone against their will; recruitment means convincing people to make an informed decision (§10.5) |
 | Q-15 | Romance options? | The owner requires one meaningful love interest (§7A). Follow-ups were Q-28 to Q-35 |
 | Q-17 | Visible morality meter? | No. There is no player-facing morality score, alignment meter or morality dashboard. Reputation, Civilian Harm, loyalty and relationship state stay internal, communicated through narrative feedback, dialogue, NPC behaviour, rumours and reports (§12.7) |
+| Q-22 | Art source and AI-generated art policy | **$0, AI-assisted pipeline** (third revision on 2026-11-01; replaces the hybrid and free-assets-only plans). AI-generated artwork may become final game assets, but only through a conversion and cleanup workflow and after **individual review and approval**. Unapproved AI-assisted assets and placeholders are excluded from release builds. A provenance ledger is kept. No copyrighted characters, game sprites or other artists' work as generation references without permission. Each service's terms are reviewed. No claim of automatic copyright, and human modifications are recorded. Shipped AI content is disclosed to Steam as Pre-Generated. Free, commercially usable third-party assets remain allowed. Store-page and marketing use is open (Q-52). **Corrections the same day:** reference images come from ChatGPT's built-in image generation (no new services or subscriptions), and each asset records its actual production method (generative AI, AI-assisted, procedural, human-made), with uncertain Steam cases flagged for review (Art Bible §10, §11) |
+| Q-26 | Regional flavour for names and architecture | **A fictional northern European port city**, with period-inspired gothic architecture rather than strict historical reconstruction (§4; Narrative Bible §1) |
 | Q-28 | Who is the love interest? | An independent vampire survivor who escaped one of the families decades ago (Narrative Bible §5A) |
 | Q-29 | Her gender | Female |
 | Q-31 | Authored or optional romance? | Central to Adrian's intended story; the player decides how it turns out; strain, reconciliation and separation are all possible |
@@ -1429,3 +1439,8 @@ All decided by the owner on 2026-11-01. The decision is recorded in the section 
 | 2026-11-01 | **Q-17 decided:** no player-facing morality score, alignment meter or morality dashboard; internal systems stay and reach the player only through narrative feedback. **Q-36 decided:** the romance always begins, developing during Act III; Seraphina's central role cannot be skipped; the player shapes the relationship's development and outcome, with no guaranteed happy ending. §7A.2, §7A.3 and §12.7 updated; both moved to resolved | Decided |
 | 2026-11-01 | Owner decisions on Q-41 to Q-48; Seraphina is not the sire and cannot die (guaranteed); sire direction requested. §7A.3–7A.6, §9, §12 and §14 updated; Q-49 and Q-50 opened | Decisions established; mechanics proposed |
 | 2026-11-01 | Owner direction: Adrian uses both political manipulation and aggressive operations. Pillars revised to Exploration, Recruitment, Manipulation, Combat. §2 and §12 rewritten (family simulation, manipulation loop, operations, key figures, reputation); §14 updated; §7A.6 added; Q-41 to Q-48 opened; roadmap milestones from M11 renumbered | Direction established; mechanics proposed |
+| 2026-11-01 | **Q-22 decided:** hybrid art pipeline (one cohesive commercial environment pack; commissioned main-character art starting with Adrian; Claude Code for technical presentation) and the AI-generated image policy (private brainstorming only). §15 and §16.2 updated; details in Art Bible §4.4, §10, §11 | Superseded the same day by the $0 revision (next row) |
+| 2026-11-01 | **Q-22 revised: $0 art budget.** No paid packs, commissions or paid tools; free, commercially usable assets with per-asset licence checks (CC0 preferred); placeholders or greybox where nothing fits, without forcing the art direction. **Q-23 partly decided:** solo developer, $0 budget, commercial release kept possible. Q-26 proposal recorded (fictional northern European port city). §15, §16.2 and §17 updated | Decided (Q-26 proposed) |
+| 2026-11-01 | **Q-22 revised again: AI-assisted art pipeline** at $0. AI-generated artwork may become final assets after individual review and approval; there are rules for provenance, references, service terms, copyright and Steam disclosure. §15, §16.2 and §17 updated. **Q-52 opened** (AI images in marketing). Q-05 and Q-26 stay proposed | Decided; workflow proposed |
+| 2026-11-01 | Owner corrections to Q-22: ChatGPT's built-in image generation is the reference tool; production methods are classified per asset (generative AI, AI-assisted, procedural, human-made), with uncertain Steam cases flagged. **Q-04 removed from the M3 blockers** (narrative). Q-05 and Q-26 stay open until explicitly approved | Decided |
+| 2026-11-01 | **Q-05 decided:** the 1890s. **Q-26 decided:** a fictional northern European port city with period-inspired gothic architecture. M3 planning approved: ChatGPT's built-in image generation for references, with the owner's "Improve the model for everyone" setting turned off; E1a before E1b; Q-04 is a pre-M12 narrative decision. D11, D12 and Q-52 stay open | Decided |

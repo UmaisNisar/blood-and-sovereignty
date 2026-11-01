@@ -6,7 +6,8 @@ vampire families through political manipulation **and** aggressive operations. T
 are Exploration, Recruitment, Manipulation and Combat. About 4–6 hours.
 
 **Current state:** M1 (design foundation) and M2 (Godot 4.7.2 setup and technical trial) are complete
-and approved by the owner. The next milestone is M3 (art direction test), which has not started.
+and approved by the owner. M3 (art direction test) is fully planned
+(`.claude/plans/m3-art-direction.md`) and starts only when the owner approves its first task.
 Renderer: Forward+. Pixel snapping: 2D transforms on. **No gameplay code exists yet**;
 `tests/tech_trial/` is a disposable experiment, not game code, and is deleted before M4. Check
 [docs/ROADMAP.md](docs/ROADMAP.md) for the current milestone before starting any work.
@@ -98,7 +99,35 @@ GDD §1A is the definition. Use it when judging any feature or design change:
 
 ## Assets
 
-- Do not download assets, buy assets or generate placeholder art unless the owner asks.
+- **The art, tool and asset budget is $0** (Q-22). Never buy anything, commission anyone, sign up for
+  paid tools or services, or make any financial commitment. Do not download assets, contact anyone, or
+  create placeholder art unless the owner asks.
+- **Art pipeline (Art Bible §4.4, §10, §11):**
+  - Art comes from the AI-assisted workflow below, owner-made art, or free third-party assets.
+  - Third-party assets need a licence, read on **the asset's own page**, that allows commercial use and
+    modification. Prefer CC0.
+  - Keep everything cohesive; never mix sources or sets just to fill gaps.
+  - Where nothing fits, use greybox or original placeholders under `assets/placeholder/`, flagged in the
+    ledger and never presented as production art. Do not force the art direction.
+  - Claude does the technical presentation (palette, import, checks, greybox, lighting, weather,
+    shaders, effects, scene assembly).
+- **AI-assisted art (Art Bible §10, §11.1):**
+  - Reference images come from ChatGPT's built-in image generation, run by the owner with "Improve the
+    model for everyone" turned off. Never sign up for other services or buy subscriptions.
+  - Claude owns the conversion pipeline, image processing, palette validation, asset integration and
+    documentation.
+  - Generated images are references, never assumed to be production-ready pixel art. They become
+    assets only through conversion, hand cleanup and automated checks.
+  - Every asset made for the project has an entry in `assets/PROVENANCE.md` with its **actual
+    production method**: `generative-ai`, `ai-assisted`, `procedural` or `human-made`. Never classify a
+    procedural asset as generative AI by default. Where Steam's classification is unclear, record
+    `uncertain: review`; never invent an answer.
+  - Nothing made for the project ships until the owner approves it individually.
+  - Never use copyrighted game characters, game sprites or other artists' work as generation
+    references, and never name artists or games in prompts.
+  - Never claim AI output is automatically copyrighted.
+  - No AI images in store pages or marketing until Q-52 is decided.
+  - AI-assisted programming is not AI-generated player-facing content.
 - Every asset under `assets/` needs a row in [assets/ASSET_LICENSES.md](assets/ASSET_LICENSES.md) before
   it is committed. Licensing rules: Art Bible §10.
 - Art source files go in `art_source/` (ignored by Godot's importer).

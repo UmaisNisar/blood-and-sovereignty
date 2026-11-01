@@ -52,23 +52,21 @@ perspective**.
 - `[ESTABLISHED]` People go missing in Gravenholm, and the town has institutional corruption. Adrian was
   investigating both.
 - `[ESTABLISHED]` Vampires hold humans captive and treat them as **entertainment and food**.
-
-### Open
-- `[OPEN Q-05]` **Era.** The brief does not fix a time period, and this decision drives art, technology,
-  dialogue voice and investigation tools. See the recommendation below.
-- `[OPEN Q-26]` **Regional flavour.** Which real-world region the naming and architecture lean towards
-  (Central European, Germanic, Baltic, a deliberate blend).
-- `[OPEN Q-08]` **What humans know.** Is vampirism a total secret, a rumour, or something the elite
-  quietly know about?
-
-### Proposed
-- `[PROPOSED]` **Era: around the 1890s.** Reasons:
+- `[ESTABLISHED]` **Era: the 1890s** (owner, 2026-11-01, Q-05). Why it fits:
   - Gas lamps and candles fit the "warm orange candlelight against navy night" art direction.
   - Newspapers were at the height of their power, which suits an investigative journalist.
   - Photography exists, so evidence can be a photograph, but there are no phones, so a disappearance
     really is a disappearance and investigation is legwork.
-  - Alternative: the 1920s (electric light, cars, a more noir tone). It costs more art variety and
-    weakens the candlelight motif.
+- `[ESTABLISHED]` **Gravenholm is a fictional northern European port city** with period-inspired
+  gothic architecture rather than strict historical reconstruction (owner, 2026-11-01, Q-26). The docks
+  and canals are part of it. Names and architecture lean northern European without copying one real
+  city or period exactly.
+
+### Open
+- `[OPEN Q-08]` **What humans know.** Is vampirism a total secret, a rumour, or something the elite
+  quietly know about?
+
+### Proposed
 - `[PROPOSED]` **Districts.** About five districts, kept small. Each district gives one family a home
   territory, so walking through town also shows who controls what:
 
@@ -667,6 +665,7 @@ Cite these by number in reviews and design discussions.
 | F-44 | Seraphina's relationship with Adrian always develops into a romance during Act III; she cannot be skipped as an optional companion. The player shapes its development and outcome, and a happy ending is not guaranteed. |
 | F-45 | Blood & Sovereignty is a gothic dark-fantasy action-adventure RPG with a central romance narrative (layers: Action, Adventure, Fantasy, Romance, Political intrigue). Its political conflict is experienced through Adrian's perspective; it is not primarily a strategy or management game. |
 | F-46 | The player never sees numerical family attributes or relationship scores. They learn the families' state through qualitative intelligence from Adrian's perspective, more precise the better his intelligence is. The numbers exist only inside the simulation. |
+| F-47 | The game is set in the 1890s. Gravenholm is a fictional northern European port city with period-inspired gothic architecture, not a strict historical reconstruction (Q-05, Q-26) |
 
 ---
 
@@ -680,8 +679,7 @@ These are the story-side open questions. The full list, including design and pro
 | Q-01 | Who turned Adrian, and why? (A separate character from Seraphina; profile proposal below) | Act II–III writing |
 | Q-02 | What happens between Adrian's turning and Clara's death; is she playable-alive? | Prologue writing |
 | Q-03 | Who killed Clara; when and how does Adrian learn it? | Act II writing |
-| Q-04 | Is Clara's death permanent? (Recommendation: yes.) | Everything |
-| Q-05 | Era | Art production, dialogue voice |
+| Q-04 | Is Clara's death permanent? (Recommendation: yes.) | All story writing (needed before story content, M12 at the latest); not the M3 art test |
 | Q-06 | Why "former" journalist? | Prologue |
 | Q-07 | Endings | Finale |
 | Q-08 | What humans know; do human hunters exist? | World-building, factions |
@@ -699,7 +697,7 @@ These are the story-side open questions. The full list, including design and pro
 
 Decided on 2026-11-01 and moved to §5A: Q-28, Q-29, Q-31, Q-33, Q-34 (intimacy only) and Q-35. Also
 decided that day: Q-41 to Q-48 (see §2, §3, §5A, §6 and GDD §12.0), Q-10 (§6), Q-49 and Q-36 (§5A),
-and Q-17 (F-43; GDD §12.7).
+and Q-17 (F-43; GDD §12.7), Q-05 and Q-26 (§1, F-47).
 
 ### Adrian's sire (Q-01)
 `[ESTABLISHED]` (2026-11-01)
@@ -757,3 +755,5 @@ Open details to settle with Q-01:
 | 2026-11-01 | Owner decisions on Q-41 to Q-48: assassination tiers, kidnapping limits, key-figure archetypes, no family eliminated before the finale, Seraphina's hard lines, Civilian Harm. Seraphina is not the sire and cannot die. The sire proposal is rewritten as a separate, older, morally complicated vampire. F-33 to F-40 added; Q-49 and Q-50 opened. | Owner decisions, recorded by Claude |
 | 2026-11-01 | Owner direction: both political manipulation and aggressive operations. Added to §6, themes 3 and 8, the families' "When threatened" styles, Seraphina's reactions to methods, F-27 to F-32, Q-41, Q-42 and Q-45 to Q-48. | Owner direction, recorded by Claude |
 | 2026-11-01 | Owner decisions on Q-28 to Q-35: Seraphina (working name), female independent vampire survivor, independent ally, no scripted death, fade to black, not responsible for Clara's death; romance central, outcome decided by the player. Clara/Seraphina role contrast added. F-19 to F-26 added; Q-32 stays open; Q-36 to Q-40 opened. | Owner decisions, recorded by Claude |
+| 2026-11-01 | Q-26 proposal added to §1: a fictional northern European port city (pending owner approval, with Q-05's 1890s proposal) | Claude, from owner direction |
+| 2026-11-01 | Q-05 and Q-26 decided: the 1890s; a fictional northern European port city with period-inspired gothic architecture. Moved to Established in §1; added F-47; removed from §11 | Claude, from owner decision |
