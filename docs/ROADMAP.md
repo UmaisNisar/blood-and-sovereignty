@@ -63,9 +63,18 @@ the release date is still open. Add estimates once the M3 outcome is known.
 - **Needs:** nothing.
 
 ### M3: Art direction test and asset pipeline decision (can run alongside M4–M8)
-- **Status:** **planning complete (2026-11-01); ready to start** once the owner approves the first
-  implementation task. The detailed plan, with a measurable definition of done, is in
-  `.claude/plans/m3-art-direction.md`.
+- **Status:** **complete. Approved for closure by the owner on 2026-11-01** (consolidated review).
+  - Approved: Adrian's sprites (front, back and side), idle and walk, portrait; 17 street tiles, 11
+    interior tiles, 13 props and clues; the test scene; the pipeline, palette, lighting demonstration
+    and automated validation. All six asset files are `release-approved`.
+  - **Outcome: Mixed** (as recorded at review). The standards and style spec sheet are established (Art
+    Bible §11.2), but converting generated references did not work at 32 px; art is authored as
+    palette-locked text pixel maps instead.
+  - **D11 decided:** Claude-made art is `ai-pixel-map` ("AI-authored pixel maps / deterministically
+    rasterized"), disclosed on Steam as Pre-Generated AI content if shipped.
+  - **Future work** (not M3): mirrored baked-in lighting; thin Enhanced Senses contrast margins; production light occluders; the placeholder font; animation polish (coat-hem movement); deleting the disposable M2/M3 test scenes when the relevant milestone requires it. The record is in the plan, section 11.
+
+  The detailed plan, with a measurable definition of done, is in `.claude/plans/m3-art-direction.md`.
 - **Goal:** a repeatable, **$0** art pipeline, and an honest answer on how far it can carry the Art
   Bible's look. It never blocks technical development: where the pipeline fails, use greybox or
   labelled placeholders.

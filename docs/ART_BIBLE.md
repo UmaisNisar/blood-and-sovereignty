@@ -102,6 +102,20 @@ tones and hue-shifted shadows. Starting points: `#F2C9A0`, `#D49A73`, `#A06A4A`,
 **Vampires are shown by a shift**, not by one shared grey skin: the same ramp, desaturated and cooled,
 with slightly darker eye sockets. Vampires keep their ethnicity.
 
+`[ESTABLISHED]` (owner, M3, 2026-11-01) **Vampire skin variants.** The warm human tones stay in the
+palette, and each one has a subtle vampire partner:
+
+| Human (warm) | `#F2C9A0` | `#D49A73` | `#A06A4A` | `#6B4430` | `#3E2618` |
+|---|---|---|---|---|---|
+| **Vampire (cooled)** | `#DEC3A9` | `#BE977F` | `#8C6A57` | `#5B453B` | `#332722` |
+
+- **How they are made:** HLS saturation × 0.8, then a 10% mix toward Night 7 `#8397B8`. Brightness is
+  then rescaled to 96% of the human tone's greyscale luma, so the value structure and the readability
+  stay the same.
+- **Use:** a vampire character uses the partner of each tone their human ramp uses. Adrian uses
+  Vampire skin 2 as the base and Vampire skin 3 as the shadow.
+- **Not yet done:** full 3–4-tone ramps for every skin tone are drawn as characters need them.
+
 ### 3.3 Family accent colours
 
 | Family | Accent pair | Reading |
@@ -138,6 +152,10 @@ apart, which also matters for colour-blind players.
 - Characters and interactable props: a **1 px selective outline** using the darkest colour of the
   object's own ramp, not black, and lighter or absent on lit edges.
 - Background tiles: **no outline**. Edges come from value contrast.
+- **M3 finding:** an outline has to differ in value from what the object stands against. The street
+  door's Stone 1 outline matched the masonry mortar and the plinth exactly, and failed the readability
+  metric (§4.3) in both rooms (edge fraction 0.19–0.24). Without it, the pale Stone 4 frame is the
+  edge and it passes (0.94–0.95). Check outlines in the real scene, not on a transparent background.
 - This separates the layers the player interacts with from the scenery.
 
 ### 4.3 Readability
@@ -145,6 +163,23 @@ apart, which also matters for colour-blind players.
   doors and interactables must be distinguishable by brightness alone.
 - The darkest values (Night `#0B0E1A`–`#1E2A44`) belong to the background. Characters stay at least two
   steps lighter, or carry a rim light.
+- `[ESTABLISHED]` (owner, M3-T1 review, 2026-11-01) **Dark clothing on dark floors needs deliberate
+  palette design.** Greyscale brightness (ITU-R 601 luma) puts a Night 5 `#3D5278` coat at 80. That is
+  inside the Stone 1–3 floor range (44–96), so a navy coat does not separate from a stone floor by
+  value. Crimson (Crimson 3–4, luma 62–86) adds hue but no value contrast. For a dark-clothed
+  character:
+  - keep the clothing at Night 4–6, never Night 1–3 except the outline;
+  - carry the separation with a light element (shirt, collar, face), lighter boots or a rim light;
+  - judge it on the floor the character will actually stand on.
+- `[ESTABLISHED]` (M3, measured) **The readability metric** (`tools/art/art_readability.gd`), run on 1×
+  captures of the real scene:
+  - **Edge (judged):** every pair of an object pixel and its outside neighbour is compared in luma
+    (ITU-R 601, 0–255). The object reads when **at least 80% of pairs differ by 16 or more**.
+  - **Body contrast (reported only):** the median luma inside the object against the median of a 4 px
+    ring around it.
+  - Required for the player and every interactable, in normal light and with Enhanced Senses on.
+  - **Disclosure:** the constants were fixed in M3 Phase 4, after E1a's informative measurements had
+    been seen, but before any M3 production asset was judged. They have not been changed since.
 - Interactables get a subtle highlight (a one-pixel glint or a warm edge) so they can be found without
   Enhanced Senses. Enhanced Senses adds clarity; it is never the only way to find required items.
 
@@ -263,8 +298,10 @@ apart, which also matters for colour-blind players.
 - **Ambient:** each location has a `CanvasModulate` that tints the scene night-blue (exteriors darker
   and bluer, interiors warmer). Values are chosen per location from a small set of presets so the game
   stays consistent.
-- **Point lights:** `PointLight2D` using custom **stepped** radial textures (3–4 hard-edged bands rather
-  than a smooth gradient) so light looks like pixel art, not airbrush.
+- **Point lights:** `PointLight2D` with a radial texture. `[ESTABLISHED]` (M3, routine decision):
+  **smooth falloff.** Both falloffs passed the readability metric in the M3 scene, but stepped drew hard
+  ring targets across Adrian and the rug, and smooth read as candlelight. Stepped stays available in
+  the test scene (`--falloff=stepped`).
   - Candle and lamp colour: around `#FFB050` at moderate energy.
   - Moonlight: around `#8397B8`, large and soft, exteriors only.
   - Vampiric light (blood effects): crimson, short-lived.
@@ -312,6 +349,19 @@ apart, which also matters for colour-blind players.
   - clues get a crimson rim or glint, a slow pulse, and a few particles drawn at 1×;
   - no bloom or blur;
   - the player and every interactable must still pass the greyscale test while it is active.
+- **Enhanced Senses as built and measured in M3** (`tests/art_scene/`):
+  - **World:** a screen shader moves each pixel toward the Night ramp hue (80% desaturation) and dims
+    it with a tone curve. Shadows keep their value; mid-tones and highlights drop to 60%. A flat
+    multiply was tried first and failed: it shrank the dark-outline-on-dark-floor contrast that keeps
+    Adrian readable. Per pixel only, so no blur and no bloom. Like lighting, it changes on-screen
+    colours, not the art.
+  - **Interactables:** a 1 px opaque crimson rim built from the object's own alpha, pulsing from
+    Crimson 4 toward Crimson 5, drawn above the dimmed world. Clues also shed a few 1×1 crimson
+    particles.
+  - **Without Senses:** every interactable shows a slow 1 px warm glint (Candle 5), so nothing
+    depends on Senses (§4.3).
+  - **Measured:** Adrian, the door and the clue pass the metric in both locations with Senses on.
+    Adrian's body contrast is low with Senses on (1.8–6.3), so his edges carry it.
 
 ---
 
@@ -422,7 +472,9 @@ same day.
   |---|---|---|
   | `generative-ai` | Produced by a generative image model, after only mechanical processing (conversion, quantisation, artefact cleanup) | Yes: disclose |
   | `ai-assisted` | A generative-AI source **substantially** modified by a human; the changes and the time spent are recorded | Yes (project reading: "created with the help of AI tools") |
-  | `procedural` | Produced by an algorithm or code (noise, gradients, code-specified pixel maps); records who wrote the code, and whether an AI tool wrote it or chose the pixels | No if human-written with no AI input; otherwise **`uncertain: review`** |
+  | `procedural` | Produced by an algorithm or code (noise, gradients, palette tools); records who wrote the code, and whether an AI tool wrote it. Pixel maps an AI tool chose the pixels for are `ai-pixel-map` | No if human-written with no AI input; otherwise **`uncertain: review`** |
+  | `ai-referenced` | Pixels drawn **by a person** without converting a generated image; a generative-AI image was only a visual design reference | Yes (project reading); owner confirms per asset |
+  | `ai-pixel-map` | **AI-authored pixel maps, deterministically rasterized** (owner, D11, 2026-11-01): an AI tool (Claude) wrote the text pixel map and `tools/art/render_pixel_map.gd` rendered it. Not human-authored, not procedural. All M3 art | **Yes: Pre-Generated** if shipped (owner, 2026-11-01) |
   | `human-made` | Drawn or edited by a person with no generative-AI source | No |
 
   - Procedural assets are **not** automatically classified as generative AI.
@@ -468,21 +520,37 @@ views and frames. The workflow therefore treats a generated image as a **referen
 2. **Generate in ChatGPT** (the owner): one conversation per asset, so follow-up edits keep the
    subject. Archive each original PNG unmodified, and record the prompt in the provenance ledger.
 3. **Select** one. Keep only the selected source, in `art_source/ai/<asset_id>/`.
-4. **Convert automatically:**
-   - remove the background and crop;
-   - downscale to the target size with area sampling, comparing variants;
-   - quantise to the master palette, without dithering;
-   - make alpha fully opaque or fully transparent;
-   - optionally apply the §4.2 outline.
+4. **Convert automatically** with `tools/art/convert_reference.gd`:
+   - **Background removal** happens only with an explicit `--background` colour and tolerance. The
+     colour is never guessed.
+   - Optionally use `--region` (one view of a sheet) and `--trim`.
+   - Downscale with **area sampling** or **nearest-neighbour**. `--sheet` writes both at 1×, 2× and 4× for
+     comparison. **Area sampling is the preferred initial method**; nearest-neighbour is kept as an
+     alternative (owner, 2026-11-01). Both turn small details into neighbouring colours or stray edge
+     pixels, so **both need the manual cleanup in step 5**.
+   - Map colours to the master palette, without dithering.
+   - Make alpha fully opaque or fully transparent.
+   - Optionally add a 1 px outline in a palette colour. It is a plain outline; the selective outline
+     in §4.2 is finished by hand.
+   - The input file is never modified.
 5. **Clean up by hand** in Pixelorama or LibreSprite: fake-pixel artefacts, symmetry, faces and
    readability at 1×. Log the time spent and the changes made; these are the human contribution.
 6. **Animate from the cleaned master frame** (pose edits). Frames are not generated one by one.
-7. **Automated checks:**
-   - size and grid;
+7. **Automated checks** with `tools/art/check_asset.gd`:
+   - frame size (sheets must be whole frames) and grid;
    - palette membership;
-   - transparency;
-   - pixel alignment;
-   - frame consistency (canvas, feet baseline, colour count).
+   - no pure black or white;
+   - alpha only 0 or 255;
+   - the feet baseline. It is supplied with `--baseline` or a `--meta` file and is never inferred.
+
+   - **pixel_scale:** fails art that was scaled up (every run of identical pixels a multiple of N),
+     which is how mixels get in;
+   - **frames:** in an animation sheet, each row's frames keep the same top row within 2 px (bob), the
+     same horizontal centre within 3 px, and no colour the row's first frame lacks. `--atlas` skips
+     this for tilesets and prop atlases.
+
+   Exit code 0 means valid, 1 invalid, 2 usage error. `tools/art/check_ledgers.gd` checks the ledgers
+   (step 8), and `tools/art/art_readability.gd` measures greyscale readability in real captures (§4.3).
 8. **Review:** the owner approves the asset individually, and its ledger status becomes
    `release-approved`.
 
@@ -496,8 +564,41 @@ views and frames. The workflow therefore treats a generated image as a **referen
 | Godot import | Lossless, no mipmaps, nearest filter. Sprite frames set up in `SpriteFrames` resources |
 | Naming | `snake_case`: `adrian_walk_down.png`, `tiles_exterior_stone.png`, `portrait_adrian_grief.png` |
 | Image generation | **ChatGPT's built-in image generation** (owner decision, 2026-11-01). No other services and no subscriptions. Terms reviewed per §10 before the first use |
-| Conversion and checks | Free scripts (for example Python with Pillow) for conversion; checks run headless alongside the project validator |
-| Palette | The master palette is kept as a `.gpl` file (readable by Pixelorama, LibreSprite and GIMP) in `art_source/palette/`, with a PNG swatch in `assets/` |
+| Conversion and checks | **Godot-native GDScript tools** in `tools/art/`, run headless (commands in `CLAUDE.md`): `convert_reference.gd` (workflow step 4) and `check_asset.gd` (step 7). No external dependencies |
+| Palette | **`art_source/palette/gravenholm.gpl`** (51 colours, exactly the §3 values; readable by Pixelorama, LibreSprite and GIMP) is the single source. The swatch **`art_source/palette/gravenholm_swatch.png`** sits beside it. It is a reference image, not a game asset, and is regenerated by `tools/art/make_swatch.gd`; a test fails if it drifts from the `.gpl` |
+
+### 11.2 Style spec sheet (M3 outcome: **Mixed**)
+`[ESTABLISHED]` (owner, M3 closure, 2026-11-01). The M3 assets and scene are approved and
+`release-approved`. **Outcome Mixed:** the standards below are established and proven in a lit scene,
+but the generated-reference conversion (§11.1) did not survive 16–32 px. The art that works was drawn as text
+pixel maps, not converted. The limitations are in the M3 plan, section 11.
+
+**Source format.** All M3 art is a **text pixel map** in `art_source/` (one character per pixel, legend
+symbols naming master-palette colours, `.` transparent; format at the top of
+`tools/art/art_pixel_map.gd`). `tools/art/render_pixel_map.gd` renders it to `assets/`. Off-palette
+pixels cannot exist, every pixel shows in a diff, and nothing outside Godot is needed. A generated
+image may still be used as a **design reference**, but it is not converted into the sprite. Art Claude
+writes this way is method `ai-pixel-map` (§10).
+
+| Area | Standard |
+|---|---|
+| Characters | 32×32 frames; feet on row 31; body about 14–16 px wide (§5.1). Sheets have one row per direction: down, up, right. Left is right mirrored at runtime |
+| Animation | Idle 4 frames at **6 fps**; walk 6 frames at **10 fps**, starting on the down (bob) frame so every colour of the row is in frame 0. Bob at most 2 px, centre drift at most 3 px (`check_asset` frames rule) |
+| Adrian's ramps | Coat Night 4–6 with Night 1–2 outline; collar lining Crimson 3–4; shirt Bone 1–2; hair and boots Wood 1–4; buttons and details Stone 1–2; skin Vampire skin 2 (base) and 3 (shadow). Warm skin stays for humans (§3.2) |
+| Outline | 1 px selective (§4.2), and it must differ in value from what the object stands against |
+| Portraits | 64×64, at most 16 colours, same ramps as the sprite |
+| Tiles | 16×16, no outline, value contrast only. Street: cobbles, flagstones, kerb, masonry, brick, roof, water, canal edge. Interior: boards, wallpaper, wainscot, wall cap, rug |
+| Props | 32×48 cells, bottom-centred, one atlas (`check_asset --atlas`) |
+| Interactables | Readable without Senses: a 1 px warm glint; with Senses, the crimson rim (§8.3) |
+| Lighting presets | Street ambient (0.40, 0.47, 0.66), lamps `#FFB050` energy 1.0, moonlight `#8397B8` 0.55. Interior ambient (0.36, 0.32, 0.36), one candelabra at energy 1.5, window moonlight 0.3. Smooth falloff; flicker on energy only (6–8%) |
+| Checks | `check_asset` (all rules), `check_ledgers`, and the readability metric (§4.3) in normal and Senses states |
+
+**Prompt template for design references** (ChatGPT, owner-run; used once in E1a): the full brief,
+style block and gate are in `.claude/plans/m3-e1a-adrian-reference.md`. Keep its fixed parts: 1890s
+fictional northern European port city; top-down 3/4 view; front, side and back on a plain flat
+background; limited palette; no artist names, game titles or third-party images. E1a showed what a
+reference is good for: costume, colours and silhouette. Proportions and pixel detail are drawn, not
+taken from it.
 
 ---
 
@@ -524,7 +625,11 @@ Run this on every new asset or set sample:
 
 | Date | Change |
 |---|---|
+| 2026-11-01 | **M3 approved and closed by the owner.** All M3 assets approved. D11 decided: method `ai-pixel-map` (AI-authored pixel maps, deterministically rasterized), Steam Pre-Generated if shipped (§10); `ai-referenced` now means person-drawn pixels only |
+| 2026-11-01 | M3 completed by Claude, outcome **Mixed**, pending the owner's review: style spec sheet (§11.2); readability metric with its timing disclosed (§4.3); outline finding (§4.2); smooth light falloff (§8.1); Enhanced Senses as built (§8.3). All M3 assets are `candidate` |
 | 2026-11-01 | First version from the Milestone 1 brief. All standards are proposals pending the M3 art test |
+| 2026-11-01 | M3-T1 approved by the owner. Area sampling is the preferred initial reduction method and nearest-neighbour the alternative, with manual cleanup after both (§11.1). Dark clothing on dark floors needs deliberate palette design (§4.3). The synthetic test fixture showed the conversion's limits, not production-art quality |
+| 2026-11-01 | M3-T1: master palette file and swatch in `art_source/palette/` (§11); conversion and check tools described in §11.1 |
 | 2026-11-01 | Q-05 and Q-26 decided (§1): the 1890s; a fictional northern European port city with period-inspired gothic architecture. ChatGPT data controls rule added (§10) |
 | 2026-11-01 | Owner corrections: reference images come from ChatGPT's built-in image generation; assets are classified by **actual production method** (generative AI, AI-assisted, procedural, human-made), with uncertain Steam cases flagged for review rather than every code-made asset being treated as generative AI (§10). The provenance ledger is now `assets/PROVENANCE.md` and covers all assets made for the project |
 | 2026-11-01 | Owner decision: **AI-assisted art pipeline** at $0. AI-generated artwork may become final assets after individual review. New provenance ledger, reference rules, service-terms review, copyright and Steam disclosure notes (§10). Conversion workflow (§11.1). Store-page and marketing use is open (Q-52) |

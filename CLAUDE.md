@@ -6,11 +6,45 @@ vampire families through political manipulation **and** aggressive operations. T
 are Exploration, Recruitment, Manipulation and Combat. About 4–6 hours.
 
 **Current state:** M1 (design foundation) and M2 (Godot 4.7.2 setup and technical trial) are complete
-and approved by the owner. M3 (art direction test) is fully planned
-(`.claude/plans/m3-art-direction.md`) and starts only when the owner approves its first task.
+and approved by the owner. **M3 (art direction test) is complete and approved (2026-11-01)**
+(`.claude/plans/m3-art-direction.md`, section 11). All six M3 asset files are `release-approved`, method
+`ai-pixel-map`; `check_ledgers --release` passes. Changing an approved asset needs a new approval
+(hashes in `assets/PROVENANCE.md`).
 Renderer: Forward+. Pixel snapping: 2D transforms on. **No gameplay code exists yet**;
-`tests/tech_trial/` is a disposable experiment, not game code, and is deleted before M4. Check
+`tests/tech_trial/` and `tests/art_scene/` are disposable experiments, not game code, and are deleted before M4. Check
 [docs/ROADMAP.md](docs/ROADMAP.md) for the current milestone before starting any work.
+
+## Collaboration workflow (owner's standing instruction, 2026-11-01; applies to the whole project)
+
+The owner reviews work with ChatGPT. Keep the handoffs between the two few and complete.
+
+1. **Batch related work.** Finish every logically related task in the current approved milestone or
+   phase before preparing a handoff. Don't ask for a review after each small step.
+2. **Make routine decisions independently.** Implementation, technical and minor design choices are
+   yours when they:
+   - stay within the approved architecture and design;
+   - don't contradict an established decision;
+   - don't materially change scope;
+   - are cheap to reverse.
+
+   Record each one in the relevant plan or document.
+3. **Escalate only these:**
+   - a change to established game design or story canon;
+   - an architectural decision with significant long-term consequences;
+   - spending money, or adding an external dependency;
+   - a real risk of losing work or breaking existing functionality;
+   - a visual asset that needs the owner's explicit approval;
+   - an ambiguity the existing documents cannot reasonably resolve.
+4. **One consolidated handoff** when a review is needed. It covers:
+   - what was completed and the important decisions made;
+   - the files changed;
+   - test and validation results;
+   - screenshots or comparison sheets where relevant;
+   - outstanding issues;
+   - the specific decisions that need approval, all together rather than across separate messages.
+5. **Checkpoints stay.** Never pass an explicit approval gate silently. Keep doing the work that doesn't
+   depend on it. Never commit without explicit authorisation.
+6. **Short progress updates.** Don't interrupt implementation with unnecessary status messages.
 
 ## Read before working
 
@@ -165,10 +199,22 @@ session. If it is missing, find the Godot 4.7.2 executables and ask the owner be
 | **Run the unit tests** | `.\addons\gdUnit4\runtest.cmd --headless -a res://tests --ignoreHeadlessMode` (needs `$env:GODOT_BIN`). Exit 0 means pass, 100 means fail; reports go in `reports/` (git-ignored). Add `-c` to continue after the first failure. Run it from PowerShell; calling the `.cmd` through Git Bash mangles its arguments |
 | Run a scene | `& $env:GODOT_BIN --path . --scene res://path/to/scene.tscn`. There is no main scene yet; once one is set, `--path .` alone runs the game |
 | Choose renderer or GPU for a run | Add `--rendering-method forward_plus` or `gl_compatibility`, and `--gpu-index <n>` (Forward+ only; this machine's indices are in `CLAUDE.local.md`) |
-| M2 trial (disposable) | `... --path . --scene res://tests/tech_trial/candle_room.tscn -- <options>`. For a jitter recording: `--fixed-fps 60` before `--scene`, then `-- --walk --pixel-camera --record=<absolute dir>`. `--snap=off` overrides the project setting. Options are listed at the top of `candle_room.gd` |
+| **Convert a reference image (M3)** | `& $env:GODOT_BIN --headless --path . -s res://tools/art/convert_reference.gd -- --in=<png> --out=<png> --size=32x32 [--background=#RRGGBB --background-tolerance=N] [--trim] [--resize=area\|nearest] [--outline=#0B0E1A] [--sheet=<png>]`. Exit 0 converted, 1 failed, 2 bad arguments. All options are listed at the top of the script |
+| **Check an asset (M3)** | `& $env:GODOT_BIN --headless --path . -s res://tools/art/check_asset.gd -- --in=<png> --size=32x32 [--grid=16] [--baseline=N] [--atlas] [--max-bob=2] [--max-shift=3] [--no-frame-colours] [--no-pixel-scale] [--meta=<json>]`. Exit 0 valid, 1 invalid, 2 bad arguments. Rules: size, grid, palette, pure black or white, alpha, baseline (never inferred), pixel_scale (upscaled art), frames (animation-sheet consistency per row; use `--atlas` for tilesets and prop atlases) |
+| **Render a pixel map (M3)** | `& $env:GODOT_BIN --headless --path . -s res://tools/art/render_pixel_map.gd -- --in=<art_source/...txt> --out=<assets/...png>`. Text pixel maps are the source of all M3 art (format at the top of `tools/art/art_pixel_map.gd`) |
+| **Check the ledgers (M3)** | `& $env:GODOT_BIN --headless --path . -s res://tools/art/check_ledgers.gd [-- --release]`. Fails when a file under `assets/` has no `ASSET_LICENSES.md` row, a row is stale or invalid, or a project-made asset has no `PROVENANCE.md` entry. `--release` also fails on any file under `assets/` that is not `release-approved` (except `assets/placeholder/`) and on any asset referenced by game content (outside `tests/`, `tools/`, `addons/`) that is not `release-approved` |
+| Regenerate the palette swatch | `& $env:GODOT_BIN --headless --path . -s res://tools/art/make_swatch.gd` (after any change to `art_source/palette/gravenholm.gpl`) |
+| Run only the art-tool tests | `.\addons\gdUnit4\runtest.cmd --headless -a res://tests/art --ignoreHeadlessMode` |
+| M2 trial (disposable) | `... --path . --scene res://tests/tech_trial/candle_room.tscn -- <options>`. For a jitter recording: `--fixed-fps 60` before `--scene`, then `-- --walk --pixel-camera --record=<absolute dir>`. `--snap=off` overrides the project setting. `--sprite=<png>` shows a PNG as the lit figure (feet at its origin; walks with `--walk`). Options are listed at the top of `candle_room.gd` |
+| M3 art scene (disposable) | `& $env:GODOT_BIN --path . --scene res://tests/art_scene/art_scene.tscn [-- --location=street\|interior] [--falloff=smooth\|stepped]`. Captures with readability numbers: `--gpu-index 0 --fixed-fps 60` before `--scene`, then `-- --capture=<absolute dir>` (prints READABILITY lines, then CAPTURE_DONE). GPU timing: `-- --perf` (`--gpu-index 1` is the Radeon 610M). Options are listed at the top of `art_scene.gd` |
 | Export a Windows build | Export templates are installed (`%APPDATA%\Godot\export_templates\4.7.2.stable\`). There is no export preset until M12; then `--headless --path . --export-release "<preset>" builds\<name>.exe` |
 
 Before claiming a change works, run at least the validator and the unit tests, and say which ones ran.
+
+After adding a script with a `class_name`, run the re-import command once, so Godot registers the class
+before the validator or the tests run. The GdUnit4 runner always prints two "Remote Debugger ...
+127.0.0.1:0" ERROR lines. They are harmless runner noise (exit code 0); judge a run by its exit code and
+"Overall Summary" line.
 
 ## Keeping documents current
 

@@ -1,0 +1,59 @@
+GIMP Palette
+Name: Gravenholm master palette
+Columns: 8
+#
+# Blood & Sovereignty master palette, from Art Bible section 3 (single source of truth for the art tools).
+# 51 colours: core ramps (dark to light), 5 skin starting tones, their 5 vampire variants (desaturated and
+# cooled, M3), and the family accent pairs. Change colours only together with Art Bible section 3.
+# No pure black (#000000) or pure white (#FFFFFF).
+ 11  14  26	Night 1 #0B0E1A
+ 20  27  45	Night 2 #141B2D
+ 30  42  68	Night 3 #1E2A44
+ 43  59  92	Night 4 #2B3B5C
+ 61  82 120	Night 5 #3D5278
+ 90 112 150	Night 6 #5A7096
+131 151 184	Night 7 #8397B8
+ 42  44  51	Stone 1 #2A2C33
+ 63  66  76	Stone 2 #3F424C
+ 92  96 107	Stone 3 #5C606B
+133 138 148	Stone 4 #858A94
+180 184 191	Stone 5 #B4B8BF
+ 58  10  18	Crimson 1 #3A0A12
+ 94  15  28	Crimson 2 #5E0F1C
+140  26  43	Crimson 3 #8C1A2B
+184  41  61	Crimson 4 #B8293D
+224  74  90	Crimson 5 #E04A5A
+ 74  42  20	Candle 1 #4A2A14
+138  74  28	Candle 2 #8A4A1C
+201 116  31	Candle 3 #C9741F
+240 160  51	Candle 4 #F0A033
+255 210 122	Candle 5 #FFD27A
+255 241 201	Candle 6 #FFF1C9
+ 46  30  26	Wood 1 #2E1E1A
+ 74  48  38	Wood 2 #4A3026
+107  70  54	Wood 3 #6B4636
+142  98  72	Wood 4 #8E6248
+ 31  58  51	Moss 1 #1F3A33
+ 47  90  74	Moss 2 #2F5A4A
+ 94 140 106	Moss 3 #5E8C6A
+185 174 152	Bone 1 #B9AE98
+232 220 196	Bone 2 #E8DCC4
+246 240 226	Bone 3 #F6F0E2
+242 201 160	Skin start 1 #F2C9A0
+212 154 115	Skin start 2 #D49A73
+160 106  74	Skin start 3 #A06A4A
+107  68  48	Skin start 4 #6B4430
+ 62  38  24	Skin start 5 #3E2618
+222 195 169	Vampire skin 1 #DEC3A9
+190 151 127	Vampire skin 2 #BE977F
+140 106  87	Vampire skin 3 #8C6A57
+ 91  69  59	Vampire skin 4 #5B453B
+ 51  39  34	Vampire skin 5 #332722
+ 75  42  79	Veyr plum #4B2A4F
+201 165  74	Veyr gold #C9A54A
+ 62  74  52	Draven olive #3E4A34
+124 138 106	Draven iron #7C8A6A
+ 63 138 132	Morvane verdigris #3F8A84
+168 201 160	Morvane pale green #A8C9A0
+ 28  26  31	Sable charcoal #1C1A1F
+154 160 168	Sable pewter #9AA0A8

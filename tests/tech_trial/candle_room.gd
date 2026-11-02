@@ -20,6 +20,9 @@ extends Node2D
 ##                                 figure positions per frame), then quit. Freezes light flicker.
 ##                                 Use with --fixed-fps 60 so every frame advances exactly 1/60 s.
 ##   --frames=<n>                  frames to record (default 420)
+##   --sprite=<png>                show this PNG (res:// or absolute path) as the figure, lit like everything
+##                                 else, with its origin at the feet (bottom centre). Walks with --walk,
+##                                 otherwise stands where the placeholder figure stands
 
 const NIGHT := Color("#0B0E1A")
 const STONE_DARK := Color("#2A2C33")
@@ -75,6 +78,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _camera == null:  # the room was not built (a --sprite failed to load); the scene is quitting
+		return
 	_t += delta
 	if not _args.has("record"):
 		_flicker()
@@ -127,7 +132,10 @@ func _build_room() -> void:
 	_add_pillar(Vector2(-120.0, 10.0))
 	_add_pillar(Vector2(120.0, 10.0))
 	_add_table_with_candles(Vector2(-40.0, 40.0))
-	if _args.has("walk"):
+	if _args.has("sprite"):
+		if not _add_sprite_figure(str(_args["sprite"])):
+			return
+	elif _args.has("walk"):
 		_add_walking_figure()
 	else:
 		_add_figure(Vector2(30.0, 50.0))
@@ -264,6 +272,24 @@ func _add_walking_figure() -> void:
 	add_child(_figure)
 	if _args.has("record"):
 		img.save_png(str(_args["record"]).path_join("figure.png"))
+
+
+func _add_sprite_figure(path: String) -> bool:
+	# A supplied sprite (for example an M3 conversion), lit normally. Origin at the feet (Art Bible §5.1).
+	var image := Image.new()
+	var error := image.load(ProjectSettings.globalize_path(path))
+	if error != OK:
+		printerr("ERROR: --sprite could not load '%s' (%s)" % [path, error_string(error)])
+		get_tree().quit(1)
+		return false
+	var sprite := Sprite2D.new()
+	sprite.texture = ImageTexture.create_from_image(image)
+	sprite.centered = false
+	sprite.offset = Vector2(-floorf(image.get_width() / 2.0), -image.get_height())
+	_figure = sprite
+	_figure.position = WALK_PATH[0] if _args.has("walk") else Vector2(30.0, 50.0)
+	add_child(_figure)
+	return true
 
 
 func _point_on_walk_path(distance: float) -> Vector2:
