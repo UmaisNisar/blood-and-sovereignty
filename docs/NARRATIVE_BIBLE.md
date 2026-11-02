@@ -462,7 +462,9 @@ characterisation, dialogue and authored scenes, never through a morality meter.
 
 `[ESTABLISHED]` **Accidental harm is not deliberate targeting.** Accidental harm to bystanders strains the
 relationship in proportion to its severity and circumstances; *deliberately* choosing innocents as
-targets crosses hard line 2.
+targets, or using them as leverage (for example threatening someone's family to coerce them), crosses
+hard line 2, even when no one is physically hurt (Q-58). A threat that is neither leverage nor harm
+strains the relationship but is not a crossing (Q-57).
 
 `[ESTABLISHED]` **When a hard line is crossed (Q-49):**
 - It causes a **serious rupture**. She may withdraw cooperation, refuse to take part in operations,
@@ -598,6 +600,11 @@ turns someone unwilling, or a dying candidate who cannot be informed in time.
   imprecise but never false. (GDD §12.4.8.)
 - **Seraphina's boundaries are character, not rules.** She argues, withdraws and warns before anything
   breaks. A hard-line crossing is an authored scene, never a silent stat change.
+- **Quests and dialogue are built around player agency** (owner requirement, 2026-11-01;
+  [GDD §8A](GAME_DESIGN_DOCUMENT.md#8a-player-driven-dialogue-and-branching-quests)). Design every
+  main-story quest in the quest-design template, and its important conversations in the dialogue
+  template ([templates/](templates/)), before writing lines. Responses are different readings of Adrian
+  (§4), never a different person.
 
 ---
 
@@ -747,6 +754,8 @@ Open details to settle with Q-01:
 | Date | Change | By |
 |---|---|---|
 | 2026-11-01 | First version from the Milestone 1 brief. All non-brief content tagged `[PROPOSED]`. | Claude (draft for owner review) |
+| 2026-11-01 | Q-57 and Q-58 decided: hard line 2 wording clarified in Seraphina's hard lines (threats, leverage, harm). | Owner decision, recorded by Claude |
+| 2026-11-01 | Owner requirement (player-driven dialogue and branching quests) recorded in GDD §8A. §8 gains a pointer to the quest and dialogue templates. No story canon changed. | Owner requirement, recorded by Claude |
 | 2026-11-01 | Added §5A: the love interest requirement (R-1 to R-10, F-18, F-19) as established; character, gender, name, Clara-link and death options as proposals; Q-28 to Q-35. | Claude (draft for owner review) |
 | 2026-11-01 | Q-51 decided: no numerical family attributes or relationship scores for the player; qualitative intelligence through Adrian's perspective. §0A and §8 updated; F-46 added. | Owner decision, recorded by Claude |
 | 2026-11-01 | Genre and creative identity established: added §0A (identity, one-sentence description, what each genre layer means for the writing) and F-45. | Owner decision, recorded by Claude |

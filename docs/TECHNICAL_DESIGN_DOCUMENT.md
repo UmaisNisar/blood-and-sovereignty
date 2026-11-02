@@ -480,12 +480,16 @@ Factions.standing(family)   Quests.start(id)           Quests.complete_objective
 Factions.attribute(family, name)   Factions.relation(a, b)   Factions.reputation_level(name)   Factions.civilian_harm_band()
 ```
 
+The player-driven dialogue requirement (GDD §8A) narrows this further. Dialogue changes state only
+through reusable consequence bundles, and the M5 spike gains extra acceptance criteria (§8.4.4).
+
 ### 8.2 Quests `[PROPOSED]`
 - A quest is a `QuestData` with a list of objectives. Status: `inactive → active → completed | failed`.
 - Objectives are completed by **explicit calls** (from dialogue, triggers or operation results) or by
   `EventBus.objective_event(id)`. No generic condition language. If a quest needs special logic, it gets
   a small script. (Quests may reuse the closed `ConditionData` set from §5.1 for availability checks.)
 - The journal UI reads `Quests` state and `QuestData` text. Nothing more.
+- Approaches, convergence, failure and recorded outcomes extend this model in §8.4.
 
 ### 8.3 Operations and the night cycle `[PROPOSED]`
 - Templates T1–T4 are **playable**: choosing one sends Adrian to a location with that operation's quest
@@ -504,6 +508,153 @@ Factions.attribute(family, name)   Factions.relation(a, b)   Factions.reputation
   7. Build the dawn report, then autosave.
 - The final war (GDD §14) reuses the same resolver idea: `WarResolver` is pure logic and unit-tested
   with tables of inputs and expected results.
+
+### 8.4 Player-driven dialogue and quests `[PROPOSED]`
+**The requirement** is GDD §8A (B-1 to B-10), established by the owner on 2026-11-01. This section is the
+proposed architecture for it; nothing is built.
+- **What it extends:** §5.1 (data), §6 (saves), §8.1–8.3 (dialogue, quests, operations) and §10.1 (the
+  pure rules).
+- **What it adds:** **no new autoload**, and no new dependency beyond the dialogue addon already under
+  evaluation in §8.1.
+
+**Goals** (B-9):
+- data-driven, with reusable conditions and consequences;
+- persistent through the existing checkpoint saves;
+- deterministic;
+- testable with GdUnit4;
+- small.
+
+#### 8.4.1 Data model
+
+| Class | Key fields | Notes |
+|---|---|---|
+| `ConditionData` (existing, §5.1) | **New types, approved under Q-53:**<br>• a named NPC's attitude<br>• recruit state or loyalty band<br>• a quest's status, approach or outcome<br>• a choice tag recorded<br>• intelligence tier on a family<br><br>**Deferred:** has item (until Q-20); Seraphina's relationship state (until her M10 state design) | Still a closed list, still not a scripting language. Conditions may read internal values; text never shows them (Q-51) |
+| `StoryEffectData` (new, closed list, Q-53) | One of:<br>• set or clear a story flag<br>• set a named NPC's attitude<br>• record a choice tag<br>• quest: start, complete an objective, record the approach or outcome, fail<br>• recruit state: met, candidate, refused (under the existing recruitment rules)<br><br>**Deferred:** give or take an item (until Q-20). **Excluded:** change money (for now); any informed-consent effect | Applied immediately to `GameState`, `Quests` and `Roster`. **Informed consent is never a consequence:** only the recruitment flow records it, after the candidate's explicit consent (Q-10, Q-53) |
+| `ConsequenceData` (new) | `id` (`csq_…`); `story_effects: Array[StoryEffectData]`; `political_effects: Array[EffectData]`; `reputation_tags`; `civilian_harm` (the same authored shape as in `OutcomeData`) | **One reusable bundle**, shared by dialogue responses, quest approaches and operation outcomes. `OutcomeData` keeps `result`, `exposure` and `attribution`, and holds a `ConsequenceData` instead of its own effect list |
+| `QuestData` (extended, §5.1) | `start_conditions`; `objectives`; `approaches: Array[ApproachData]`; `convergence_objective`; `on_complete` and `on_fail: ConsequenceData`; `fail_conditions` | Template fields 3, 5, 8, 14 and 15 become data. The narrative fields stay in the design note |
+| `ApproachData` (new) | `id` (for example `&"bribe"`); `verb` (Talk, Sneak, Investigate, Fight); `available_if: Array[ConditionData]`; `objectives: Array[StringName]`; `consequence` | At least one approach in every main-story quest has no conditions |
+| Dialogue content | Conversation → nodes (speaker id, lines) → responses (text, `approach`, conditions, consequence id, next node) | The file format depends on the runner (§8.4.4) |
+
+- **Level 3 key-figure branches stay operations** (`KeyFigureData.approaches`, §5.1). Playable operations
+  already wrap a quest (§8.3), so one template serves both.
+- **NPC attitude** is a closed enum: `hostile`, `fearful`, `suspicious`, `neutral`, `cooperative`,
+  `trusting` (Q-55, decided 2026-11-01).
+  - It applies only to **named, important NPCs** (with a `CharacterData` id). There is no general
+    population simulation; other NPCs use flags.
+  - It changes only through authored consequences, never by simulation.
+
+#### 8.4.2 Where state lives
+
+| State | Owner | Save section (§6.2) |
+|---|---|---|
+| Flags, items, money | `GameState` (existing) | `game_state` |
+| NPC attitudes (`char_… → attitude`) | `GameState` | `game_state.attitudes` |
+| The choice record: tag, source id, night | `GameState` | `game_state.choices` |
+| Quest status, objectives, approach, outcome | `Quests` | `quests.<id>` |
+| Recruit state, loyalty, informed consent | `Roster` (existing) | `roster` |
+| Seraphina's relationship state and violation record | Its own small state (§10, designed in M10) | Designed in M10 |
+| Political state | `Factions` (existing) | `factions` |
+
+Additions to the §6.2 format, made to version 1 before any save exists:
+
+```json
+"game_state": { "attitudes": { "char_ex_dockworker": "fearful" },
+                "choices": [ { "tag": "threatened_innocent", "source": "quest_ex_draven_warehouse", "night": 9 } ] },
+"quests": { "quest_ex_draven_warehouse": { "status": "completed", "objectives": { "obj_ex_find_shipment_record": true },
+                                           "approach": "sneak", "outcome": "frightened_witness" } }
+```
+
+**Queued political effects never need saving:**
+- Saves happen only at checkpoints (§6.2).
+- Dawn applies the night's queue (§8.3, step 2) before the autosave, so a dusk save always has an empty
+  queue.
+- A chapter-start checkpoint applies the queue the same way. Where no dawn runs yet (the prologue, early
+  Act I), that checkpoint applies it. This needs confirming when M14 is planned.
+
+#### 8.4.3 Runtime flow: pure rules
+Each rule is a `RefCounted` class, following §1 principle 3:
+
+| Class | Does |
+|---|---|
+| `WorldView` | A read-only snapshot of what conditions read, built from the managers. Tests construct one directly |
+| `ConditionEvaluator` (existing, §10.1) | Gains the new condition types and reads a `WorldView` instead of separate state objects |
+| `ConsequenceApplier` (new) | Applies story effects to plain state, and passes choice tags to `LoyaltyRules` and to Seraphina's record. **Returns** the political effects, reputation tags and harm events for the night's queue, rather than applying them |
+| `QuestRules` (new) | Works out the available approaches, objective completion, convergence and failure |
+
+- **The dialogue runner** asks `ConditionEvaluator` which responses are available, and calls
+  `ConsequenceApplier` on the chosen one. **Dialogue files never change state directly.**
+- **Political effects reach `Factions.apply` only at dawn.** No dialogue or quest code calls it.
+- **Determinism:** there is no randomness in dialogue, approach availability or consequences, so the same
+  state and the same choices always give the same result. Family events keep their saved-seed
+  tie-break (§10.1).
+- **Logging:** debug builds log every consequence with its source id, as they do for loyalty and
+  politics.
+
+#### 8.4.4 The dialogue runner: addon or in-house
+**Position: Dialogue Manager is still the better first choice, but only as the layer that holds the
+lines and the flow.** The conditions and consequences stay ours. The M5 spike (§8.1) keeps the final
+decision, with stricter acceptance criteria.
+
+**Why the addon still earns its place:**
+- Writing volume is the largest content cost (GDD §16.2, risk 5).
+- Dialogue in a plain-text format is far quicker to write, review and diff than nested `.tres`
+  sub-resources.
+- The real cost of option C is that authoring format (a parser, or editing in the inspector), not the
+  runner.
+
+**Why its default usage does not fit:**
+- Its inline expressions can call any autoload method. That bypasses the closed condition and effect
+  lists (§5.1).
+- It scatters consequences through text, where they cannot be reused or checked statically.
+
+**The spike's acceptance criteria** (added to the five in §8.1):
+
+1. **Only a narrow bridge.** Dialogue files call only a `StoryBridge` object, passed to the runner when a
+   conversation starts (so it needs no autoload of its own, if the addon allows that):
+   - one function per closed condition type, as in the §8.1 API;
+   - `apply(&"csq_…")` for consequences.
+2. **A GdUnit4 lint test** reads every dialogue file. It rejects any call that is not to the bridge, and
+   any id that is not in a registry.
+3. **No random line selection** in any conversation that has consequences.
+4. **Headless.** A conversation can be driven in a GdUnit4 test, choosing responses by index.
+5. **Each response carries its approach,** through the addon's tags or a naming convention.
+6. **It works on Godot 4.7.2.** This has **not** been verified yet.
+
+**If any criterion fails, use the in-house runner (option C, kept minimal):**
+- `DialogueData` resources: nodes and responses holding `ConditionData` and a consequence id.
+- A pure `DialogueRunner` of a few hundred lines.
+- No editor, no parser, no new syntax.
+- Writing costs more, but the logic is identical.
+
+Either way, content reaches the runner only through the bridge and `ConsequenceData`. Switching later
+means re-authoring the text, not the logic.
+
+#### 8.4.5 Testing (GdUnit4)
+- **Table tests** for every new condition type and every story-effect type, each with a passing case and
+  a deliberately failing case.
+- **`ConsequenceApplier` tests:**
+  - political effects are returned and queued, not applied;
+  - choice tags reach `LoyaltyRules`.
+- **Quest path tests,** one per approach (template field 17):
+  - start from the start conditions;
+  - play the approach's objectives and consequence;
+  - assert that the quest converged, and that the template's field-10 state is set.
+- **Content lint,** one suite over the explicit registries (§5.3):
+  - every id resolves;
+  - every main-story quest has a convergence objective and an unconditional approach;
+  - no dialogue file or consequence bundle records informed consent, and only the recruitment flow can
+    (Q-53);
+  - only the Q-53 condition and effect types are used;
+  - dialogue files call only the bridge.
+- **The save round trip** covers attitudes, the choice record, and each quest's approach and outcome.
+- **Branch reachability through the debug menu,** per act (Roadmap M14–M17).
+
+#### 8.4.6 Deliberately not built
+- Dialogue stats, skill checks or dice (B-4).
+- Per-NPC simulation, NPC schedules or numeric relationship scores (GDD §12.8, Q-55).
+- A visual node editor, or a general scripting language in content.
+- Automatic effects from approach categories (Q-54).
+- Saving in the middle of a conversation or a night. Saves stay at checkpoints only.
 
 ---
 
@@ -569,7 +720,8 @@ Roster (autoload)                                 Factions (autoload)
   completed. It is **not a strike counter**: authored scenes read the record to judge a repeat by
   severity and context (GDD §7A.3, Q-49).
 - **Informed consent is enforced in data, not only in writing** (Q-10). A recruit can be turned only if
-  their state records informed consent, which is set by dialogue alone. The turn action does not exist
+  their state records informed consent, which only the recruitment flow sets, after the candidate's
+  explicit consent (Q-53); no consequence bundle or dialogue approach can set it. The turn action does not exist
   without it, and **no code path turns an unwilling character**.
 - Standing transitions are validated (for example *Allied* cannot jump straight to *At war* without a
   story flag), so invalid states fail loudly in debug builds.
@@ -620,6 +772,7 @@ GDD §12.4–12.6. Not implemented; this is the intended shape.
 | Art in a real scene (M3) | `tests/art_scene/` (disposable) captures each location in normal and Enhanced Senses states and measures readability with `ArtReadability` (Art Bible §4.3); `--perf` reports GPU time. Assets are checked with `check_asset.gd` and the ledgers with `check_ledgers.gd` | Every new or changed asset; before any asset is approved |
 | Pure logic (resolvers, loyalty rules, save migration, standing transitions) | Unit tests with **GdUnit4 6.2.2** (chosen by the owner in M2; `addons/gdUnit4/`). Test suites are `*_test.gd` files under `tests/` extending `GdUnitTestSuite`. Headless runs need `--ignoreHeadlessMode`. Exit code 0 means pass, 100 means fail | Every change to that logic |
 | Save round trip | Test: build state, save, reset, load, compare | Every change to saved state |
+| Dialogue and quests (§8.4.5) | GdUnit4: table tests for conditions and story effects, a quest path test per approach, and a content lint (ids resolve, an unconditional approach in every main-story quest, no consent on Intimidating or Deceptive responses, dialogue files call only the bridge) | From M5 (dialogue) and M7 (quests); every change to dialogue or quest content |
 | Gameplay | Manual play in the editor against a checklist per milestone | End of each milestone |
 | Story states | **Debug menu** (debug builds only): set flags, jump to chapters, change loyalty and standing, add items; later also family attributes, relations and reputation, and forcing a family event | Built in M6, extended in M11; essential for testing a branching story |
 | Family simulation | Table-driven unit tests for `FamilyTurn`, `Attribution`, `Recovery` and `ReputationRules`; a **headless balance run** that plays 40+ simulated nights with scripted strategies (all-violent, all-political, mixed) and reports values that run away, such as every family at 0 or no family ever recovering. It also asserts that **no family is ever eliminated before the finale** | M11, and after every change to events or numbers |
@@ -686,3 +839,5 @@ open-world NPC schedules.
 | 2026-11-01 | Seraphina's hard-line crossings stored as a violation record, not a counter | Proposed (owner decision Q-49) | Authored scenes need severity and context to judge a repeat; a counter would make it a two-strike rule |
 | 2026-11-01 | Civilian Harm weight = severity × intent, adjusted by authored circumstances | Proposed (owner confirmation of Q-48) | Proportional consequences while staying deterministic and testable |
 | 2026-11-01 | Political state reaches release UI only through `IntelAssessment` phrases; raw numbers are debug-only | Decided (owner decision Q-51) | No numerical strategy dashboard; numbers stay internal for the simulation, balancing, tests and the war |
+| 2026-11-01 | **Player-driven dialogue and quests** (§8.4): one reusable `ConsequenceData` shared by dialogue, quests and operations; local story effects applied at once, political effects queued for dawn; NPC attitudes and the choice record in `GameState`; approaches and convergence in `QuestData`; pure `ConditionEvaluator`, `ConsequenceApplier` and `QuestRules`; no new autoload | Proposed (owner requirement, GDD §8A); the condition and effect vocabulary is decided (Q-53, 2026-11-01) | Data-driven, deterministic and testable, without a scripting language, and within the dawn-only rule for political change |
+| 2026-11-01 | Dialogue Manager kept as the first choice **for lines and flow only**, behind a `StoryBridge` limited to the closed condition types and consequence ids, enforced by a lint test; a minimal in-house runner is the fallback | Proposed, pending the M5 spike (acceptance criteria revised, §8.4.4) | Its plain-text format saves the most writing time. Its unrestricted expressions would bypass the closed lists |

@@ -45,12 +45,21 @@ The owner reviews work with ChatGPT. Keep the handoffs between the two few and c
 5. **Checkpoints stay.** Never pass an explicit approval gate silently. Keep doing the work that doesn't
    depend on it. Never commit without explicit authorisation.
 6. **Short progress updates.** Don't interrupt implementation with unnecessary status messages.
+7. **Development progress over approval cycles** (owner, 2026-11-01). Work autonomously within the
+   approved vision, architecture, canon and constraints:
+   - complete whole milestones without intermediate reviews, and don't resubmit documentation for
+     ChatGPT review;
+   - resolve minor ambiguities from established decisions, and record the reasoning;
+   - don't ask for approval for reversible, low-risk decisions;
+   - keep the approval gates for major creative decisions, irreversible changes, spending and scope
+     changes, and commit only when the milestone or task is authorised for commit.
 
 ## Read before working
 
 | Before you… | Read |
 |---|---|
 | Write or change anything story-related (dialogue, characters, quests, lore) | [docs/NARRATIVE_BIBLE.md](docs/NARRATIVE_BIBLE.md), the source of truth for canon |
+| Design a quest or an important conversation | [docs/templates/](docs/templates/): required for every main-story quest (GDD §8A) |
 | Design or change a gameplay system | [docs/GAME_DESIGN_DOCUMENT.md](docs/GAME_DESIGN_DOCUMENT.md) |
 | Write code, add scenes, autoloads, resources or saves | [docs/TECHNICAL_DESIGN_DOCUMENT.md](docs/TECHNICAL_DESIGN_DOCUMENT.md) |
 | Touch art, UI visuals, lighting or add any asset | [docs/ART_BIBLE.md](docs/ART_BIBLE.md) |

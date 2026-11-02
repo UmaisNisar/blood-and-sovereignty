@@ -228,7 +228,8 @@ and proposed psychological arc: [Narrative Bible §4](NARRATIVE_BIBLE.md#4-adria
   Vampire power is the thing he gains; investigation is the thing he already has.
 - **Fixed protagonist.** No character creator. Players choose what Adrian does and says within his
   established personality: dialogue options vary in tone (sincere, sarcastic, cold) but never break
-  character.
+  character. `[ESTABLISHED]` (B-1, 2026-11-01) Player-driven dialogue within this fixed character is
+  a core requirement. `[PROPOSED]` The six approaches in §8A.2 replace this tone list.
 
 ---
 
@@ -516,6 +517,254 @@ missions can become "social stealth" (disguise and dialogue).
 `[OPEN Q-21]` Can missions be failed and the story continue? `[PROPOSED]` **Yes, for most operations
 (fail forward)**: failure costs resources, raises notoriety, or loses a recruit's trust, and the story
 moves on. Only a few critical story missions require success.
+
+---
+
+## 8A. Player-driven dialogue and branching quests
+
+`[ESTABLISHED]` (owner requirement, 2026-11-01) **Player-driven dialogue with meaningful quest branching
+and consequences is a core gameplay requirement**, not a minor dialogue enhancement.
+
+> *"Design the quests around player agency from the beginning. Do not bolt choices onto linear quests as
+> an afterthought."* (owner)
+
+This section records the requirement and fits it to the existing design.
+- Templates: [docs/templates/](templates/).
+- Architecture: TDD §8.4.
+- Schedule: the [Roadmap](ROADMAP.md).
+
+Nothing here is implemented. The owner's words are `[ESTABLISHED]`; everything designed beyond them is
+`[PROPOSED]`.
+
+### 8A.1 The requirement (B-1 to B-10)
+`[ESTABLISHED]` The owner's requirement in condensed form. Cite it as B-1 to B-10.
+
+| ID | Requirement |
+|---|---|
+| B-1 | **Agency within a fixed protagonist.** Players shape how Adrian expresses himself, approaches people, handles conflict, makes decisions and develops relationships. They never create his identity or rewrite his personality (§6). The result is different interpretations of Adrian, never a broken character |
+| B-2 | **Meaningful responses.** Important conversations offer about 2–4 meaningful responses, natural and specific to the situation. No generic options that recur regardless of context |
+| B-3 | **Six approaches to draw on**, never all required: Diplomatic, Intimidating, Deceptive, Investigative, Empathetic, Sarcastic or confrontational (§8A.2) |
+| B-4 | **Special dialogue unlocks from what Adrian has learned and done:** discovered information, evidence, faction intelligence, relationships, recruit loyalty, previous decisions, reputation and established actions. **No complicated RPG stat system** just to unlock dialogue |
+| B-5 | **Quests are designed around approaches.** Before anything else, every main-story quest establishes:<br>• its narrative purpose<br>• its primary objective<br>• the information and characters involved<br>• the obstacles<br>• the approaches available, and their consequences<br>• how its outcome affects later content |
+| B-6 | **Three levels of branching:** dialogue variations, different quest approaches, and major narrative branches (§8A.3) |
+| B-7 | **Branch and converge without erasing decisions.** Approaches converge on shared objectives, but the world state they leave stays different. There are never four separate storylines per quest |
+| B-8 | **Consequences persist.** They reach:<br>• NPC relationships<br>• faction politics<br>• recruitment and loyalty<br>• reputation: the internal Ghost, Diplomat, Butcher and Architect, with **no visible morality meter**<br>• Seraphina, whose **established boundaries and independent agency stay intact**<br>• the final war<br><br>Not every minor choice affects the ending |
+| B-9 | **A data-driven, testable architecture:** reusable dialogue and quest data, conditions and consequences, persistent world state, save and restore. Deterministic, and not overengineered. Narrative content stays separate from gameplay logic (TDD §8.4) |
+| B-10 | **Main story first.** A complete 4–6 hour main story comes before any side quests or optional content. The aim:<br>• frequent small variations<br>• different approaches where practical<br>• occasional major branches<br>• a limited number of substantial consequences<br><br>Every system must justify its production cost |
+
+`[ESTABLISHED]` **Templates.**
+- Every main-story quest is designed in the **quest-design template** (17 fields) before it is built.
+- Its important conversations are designed in the **dialogue-design template**.
+- Both are in [docs/templates/](templates/). Their fields are the owner's; the guidance in them is
+  `[PROPOSED]`.
+
+### 8A.2 Adrian's voice and the six approaches
+`[ESTABLISHED]` (B-3):
+
+| Approach | What it covers |
+|---|---|
+| **Diplomatic** | Negotiation, persuasion, compromise |
+| **Intimidating** | Threats, dominance, fear |
+| **Deceptive** | Lies, manipulation, misinformation |
+| **Investigative** | Questioning, observation, uncovering information |
+| **Empathetic** | Understanding, compassion, trust |
+| **Sarcastic or confrontational** | Challenging, provoking, showing Adrian's personality |
+
+`[PROPOSED]` How to use them:
+
+- **A palette, not a menu.** Each conversation offers the two to four approaches that fit the person and
+  the moment. These replace the tone list proposed in §6 ("sincere, sarcastic, cold").
+- **Every option is Adrian's voice** (Narrative Bible §4):
+  - Investigative suits his habit of answering a question with an observation.
+  - Sarcastic options follow "sarcasm is seasoning": they appear when he is afraid, grieving or
+    provoked, and less often as the stakes rise.
+  - Grand speeches are a warning sign in his voice, so options that sound like a ruler belong to the
+    temptation stage (Act III).
+- **No approach labels or colour coding.**
+  - The line itself reads as its approach. The approach is metadata for writers and tests.
+  - Nothing marks an option as good or bad (Q-17).
+- **Unlocks are deterministic gates, never rolls** (B-4). An option is offered because Adrian has
+  something:
+
+  | Unlock source (B-4) | What the condition reads | Existing system |
+  |---|---|---|
+  | Discovered information | A story flag | `GameState` flags |
+  | Evidence collected | An evidence item (**deferred until Q-20**; until then, a story flag records the discovery) | §8.4 Investigate; Q-20 |
+  | Faction intelligence | Adrian's intelligence tier on a family | §12.4.8 |
+  | Relationships | A named NPC's attitude (§8A.4). Seraphina's relationship state is **deferred until her M10 state design** (Q-53) | §7A.3 |
+  | Recruit loyalty | A loyalty band or recruit state | §10.3, §10.4 |
+  | Previous decisions, established actions | The choice record; a quest's approach or outcome | §12.7 tags; §8A.4 |
+  | Reputation | A reputation level (unknown, whispered, known) | §12.6 |
+
+  There are no persuasion stats, no skill checks and no dice.
+- **Cues for unlocked options.** An option unlocked by evidence or information may show a small in-world
+  cue (the evidence's name), so the player sees the investigation pay off. Options unlocked by
+  reputation, loyalty or relationship state show no cue; the character's reaction carries it (Q-43).
+- `[ESTABLISHED]` **Approaches have no automatic effects** (Q-54, owner, 2026-11-01): every effect is
+  authored on the response or the outcome.
+
+### 8A.3 Three levels of branching
+`[ESTABLISHED]` (B-6):
+- **Level 1, dialogue variations.**
+  - Different dialogue and immediate reactions: persuasion leads to cooperation, intimidation to fear,
+    deception to temporary trust.
+  - The quest progresses in much the same way.
+  - Later conversations may differ, without separate quest content.
+- **Level 2, different quest approaches.**
+  - Different ways to reach the same objective: sneak in, bribe a guard, negotiate access, get a key
+    from an informant, or fight.
+  - Each is **genuinely different gameplay**.
+  - Not every quest needs every approach.
+- **Level 3, major narrative branches.**
+  - Reserved for important decisions.
+  - They can change future missions, which characters are available, faction relationships, recruit
+    loyalty, Seraphina's relationship, the political situation, the final war and the endings.
+  - Their consequences are meaningful and understandable.
+
+`[PROPOSED]` How each level is built from what already exists:
+
+| Level | Built from | How often | What it costs |
+|---|---|---|---|
+| 1 | Dialogue conditions, plus consequences on NPC attitude, flags and choice tags | Most important conversations | Lines only |
+| 2 | The four mission verbs (§8.4) and five templates (§12.2):<br>• sneak = Sneak<br>• bribe or negotiate = Talk (money effects are excluded for now, Q-53)<br>• a key from an informant = Investigate (item effects wait for Q-20)<br>• fight = Fight<br><br>No approach gets its own mechanic | Two or three approaches in most critical-path quests | Some layout and encounter work per approach |
+| 3 | Decisions **already in the design:**<br>• key-figure approaches (§12.5)<br>• publishing or leaking an exposure (§12.2)<br>• backing a dissident's coup (§12.4.6)<br>• the Clara killer dilemma (§7)<br>• the choice in Seraphina's personal quest (§7A.2) | One or two per act, plus the finale (§8A.7) | Outcome scenes and delayed consequences |
+
+- **Level 3 consequences use existing systems:** standing, recruit states, war modifiers and Seraphina's
+  record.
+  - The player must be able to trace each one back to the choice (Narrative Bible §8, "Choices have
+    visible results").
+  - Important outcomes are felt in the world (§1A.5).
+- **Level 2 depends on Q-19.** If stealth becomes social stealth, sneaking approaches become disguise
+  plus Talk.
+- **§13's "mostly linear spine" still holds.** The order of critical-path quests is mostly linear. Each
+  quest is built around approaches inside that order, and converges.
+
+### 8A.4 Branch, converge, remember
+`[ESTABLISHED]` (B-7): approaches converge on shared objectives, and convergence never erases the
+decisions that led there.
+
+`[PROPOSED]`
+- **One convergence point per quest:** the objective every approach reaches (template field 15).
+- **What survives convergence is state, not separate content.**
+- **Always reachable.** Every main-story quest has at least one approach with no conditions, so no
+  earlier state can soft-lock the main story.
+
+The kinds of persistent state, using the owner's illustration (dockworker relationship, fear and
+contact, warehouse access method, deception discovered, shipment evidence) in project naming:
+
+| State | Example | Owner (TDD §8.4.2) |
+|---|---|---|
+| Story flags | `flag_…_dockworker_contact`, `flag_…_deception_discovered` | `GameState` |
+| Evidence and key items (deferred until Q-20) | `item_…_shipment_record` | `GameState` |
+| Each quest's approach and outcome | The quest's recorded approach (the "warehouse access method") | `Quests` |
+| NPC attitude | **One qualitative attitude per named, important NPC:** hostile, fearful, suspicious, neutral, cooperative or trusting (Q-55, decided; no general population simulation; other NPCs use flags) | `GameState` |
+| The choice record | Tags such as `broke_deal`, with the source and the night | `GameState`. Read by loyalty rules, Seraphina's beats and RS-5 ("chosen from his record") |
+| Political effects | Standing, relations, attributes, reputation, Civilian Harm, war modifiers | `Factions`, at dawn |
+
+- **Local state changes at once:** flags, attitudes, quest state, recruit state and choice tags (items once
+  Q-20 is decided).
+- **Political state changes only at dawn,** as part of the night's outcome (TDD §8.3, step 2). This keeps
+  the guardrail that the world changes only at dawn and through mission outcomes (§12.8).
+- **Lies can be discovered later,** through an authored, deterministic condition. There is no hidden roll.
+
+### 8A.5 How consequences reach existing systems
+`[PROPOSED]` (B-8). These are the existing systems' rules, referenced rather than repeated:
+
+| System | What dialogue and quest consequences do | Rules that still apply |
+|---|---|---|
+| NPC relationships | Set the NPC's attitude; flags record roles (contact, witness, enemy) | Named, authored characters only, and no simulation (§12.8). Never shown as a number |
+| Faction politics | Political effects from the closed `EffectData` list (§12.4), queued as the night's outcome: standing, relations, attributes, key figures, crises, war modifiers | Applied at dawn. Reported only through intelligence phrases (Q-51). No family eliminated (Q-46) |
+| Recruitment | Recruit state changes (met, candidate, refused), under the existing recruitment rules, and recruitment conditions | Informed consent (Q-10, Q-53) is recorded **only by the recruitment flow after the candidate's explicit consent**. It is never a consequence bundle effect and never inferred from an approach; intimidation and deception can never establish it (§10.5) |
+| Loyalty | Choice tags (§12.7), which each recruit judges by their own values (§10.4) | No gifting. Manipulation tags weigh as much as violence |
+| Reputation | Reputation tags authored on consequential outcomes (§12.6) | Only outcomes others could learn about; **never from tone** (Q-54). Never shown as a meter (Q-43, Q-17) |
+| Civilian Harm | Authored harm events with severity and intent (§12.7) | Accidental harm stays distinct from deliberate targeting. A threat alone is strain, not harm; using innocents as leverage is harm even without injury (Q-57, Q-58) |
+| Seraphina | Choice tags, honesty, and violations recorded with their context (§7A.3; TDD §10) | §8A.6 |
+| Final war and endings | War modifiers, standing, recruit states and Seraphina's state (§14) | Only Level 3 decisions and operations feed the finale |
+
+### 8A.6 Seraphina: agency and boundaries in dialogue
+`[ESTABLISHED]` (B-8; §7A.3–7A.6): her boundaries and independent agency stay intact.
+
+`[PROPOSED]`
+- **Dialogue moves her trust, respect, relationship and willingness to cooperate only through the
+  existing model.**
+  - Tags are read at designed beats, and states change only at those beats.
+  - "Respect" is not a new value. Authored beats read the record: kept terms, honesty when it cost
+    something, restraint.
+- **Adrian can ask; she decides.**
+  - No persuasion line, reputation or unlock makes her comply.
+  - Options that order her, use her contacts without consent, or bargain with her are offered only as
+    authored hard-line 4 choices, and how she responds is hers.
+- **One dialogue choice never completes a reconciliation** (Q-49). An acknowledgement scene opens the
+  door; amends and consistency are quest and record conditions.
+- **Deception.**
+  - She tolerates deception, but being caught lying *to her* moves her trust (§7A.3).
+  - Adrian's deceptions of other people never invoke her name or her contacts.
+- **She is never a quest reward.** No choice "unlocks" her. Whether she joins an operation is her
+  decision.
+
+### 8A.7 Scope
+`[ESTABLISHED]` (B-10):
+- The main story comes first.
+- Side quests and optional content come only after the main story is complete and playable from start
+  to finish.
+- Don't inflate the main story with unnecessary branches.
+
+`[PROPOSED]` Budget, checked at the M13 scope gate:
+- **Level 1:** in most important conversations.
+- **Level 2:** two or three approaches in most of the 12–15 critical-path missions (§16.1).
+- **Level 3:** about 4–6 in the whole main story, counting those already designed (§8A.3).
+- **Substantial delayed consequences:** a handful per act.
+- **Play time is unaffected.** A player sees one approach, so branching costs writing and building time,
+  not the 4–6 hour target.
+- `[ESTABLISHED]` **Main story and side content** (Q-56):
+  - **Main story:** core recruits' storylines, key-figure approaches, and the required operations that
+    advance the central conflict, essential recruitment or the main narrative. The player chooses which
+    required operation to pursue and how to approach it, and is never required to complete every
+    available operation.
+  - **Side content:** optional operations with extra rewards, discoveries or optional character content,
+    side quests and side investigations. Built only after the main story plays from start to finish
+    (Roadmap M17A). The optional-operation budget in §16.1 is unchanged.
+
+### 8A.8 Documents that must follow these principles
+`[PROPOSED]` A list only; none of these has been rewritten.
+
+| Document and section | What it needs |
+|---|---|
+| Narrative Bible §4 (Adrian's voice) | Already compatible. It is the reference for keeping every response in character |
+| Narrative Bible §8 (writing guidelines) | A pointer to the templates (added). Its line-length and "choices have visible results" rules apply to every dialogue note |
+| GDD §6 (fixed protagonist) | Its tone list is replaced by the six approaches (§8A.2) |
+| GDD §7A.2 (relationship scenes and Seraphina's personal quest) | Each scene needs a dialogue note; the personal quest needs a quest note. Both are checked against §8A.6 |
+| GDD §7 and Narrative Bible §5 (Clara: the casebook thread, the killer dilemma) | The casebook thread is written as quests in the template. The killer dilemma is a Level 3 branch, once Q-03 is decided |
+| GDD §10.2 (recruits' three-beat storylines) | Each personal mission and loyalty crisis needs a quest note. Recruitment conversations are checked for consent |
+| GDD §12.5 (key figures and their approaches) | Each figure's approaches are written as Level 2 or 3 approaches in a quest note, starting with Sable's economic operator (Q-50) |
+| GDD §13 (narrative structure) | The critical-path missions are listed per act, each with a quest note before its act starts |
+| GDD §14 (final war set pieces) | The negotiation, infiltration and assault options are Level 2 approaches, written in the template |
+| Roadmap M12 (the vertical slice's content) | The slice's night is designed in the quest template before building (Roadmap M12) |
+| TDD §5.1, §8.1, §8.2 (data and dialogue) | Extended by TDD §8.4 with the Q-53 vocabulary |
+
+No plan in `.claude/plans/` touches dialogue, quests or world state. The M3 plans cover only the art
+test.
+
+### 8A.9 Tensions with existing decisions
+`[PROPOSED]` Where the requirement stretches something already decided. Nothing has been resolved
+silently. All are now decided.
+
+- **Closed condition and effect lists** (§12.8; `CLAUDE.md`). The requirement needs conditions on items,
+  attitudes, loyalty, quest outcomes and intelligence tier, and story effects such as attitudes, items
+  and quest progress. Adding types needs the owner's approval: **Q-53, decided** (items deferred to Q-20,
+  Seraphina conditions to M10; money and generic consent effects excluded).
+- **"No individual humans are simulated"** (§12.8). Per-NPC attitudes are stored, authored state, not
+  simulation, but they stretch the wording: **Q-55, decided** (named, important NPCs only).
+- **Reputation "emerges from behaviour"** (§12.6), but the six approaches could easily become a hidden
+  tone meter: **Q-54, decided** (no automatic effects).
+- **Threatening an innocent** (B-3's Intimidating approach, against Q-47 and Q-48). Threatening is not
+  harm, and hard line 2 is about targeting or leverage: **Q-57 and Q-58, decided**.
+- **Optional operations inside the act milestones,** against the main-story-first rule (B-10): **Q-56, decided** (required operations are main story;
+  optional operations are side content).
+- **The dialogue addon** (TDD §8.1). Its expression language bypasses the closed lists unless it is
+  restricted. TDD §8.4.4 revises the M5 spike criteria; the decision stays with that spike.
+- **Seraphina's "respect"** (B-8), against the existing relationship model. No new value is added
+  (§8A.6). This is a proposal within the existing design.
 
 ---
 
@@ -1120,7 +1369,11 @@ mechanics.
   - deaths of innocent humans
   - civilian casualties during operations
   - harm caused by sabotage
-  - deliberately using innocent humans as leverage
+  - deliberately using innocent humans as leverage, **even without physical injury** (Q-58): threatening
+    an innocent's family to coerce or manipulate someone counts
+- `[ESTABLISHED]` (Q-57, Q-58) **A threat alone is not Civilian Harm.** Threatening an innocent without
+  using them as leverage and without harming them is relationship strain (the `threatened_innocent`
+  tag). Actual harm is assessed separately by severity and intent.
 - Its consequences come through:
   - investigations by humans
   - hostile witnesses
@@ -1142,7 +1395,7 @@ mechanics.
   |---|---|---|---|
   | **Accidental** | Harm Adrian did not foresee and tried to avoid | Lowest | Strains Seraphina in proportion to severity; never a hard-line crossing |
   | **Reckless** | Foreseeable harm accepted to get the job done (for example setting fire to an occupied building) | Higher | Strains her more; recruits who protect humans lose confidence |
-  | **Deliberate** | Innocents chosen as targets or as leverage | Highest | Crosses Seraphina's hard line 2 (§7A.6) and feeds the Butcher reputation strongly |
+  | **Deliberate** | Innocents chosen as targets or as leverage (leverage counts even without injury, Q-58) | Highest | Crosses Seraphina's hard line 2 (§7A.6) and feeds the Butcher reputation strongly |
 
 - The weight is severity (1–3) multiplied by intent (1–3). For example, accidental and minor is +1;
   reckless and serious is +4; deliberate and grave is +9.
@@ -1207,7 +1460,8 @@ RS-5 in Act III, RS-6 in the finale. They fit within the act time targets above.
 them.
 
 **Structure:** a mostly linear spine of critical story missions, with optional operations, recruits and
-side investigations between them. No open-world quest sprawl.
+side investigations between them. No open-world quest sprawl. The critical spine includes the required
+operations among which the player chooses; optional content is built after the main story (Q-56).
 
 `[OPEN Q-07]` Endings. `[PROPOSED]` Three main endings plus epilogue cards:
 1. **The establishment falls, and Adrian refuses the throne**: power is handed to something new
@@ -1304,13 +1558,14 @@ All specifics (resolution, palette, sprite sizes, animation lists, licensing) ar
 | Abilities | 4 |
 | Enemy archetypes | About 5, plus 3–4 bosses |
 | Critical-path missions | About 12–15 |
-| Optional operations | About 10–15 (many reuse locations) |
+| Optional operations | About 10–15 (many reuse locations); side content, built in M17A after the main story (Q-56) |
 | Endings | 3 + failure, with epilogue cards |
 | Mission templates | 5 (T1–T5) with about 6 Infiltration objectives; no per-operation mechanics |
 | Key figures | 8 (2 per family, decided) plus the 4 heads; at least 3 approaches each |
 | Combat share | About 25–35% of play time in a typical playthrough (decided target, to be checked in playtesting) |
 | Family events | About 30–40, mostly dawn-report text plus effects |
 | Reputation reactions | 4 reputations × a few lines for about 10 important characters |
+| Branching (§8A.7) | Level 1 variations in most important conversations; 2–3 Level 2 approaches in most critical-path missions; about 4–6 Level 3 branches in the main story, including those already designed. No side quests before the main story is complete (B-10) |
 
 ### 16.2 Scope risks (honest assessment)
 The brief combines exploration, seven mission types, combat with abilities, recruitment with personal
@@ -1332,7 +1587,10 @@ biggest risks, in order:
 4. **Branching.** Recruits × family states × relationship state × endings grows combinatorially. The
    romance adds a state that several late scenes depend on. Mitigation: shared state
    checks, epilogue cards, and a finale resolved by formula rather than by bespoke scenes for every
-   combination.
+   combination. The player-driven dialogue requirement (§8A) adds pressure here. Its mitigations:
+   approaches converge on shared objectives and differ in state rather than in content, Level 3
+   branches have a budget, and every main-story quest is planned in the quest template before it is
+   built.
 5. **Writing volume.** Recruit storylines, political dialogue, family events and reputation reactions
    are a lot of text. Mitigation: hold the
    recruit count at about 8 and keep lines short (Narrative Bible §8).
@@ -1422,6 +1680,12 @@ All decided by the owner on 2026-11-01. The decision is recorded in the section 
 | Q-47 | Seraphina's hard lines | Four hard lines and her tolerated methods (§7A.6) |
 | Q-48 | Civilian Harm | One internal variable driving narrative consequences, no dashboard (§12.7) |
 | Q-49 | Does crossing one of Seraphina's hard lines end the romance permanently? | A crossing causes a serious rupture; reconciliation needs meaningful acknowledgement and action; repeating the same serious violation can end it permanently; not a two-strike rule, since severity, context and consequences decide (§7A.3) |
+| Q-54 | Do the six dialogue approaches have automatic effects? | **No.** The approach is metadata; effects are authored on responses and outcomes, and reputation comes only from outcomes others could learn about (§8A.2, §8A.5) |
+| Q-55 | How is an NPC's relationship with Adrian stored? | **One qualitative attitude** (hostile, fearful, suspicious, neutral, cooperative, trusting), **only for named, important NPCs**. It changes only through authored consequences; no numbers, and **no general population simulation** (§8A.4, §12.8). Other NPCs use flags |
+| Q-56 | Where does optional content go? | **Main story:** core recruits' storylines, key-figure approaches, and the **required operations** that advance the central conflict, essential recruitment or the main narrative. Players choose which required operation to pursue and how; they are not required to complete every available operation. **Side content:** optional operations giving extra rewards, discoveries or optional character content, plus side quests and side investigations. It is built only after the main story plays from start to finish (Roadmap M17A). The optional-operation budget stays as in §16.1 |
+| Q-57 | Threatening an innocent without harming them | A **strain consequence** (the `threatened_innocent` choice tag), **not Civilian Harm**. Threatening their family crosses Seraphina's hard line 2 (deliberate targeting of innocents, §7A.6). Actual harm is evaluated separately under Civilian Harm (§12.7). Leverage is settled by Q-58 |
+| Q-58 | Threats, leverage and Civilian Harm | Threatening an innocent **without** using them as leverage and **without** harm is relationship strain (Q-57), not Civilian Harm. Threatening an innocent's family to coerce or manipulate someone is **deliberate use of innocents as leverage**: it counts as Civilian Harm even without physical injury, and crosses Seraphina's hard line 2. Actual harm to innocents is assessed separately by severity and intent. Deliberately targeting innocents or using them as leverage crosses hard line 2 (§7A.6, §12.7) |
+| Q-53 | Which condition and effect types does player-driven dialogue add to the closed lists? | **Approved:** conditions on a named NPC's attitude, recruit state or loyalty band, a quest's status, approach or outcome, a recorded choice tag, and a family intelligence tier; effects that set or clear a story flag, set a named NPC's attitude, record a choice tag, advance quest progress, and change recruit state (met, candidate, refused) under the existing recruitment rules. **Deferred:** item conditions and effects until Q-20; Seraphina relationship conditions until her M10 state design. **Excluded:** money effects for now; any generic informed-consent effect. Informed consent is recorded **only by the recruitment flow after explicit consent**; it is never inferred from an approach or a consequence bundle, and intimidation or deception can never establish it. Political effects keep the existing list and dawn processing (§8A.5; TDD §8.4.1) |
 | Q-51 | Are family attributes and relations ever shown to the player as numbers? | No. No numerical family attributes or relationship scores, and no numerical strategy dashboard. Values stay internal for the simulation, balancing, testing and the final war. The player gets qualitative intelligence whose precision depends on Adrian's intelligence: limited is vague, reliable is specific, excellent reveals vulnerabilities, likely reactions and opportunities (§12.4.8) |
 
 ---
@@ -1431,6 +1695,9 @@ All decided by the owner on 2026-11-01. The decision is recorded in the section 
 | Date | Decision | Status |
 |---|---|---|
 | 2026-11-01 | GDD v0.1 drafted from the Milestone 1 brief | Draft, awaiting owner review |
+| 2026-11-01 | **Q-53 and Q-58 decided; main-story operations defined (Q-56 extended); no separate exploration milestone** (owner, ChatGPT review): the approved dialogue vocabulary, with item conditions and effects deferred to Q-20, Seraphina conditions to M10, and money and generic consent effects excluded; consent only through the recruitment flow; leverage without harm counts as Civilian Harm, a threat alone does not; required operations are main story, optional operations stay side content with the §16.1 budget; M4 stays the world-foundation milestone and exploration content is built by the main-story milestones | Decided |
+| 2026-11-01 | **Q-54 to Q-57 decided** (owner, ChatGPT review): approaches have no automatic effects; attitudes only for named, important NPCs; optional content deferred until the main story plays end to end; threatening an innocent without harm is strain, not Civilian Harm. **Q-53 stays open**; Q-58 opened | Decided |
+| 2026-11-01 | **Owner requirement: player-driven dialogue and branching quests** are a core gameplay requirement. Added §8A: requirement B-1 to B-10; the six approaches; three levels of branching; branch and converge; quest and dialogue templates in `docs/templates/`. §6, §16.1 and §16.2 cross-referenced. The design beyond the owner's words (how consequences reach existing systems, Seraphina safeguards, budget) is proposed. Q-53 to Q-57 opened. Architecture in TDD §8.4; schedule in the Roadmap | Requirement established; design proposed |
 | 2026-11-01 | Owner requirement: Adrian has one meaningful love interest. Added §7A (design only); Q-15 resolved; Q-28 to Q-35 opened | Requirement established; design proposed |
 | 2026-11-01 | Owner decisions on Q-28, Q-29, Q-31, Q-33, Q-34, Q-35; Seraphina as working name (Q-30); §7A rewritten around Seraphina; reconciliation from separation added; Q-36 to Q-40 opened | Decisions established; the scene and state design is still proposed |
 | 2026-11-01 | **Q-10 decided:** turning requires informed consent; the game never offers forced turning. **Q-49 decided:** a hard-line crossing causes a serious rupture; reconciliation needs acknowledgement and meaningful action; repeating the same serious violation can end it permanently; no strike counting. Q-43 and Q-48 interpretations confirmed (Seraphina judges harm, exploitation and the kind of ruler Adrian becomes; Civilian Harm proportional to severity, intent and circumstances). Q-50 stays open (Sable's economic operator developed first). §7A.3, §7A.4, §7A.6, §10, §10.5, §12.5, §12.7 updated; §17 split into open and resolved | Decided |

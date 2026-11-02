@@ -132,6 +132,9 @@ the release date is still open. Add estimates once the M3 outcome is known.
   eye** with real assets from the M3 art test (Adrian walking through a lit location) and sees no
   jitter, shimmer or player shake. This is the visual check that M2's measurements could not replace.
 - **Needs:** Q-27 (controller support).
+- **Decided 2026-11-01:** there is no separate exploration milestone. M4 stays the world foundation
+  (movement, camera, locations, scene transitions, doors, interactables, controller input), and
+  Gravenholm's explorable content is built by the main-story milestones.
 
 ### M5: Dialogue and game state
 - **Includes:** the dialogue spike (TDD §8.1: Dialogue Manager addon or custom); `EventBus`; `GameState`
@@ -139,13 +142,28 @@ the release date is still open. Add estimates once the M3 outcome is known.
   `PresenceCondition`.
 - **Done when:** talking to a test NPC offers a choice; one answer sets a flag; the flag changes that
   NPC's next line **and** makes a second NPC appear. The addon-or-custom decision is in the TDD log.
+- **Player-driven dialogue** (GDD §8A, owner requirement 2026-11-01; TDD §8.4) `[PROPOSED]`:
+  - **Also includes:**
+    - the spike judged against the revised criteria (TDD §8.4.4);
+    - `ConsequenceData` and story effects;
+    - the condition and story-effect types approved under Q-53 (items wait for Q-20);
+    - NPC attitudes and the choice record in `GameState`;
+    - responses that carry an approach.
+  - **Also done when:**
+    - the test NPC offers three responses with different approaches, one of them unlocked only by a
+      story flag or a recorded choice tag;
+    - two responses share one `ConsequenceData`;
+    - the chosen response leaves a different NPC attitude, which changes a later line;
+    - table tests cover every new condition and story-effect type, and the dialogue lint passes.
+- **Needs:** nothing outstanding. Q-53, Q-54 and Q-55 were decided on 2026-11-01.
 
 ### M6: Save, load and debug tools
 - **Includes:** `SaveManager` (JSON, atomic writes, versioning, checkpoint saves); save and load menus;
   the debug menu for debug builds (set and clear flags, jump location, add items).
 - **Done when:** a unit test does a save round trip of every current manager; manually, setting a flag,
   saving, quitting, restarting and loading restores the flag and the checkpoint location; a hand-edited
-  old-version save file is migrated by a tested migration.
+  old-version save file is migrated by a tested migration. The round trip includes NPC attitudes and the
+  choice record (TDD §8.4.2).
 
 ### M7: Quests, evidence and investigation
 - **Includes:** `Quests` autoload and `QuestData`; evidence and key items; a minimal journal; Enhanced
@@ -153,7 +171,16 @@ the release date is still open. Add estimates once the M3 outcome is known.
 - **Done when:** a greybox investigation quest works from start to finish: find three clues (one visible
   only with Enhanced Senses), use the evidence in a dialogue to unlock an option, complete the quest, and
   have it survive save and load.
-- **Needs:** Q-20 (inventory scope).
+- **Branching quests** (GDD §8A; TDD §8.4) `[PROPOSED]`:
+  - **Also includes:** quest approaches, a convergence objective, failure and recovery, recorded
+    approaches and outcomes, quest path tests, and the content lint.
+  - **Also done when:**
+    - the greybox quest has a design note in the quest-design template;
+    - it offers two approaches (for example Talk or Sneak) that converge on the same objective;
+    - each approach leaves different state, which a later line reads;
+    - a quest path test runs both approaches.
+- **Needs:** Q-20 (inventory scope). It also unlocks the deferred item conditions and effects (Q-53), which
+  the evidence-in-dialogue check above depends on.
 
 ### M8: Combat core and light stealth
 - **Includes:** `Health`, `Hitbox`, `Hurtbox` components; the 3-hit combo, dash and Blood meter; Blood
@@ -190,8 +217,15 @@ the release date is still open. Add estimates once the M3 outcome is known.
 - **Done when:** one test recruit can be met, recruited, turned, and assigned to an operation; two
   choices with different tags change loyalty in opposite directions (one of them a manipulation tag); a
   recruit who has not given informed consent cannot be turned by any in-game action; all of it survives save and load.
-- **Needs:** Q-16 (deaths and betrayal). (Q-10 and Q-17 were decided on 2026-11-01: informed consent
-  is required, and there is no player-facing morality meter.)
+- **Also** `[PROPOSED]` (GDD §8A.5–8A.6):
+  - Choice tags recorded by dialogue feed the loyalty rules.
+  - Seraphina's state design reads the same tags.
+  - Informed consent is recorded only by the recruitment flow after explicit consent; the lint and a
+    test prove that no dialogue file or consequence bundle can record it (Q-53).
+  - Seraphina's state design (M10) also settles the deferred Seraphina relationship conditions (Q-53).
+  - The milestone is also done when a tag recorded by a dialogue response changes loyalty.
+- **Needs:** Q-16 (deaths and betrayal). Q-57 and Q-58 were decided on 2026-11-01. (Q-10 and Q-17 were decided on
+  2026-11-01: informed consent is required, and there is no player-facing morality meter.)
 - **Note:** Seraphina is not on the roster (Q-35, decided). Romance scenes are not built until M15.
 
 ### M11: The family simulation and the manipulation loop
@@ -224,6 +258,9 @@ the release date is still open. Add estimates once the M3 outcome is known.
   - With limited, reliable and excellent intelligence on the same family state, the board shows vague,
     specific and detailed assessments respectively, and no release screen shows a political number.
   - Everything survives save and load.
+  - `[PROPOSED]` (GDD §8A.4) A dialogue or quest consequence that frames a family changes nothing until
+    dawn, then shows in the dawn report. A response unlocked by the intelligence tier appears only at
+    that tier.
   - The balance run finishes without runaway values for the all-violent, all-political and mixed
     strategies, and **no family is eliminated** in any run.
 - **Needs:** nothing outstanding. Q-41 to Q-48 and Q-51 were decided on 2026-11-01.
@@ -250,6 +287,12 @@ the release date is still open. Add estimates once the M3 outcome is known.
      the rumour line, autosave.
 - **Includes:** final art for that district section, one interior, the HQ room, Adrian, one recruit, two
   enemy types, one guard; audio for the slice (Q-24).
+- **Designed first** `[PROPOSED]` (GDD §8A): the slice's night is written as a quest-design note before
+  building, with dialogue notes for its important conversations.
+  - Level 1: the conversations.
+  - Level 2: getting into the warehouse (sneak or fight, step 3).
+  - Level 3: the economic operator decision (step 6).
+  - Done also requires every branch in that note to have been reached once.
 - **Done when:** someone who has never seen the game can play it start to finish without help; the three
   approaches produce visibly different dawns; and the checklist of slice features is all observed
   working in an exported Windows build, not just in the editor.
@@ -270,6 +313,10 @@ the release date is still open. Add estimates once the M3 outcome is known.
   understand the family simulation from the dawn report? Is the remaining scope affordable at the
   measured pace?* If not, cut content (districts, recruits, key
   figures, family events, mission templates) **now**, before production.
+- `[PROPOSED]` (GDD §8A.7) Also record:
+  - whether players felt their choices mattered, and could say why a consequence happened;
+  - how long the slice's branching quest took to design and build.
+  - Then confirm the branching budget and set M17A's scope (Q-56 decided: optional content is deferred).
 
 ---
 
@@ -287,6 +334,21 @@ Each act is its own milestone, playable from start to finish before the next one
 **Done when (each act):** the act plays start to finish from a save at its start; every branch listed in
 its design note has been reached once using the debug menu; the act contains at least one meaningful
 combat encounter (Q-44); no blocking bugs remain.
+
+**Before each act starts** `[PROPOSED]` (GDD §8A):
+- Every critical-path quest in the act has a note in the quest-design template, and its important
+  conversations have notes in the dialogue template. Those notes are the act's "design note".
+- Act milestones contain main-story content only (B-10, Q-56): core recruits' storylines, key-figure
+  approaches, and the required operations, among which the player chooses which to pursue. Not every
+  available operation has to be completed. Explorable content for the act's locations is built here too.
+
+### M17A: Optional content (Q-56, decided 2026-11-01: only after the main story plays from start to finish)
+- **Includes:** optional operations (extra rewards, discoveries, optional character content), side quests,
+  side investigations and optional recruits, designed in the same templates. The budget stays as in GDD
+  §16.1 (about 10–15 optional operations, 1–2 optional recruits).
+- **Starts** only when M14–M17 play from start to finish (B-10). Like all content, it is subject to the
+  M13 scope gate.
+- **Needs:** nothing outstanding (Q-56 decided).
 
 ---
 
@@ -317,9 +379,9 @@ Release builds:
 | Decide by | Questions |
 |---|---|
 | **Before M3** | None outstanding (Q-05, Q-22 and Q-26 decided, Q-23 partly decided, 2026-11-01) |
-| Before M4–M8 | Q-09, Q-19, Q-20, Q-27 |
+| Before M4–M8 | Q-09, Q-19, Q-20 (also unlocks the deferred item conditions and effects), Q-27 |
 | Before M9–M10 | Q-16, Q-18, Q-21 |
 | Before M11 | None outstanding (Q-41 to Q-48 and Q-51 were decided on 2026-11-01) |
 | Before M12 | Q-04 (narrative), Q-24, Q-25, Q-37, Q-50 for Sable's economic operator (and Q-02 if the prologue is in the slice) |
-| Before M14–M17 | The remaining story questions, including Q-01, Q-14 and the rest of Q-50 |
+| Before M14–M17 | The remaining story questions, including Q-01, Q-14 and the rest of Q-50; M17A's scope, set at M13 |
 | Before M19 | Q-52 (AI-generated images in store pages and marketing) |
