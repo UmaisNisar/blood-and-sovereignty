@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="HintData" format=3]
+
+[ext_resource type="Script" path="res://systems/guidance/hint_data.gd" id="1_hint"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_condition"]
+
+[sub_resource type="Resource" id="Condition_0"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Condition_1"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_keeper_west_down"
+
+[sub_resource type="Resource" id="Condition_2"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_keeper_east_down"
+
+[sub_resource type="Resource" id="Condition_3"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_captives_freed"
+negate = true
+
+[resource]
+script = ExtResource("1_hint")
+id = &"hint_grate"
+text = "The keepers are down. {interact} at the grate to let the captives out.
+They leave by the canal hatch."
+trigger = 0
+conditions = Array[ExtResource("2_condition")]([SubResource("Condition_0"), SubResource("Condition_1"), SubResource("Condition_2"), SubResource("Condition_3")])

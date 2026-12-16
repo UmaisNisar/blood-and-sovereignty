@@ -1,0 +1,108 @@
+# M5 demo yard (M5 plan §3). Demo content, not canon (plan D13): it establishes nothing about the world.
+# Speakers are character ids (content/characters/character_registry.tres). State is reached only through
+# `story`, the StoryBridge (has_flag, attitude_is, has_choice, has_item, quest_status_is, quest_approach_is,
+# quest_outcome_is, apply). Every response carries [#approach=...]. Run the dialogue lint
+# (tests/m5/dialogue_lint_test.gd) after editing.
+# M7: the greybox quest quest_demo_broken_seal (docs/quests/quest_demo_broken_seal.md, non-canon, M7 plan
+# D10) adds lamplighter_witness, the Ferryman's quest responses, ferryman_settle and ferryman_after. Every
+# M5 line and path is unchanged: the new branches need state the M5 conversations never set.
+
+~ lamplighter
+if story.has_flag("flag_demo_ferryman_called"):
+	=> lamplighter_again
+char_demo_lamplighter: Mind the ladder. Four lamps left, and one pair of hands to light them.
+char_adrian: You've done this side of the yard first. The far end's still dark.
+char_demo_lamplighter: The far end can wait. Do you want something, or are you only watching?
+- You've been at this since dusk. Finish the lamp; I'll hold the ladder. [#approach=empathetic]
+	char_demo_lamplighter: ...That's kind. Hold it steady, then.
+	char_demo_lamplighter: Most who come out this late want the ferryman. I'll call him for you.
+	do story.apply("csq_demo_lamplighter_reassured")
+- I need to cross the water before dawn. Point the way and I'm out of your light. [#approach=diplomatic]
+	char_demo_lamplighter: Fair enough. Sooner you're gone, sooner I'm done.
+	char_demo_lamplighter: The ferryman takes people across. I'll call him.
+	do story.apply("csq_demo_lamplighter_reassured")
+- Come down off the ladder. I'd rather not ask twice. [#approach=intimidating]
+	char_demo_lamplighter: All right. All right, I'm coming down.
+	char_demo_lamplighter: I don't know anything. The ferryman might. I'll call him, just leave me be.
+	do story.apply("csq_demo_lamplighter_threatened")
+- The letter's seal was broken before I got there. Who else comes by at night? [if story.has_flag("flag_demo_read_letter") /] [#approach=investigative]
+	char_demo_lamplighter: Nobody but me. And the ferryman, now and then.
+	char_demo_lamplighter: Ask him yourself. I'll call him over.
+do story.apply("csq_demo_ferryman_called")
+=> END
+
+~ lamplighter_again
+if story.quest_status_is("quest_demo_broken_seal", "active") and story.has_flag("flag_demo_ferryman_deflected") and not story.has_flag("flag_demo_lamplighter_told"):
+	=> lamplighter_witness
+if story.attitude_is("char_demo_lamplighter", "cooperative"):
+	char_demo_lamplighter: The ferryman's by the gate. Mind the step; I've not lit that end yet.
+elif story.attitude_is("char_demo_lamplighter", "fearful"):
+	char_demo_lamplighter: I called him. He's at the gate. I've done what you asked.
+else:
+	char_demo_lamplighter: The ferryman's at the gate. That's all I know.
+=> END
+
+# M7: the Talk approach's witness. Reached only after the Ferryman sends Adrian here. The same testimony in
+# each attitude (Level 1); it completes the Talk objective.
+~ lamplighter_witness
+char_adrian: The ferryman says nothing on this street gets past your ladder. Who went to the study door tonight?
+if story.attitude_is("char_demo_lamplighter", "cooperative"):
+	char_demo_lamplighter: He did. Came up from the landing with a letter, went to that door, and took his time.
+elif story.attitude_is("char_demo_lamplighter", "fearful"):
+	char_demo_lamplighter: I don't want trouble. He went to that door with a letter. That's all I saw, I swear it.
+else:
+	char_demo_lamplighter: The ferryman. A letter in his hand going up, none coming back. He took his time about it.
+do story.apply("csq_demo_lamplighter_told")
+char_adrian: Then he can tell me what took him so long.
+=> END
+
+~ ferryman
+if story.quest_status_is("quest_demo_broken_seal", "completed"):
+	=> ferryman_after
+if story.has_choice("threatened_innocent"):
+	char_demo_ferryman: The lamplighter's hands are shaking. I'll take your fare, not your company.
+else:
+	char_demo_ferryman: The lamplighter says you wanted me. I don't ask why, and I don't wait.
+- Then we'll get along. I'll find you at the gate. [#approach=diplomatic]
+	char_demo_ferryman: Don't be long.
+- You don't ask why. How many fares does that buy you? [#approach=sarcastic]
+	char_demo_ferryman: Enough to keep not asking. The gate, when you're ready.
+- Someone opened a letter in the study tonight. Were you near the house? [if story.has_item("item_demo_letter") and story.quest_status_is("quest_demo_broken_seal", "active") and not story.has_flag("flag_demo_ferryman_deflected") /] [#approach=investigative]
+	char_demo_ferryman: I'm near the water, mostly. Ask the lamplighter. Nothing on this street gets past that ladder.
+	do story.apply("csq_demo_ferryman_deflected")
+- The lamplighter saw you take a letter to the study door. Try again. [if story.quest_status_is("quest_demo_broken_seal", "active") and story.has_flag("flag_demo_lamplighter_told") /] [#approach=sarcastic]
+	char_demo_ferryman: The lamplighter should mind the lamps.
+	char_demo_ferryman: Fine. I brought the letter, and I opened it on the way. I like to know what I carry.
+	do story.apply("csq_demo_seal_testimony")
+	=> ferryman_settle
+- This page was by the study desk. It came out of your notebook. [if story.quest_status_is("quest_demo_broken_seal", "active") and story.has_item("item_demo_torn_page") and story.has_item("item_demo_notebook") /] [#approach=investigative]
+	char_demo_ferryman: That's my tally. I thought the rain had it.
+	char_adrian: The rain had it by the study door. The page was inside, by the desk.
+	char_demo_ferryman: ...All right. I brought the letter, and I opened it on the way. I like to know what I carry.
+	do story.apply("csq_demo_seal_evidence")
+	=> ferryman_settle
+=> END
+
+# M7: the convergence point (obj_demo_settle). Both approaches arrive here; the choice records the outcome.
+~ ferryman_settle
+char_demo_ferryman: Who gave it to me stays with me. That's the one thing I keep.
+char_adrian: I didn't ask who sent it. I know who opened it.
+- Keep your secret. Just bring the next one sealed. [#approach=diplomatic]
+	char_demo_ferryman: Sealed. You have my word, for what a ferryman's word buys.
+	do story.apply("csq_demo_seal_word_given")
+- Open another letter of mine and you'll swim the crossing. [#approach=intimidating]
+	char_demo_ferryman: ...Understood. My hands stay off your post.
+	do story.apply("csq_demo_seal_warned_off")
+=> END
+
+# M7: the later line. It reads the recorded approach, then the outcome.
+~ ferryman_after
+if story.quest_approach_is("quest_demo_broken_seal", "talk"):
+	char_demo_ferryman: Next time you want to know something about me, ask me. Not the lamplighter.
+elif story.quest_approach_is("quest_demo_broken_seal", "investigate"):
+	char_demo_ferryman: You found a page I didn't know I'd lost. I'll keep the book closer.
+if story.quest_outcome_is("quest_demo_broken_seal", "warned_off"):
+	char_demo_ferryman: The gate, when you're ready. I haven't touched anything of yours.
+else:
+	char_demo_ferryman: The gate, when you're ready. Anything of yours crosses sealed.
+=> END

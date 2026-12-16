@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecruitRegistry" format=3]
+
+[ext_resource type="Script" path="res://systems/roster/recruit_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://systems/roster/recruit_registry.gd" id="2_registry"]
+[ext_resource type="Resource" path="res://content/roster/recruit_demo_recruit.tres" id="3_demo"]
+[ext_resource type="Resource" path="res://content/roster/recruit_slice_ida.tres" id="m13_ida"]
+
+[resource]
+script = ExtResource("2_registry")
+recruits = Array[ExtResource("1_data")]([ExtResource("3_demo"), ExtResource("m13_ida")])

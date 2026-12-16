@@ -1,0 +1,33 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_study",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {
+			"char_demo_lamplighter": "cooperative"
+		},
+		"choices": [],
+		"counters": {},
+		"flags": [
+			"flag_demo_ferryman_called",
+			"flag_demo_read_letter"
+		],
+		"items": [
+			"item_demo_letter"
+		],
+		"night": 0
+	},
+	"game_version": "0.1.0",
+	"playtime_seconds": 95,
+	"quests": {
+		"quest_demo_renamed_seal": {
+			"approach": "",
+			"objectives": [],
+			"outcome": "",
+			"status": "active"
+		}
+	},
+	"save_version": 2,
+	"saved_at": "2026-11-02T18:00:00Z"
+}

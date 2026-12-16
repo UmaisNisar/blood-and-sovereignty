@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://damaagiso8pu5"
+path="res://.godot/imported/integration_evidence.dialogue-1f162a8bed7229b8d4cc6d2fb2f0e8b9.tres"
+
+[deps]
+
+source_file="res://tests/m7/fixtures/integration_evidence.dialogue"
+dest_files=["res://.godot/imported/integration_evidence.dialogue-1f162a8bed7229b8d4cc6d2fb2f0e8b9.tres"]
+
+[params]
+
+defaults=true

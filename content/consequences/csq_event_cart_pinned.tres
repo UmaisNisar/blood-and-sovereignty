@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_cm8m1"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_wfd11"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_lg2h8"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_7xia2"]
+
+[sub_resource type="Resource" id="Resource_ffyty"]
+script = ExtResource("2_wfd11")
+type = 2
+family = &"family_veyr"
+other = &"family_sable"
+amount = -1
+
+[sub_resource type="Resource" id="Resource_lecow"]
+script = ExtResource("4_7xia2")
+subject = &"flag_event_cart_pinned"
+
+[resource]
+script = ExtResource("3_lg2h8")
+id = &"csq_event_cart_pinned"
+story_effects = Array[ExtResource("4_7xia2")]([SubResource("Resource_lecow")])
+political_effects = Array[ExtResource("2_wfd11")]([SubResource("Resource_ffyty")])

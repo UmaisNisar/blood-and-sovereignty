@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://actors/enemies/strike_telegraph.gd" id="2_telegraph"]
+[ext_resource type="Script" path="res://systems/combat/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://systems/combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://systems/combat/hitbox.gd" id="5_hitbox"]
+[ext_resource type="Script" path="res://systems/combat/feedable.gd" id="6_feedable"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_feet"]
+radius = 3.0
+height = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_strike"]
+size = Vector2(16, 16)
+
+[node name="Brawler" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_enemy")
+
+[node name="FeetShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_feet")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Telegraph" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_telegraph")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+maximum = 50
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("4_hurtbox")
+hit_mask = 16
+flash_visual = NodePath("../Sprite")
+
+[node name="BodyShape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(14, -8)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hitbox")
+team_layer = 32
+damage = 15
+knockback = 140.0
+kind = &"enemy_melee"
+
+[node name="StrikeShape" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("RectangleShape2D_strike")
+
+[node name="Feedable" type="Node2D" parent="."]
+script = ExtResource("6_feedable")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_icgaq"]
+
+[resource]
+script = ExtResource("1_icgaq")
+id = &"char_demo_ferryman"
+display_name = "Ferryman"
+description = "Demo character for M5 testing. Not canon (M5 plan D13)."

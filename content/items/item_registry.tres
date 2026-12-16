@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemRegistry" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://core/content/item_registry.gd" id="2_registry"]
+[ext_resource type="Resource" path="res://content/items/item_demo_letter.tres" id="3_letter"]
+[ext_resource type="Resource" path="res://content/items/item_demo_notebook.tres" id="4_notebook"]
+[ext_resource type="Resource" path="res://content/items/item_demo_torn_page.tres" id="5_page"]
+[ext_resource type="Resource" path="res://content/items/item_slice_contact_note.tres" id="m13_item_slice_contact_note"]
+[ext_resource type="Resource" path="res://content/items/item_slice_tally_slip.tres" id="m13_item_slice_tally_slip"]
+[ext_resource type="Resource" path="res://content/items/item_slice_ledger.tres" id="m13_item_slice_ledger"]
+[ext_resource type="Resource" path="res://content/items/item_slice_casebook_page.tres" id="m13_item_slice_casebook_page"]
+[ext_resource type="Resource" path="res://content/items/item_slice_notebook.tres" id="m14_item_slice_notebook"]
+[ext_resource type="Resource" path="res://content/items/item_slice_ledger_entry.tres" id="m14_item_slice_ledger_entry"]
+[ext_resource type="Resource" path="res://content/items/item_lead_watch_tag.tres" id="m14f4_item_lead_watch_tag"]
+
+[resource]
+script = ExtResource("2_registry")
+items = Array[ExtResource("1_item")]([ExtResource("3_letter"), ExtResource("4_notebook"), ExtResource("5_page"), ExtResource("m13_item_slice_contact_note"), ExtResource("m13_item_slice_tally_slip"), ExtResource("m13_item_slice_ledger"), ExtResource("m13_item_slice_casebook_page"), ExtResource("m14_item_slice_notebook"), ExtResource("m14_item_slice_ledger_entry"), ExtResource("m14f4_item_lead_watch_tag")])

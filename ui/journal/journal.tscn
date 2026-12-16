@@ -1,0 +1,154 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/journal/journal.gd" id="1_journal"]
+[ext_resource type="Script" path="res://ui/journal/journal_page_host.gd" id="2_map_host"]
+[ext_resource type="Script" path="res://ui/journal/notebook_frame.gd" id="3_frame"]
+[ext_resource type="Script" path="res://ui/document/document_page.gd" id="4_document"]
+
+[node name="Journal" type="Control"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_journal")
+
+[node name="Box" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -160.0
+offset_right = 300.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="Box"]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 320.0
+mouse_filter = 2
+script = ExtResource("3_frame")
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 300.0
+offset_right = 94.0
+offset_bottom = 317.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="TabUnderline" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 22.0
+offset_right = 172.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="Hint" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 300.0
+offset_right = 592.0
+offset_bottom = 317.0
+mouse_filter = 2
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="QuestScroll" type="ScrollContainer" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 30.0
+offset_right = 176.0
+offset_bottom = 296.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="List" type="VBoxContainer" parent="Box/QuestScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DetailScroll" type="ScrollContainer" parent="Box"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 30.0
+offset_right = 592.0
+offset_bottom = 296.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="List" type="VBoxContainer" parent="Box/DetailScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Document" type="Control" parent="Box"]
+visible = false
+layout_mode = 0
+offset_left = 306.0
+offset_top = 24.0
+offset_right = 588.0
+offset_bottom = 296.0
+mouse_filter = 2
+script = ExtResource("4_document")
+
+[node name="MapHost" type="Control" parent="Box"]
+visible = false
+clip_contents = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 20.0
+offset_right = 592.0
+offset_bottom = 298.0
+mouse_filter = 2
+script = ExtResource("2_map_host")
+
+[node name="Placeholder" type="Label" parent="Box/MapHost"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 130.0
+offset_right = 584.0
+offset_bottom = 147.0
+mouse_filter = 2
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="AbilitiesHost" type="Control" parent="Box"]
+visible = false
+clip_contents = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 20.0
+offset_right = 592.0
+offset_bottom = 298.0
+mouse_filter = 2
+script = ExtResource("2_map_host")
+scene_path = "res://ui/hud/ability_page.tscn"
+placeholder_text = "The ability page is not ready yet."
+
+[node name="Placeholder" type="Label" parent="Box/AbilitiesHost"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 130.0
+offset_right = 584.0
+offset_bottom = 147.0
+mouse_filter = 2
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

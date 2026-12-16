@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://world/lighting/light_radial.tres" id="1_71anp"]
+
+[node name="WindowMoonlight" type="PointLight2D" unique_id=1822765425]
+color = Color(0.5137255, 0.5921569, 0.72156864, 1)
+energy = 0.3
+texture = ExtResource("1_71anp")
+texture_scale = 0.9

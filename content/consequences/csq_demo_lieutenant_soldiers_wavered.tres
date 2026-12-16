@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_vuahf"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_1pfb8"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_6gu0o"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_ohg1c"]
+
+[sub_resource type="Resource" id="Resource_qptwo"]
+script = ExtResource("2_1pfb8")
+type = 1
+family = &"family_draven"
+subject = &"stability"
+amount = 1
+nights = 1
+
+[sub_resource type="Resource" id="Resource_m3xfm"]
+script = ExtResource("2_1pfb8")
+type = 4
+subject = &"diplomat"
+amount = 1
+
+[resource]
+script = ExtResource("3_6gu0o")
+id = &"csq_demo_lieutenant_soldiers_wavered"
+political_effects = Array[ExtResource("2_1pfb8")]([SubResource("Resource_qptwo"), SubResource("Resource_m3xfm")])

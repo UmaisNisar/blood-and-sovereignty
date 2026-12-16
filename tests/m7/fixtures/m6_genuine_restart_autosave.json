@@ -1,0 +1,29 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_study",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {
+			"char_demo_lamplighter": "fearful"
+		},
+		"choices": [
+			{
+				"night": 0,
+				"source": "char_demo_lamplighter",
+				"tag": "threatened_innocent"
+			}
+		],
+		"counters": {},
+		"flags": [
+			"flag_demo_ferryman_called",
+			"flag_demo_read_letter"
+		],
+		"items": [],
+		"night": 0
+	},
+	"game_version": "0.1.0",
+	"playtime_seconds": 1,
+	"save_version": 1,
+	"saved_at": "2026-11-02T14:08:22Z"
+}

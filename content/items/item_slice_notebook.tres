@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item_slice_notebook"
+display_name = "Adrian's notebook"
+kind = 2
+description = "My own notes since the nights changed me: what this body can do now."
+purpose = "How I move, fight, see and feed. Worth a look before the quay."
+body = "My notes on what this body can do now. Some of it I've only tried once. {interact} to look closer, open a door or talk.
+
+{attack} to strike. Three in a row and the third lands heavy. They wait for a wild swing. Don't give them one.
+
+{dash} for Blood Veil. I go to mist for a breath and pass through them. Walls still stop me, and it needs a moment to come back.
+
+{senses} for the other sight. Everything dims and what matters burns red: trails, hidden ways, people. It stays until I let it go.
+
+Press {feed} beside someone staggered, or unaware with their back to me. One bite, and their blood closes my wounds.
+
+{journal} opens the journal: what I'm after, what I've read, what's in my pockets. {pause} to stop a moment."
+found_at = "My desk at the HQ"

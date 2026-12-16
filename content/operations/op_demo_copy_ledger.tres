@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="1_op"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_outcome"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="3_condition"]
+
+[sub_resource type="Resource" id="Condition_not_slice"]
+script = ExtResource("3_condition")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Outcome_success"]
+script = ExtResource("2_outcome")
+result = &"success"
+report_text = "The ledger is copied and sold on before dawn. The funds grow."
+money = 40
+
+[sub_resource type="Resource" id="Outcome_partial"]
+script = ExtResource("2_outcome")
+result = &"partial"
+report_text = "{who} copied a few pages before having to leave."
+money = 10
+
+[sub_resource type="Resource" id="Outcome_failure"]
+script = ExtResource("2_outcome")
+result = &"failure"
+report_text = "The copying was interrupted, and the warehouse knows someone tried."
+notoriety = 10
+
+[resource]
+script = ExtResource("1_op")
+id = &"op_demo_copy_ledger"
+title = "Copy a ledger"
+briefing = "Whoever goes tries to copy a shipping ledger kept at the warehouse on the quay."
+template = 4
+objective = &"copy"
+requirements = Array[ExtResource("3_condition")]([SubResource("Condition_not_slice")])
+repeatable = true
+difficulty = 4
+outcomes = Array[ExtResource("2_outcome")]([SubResource("Outcome_success"), SubResource("Outcome_partial"), SubResource("Outcome_failure")])

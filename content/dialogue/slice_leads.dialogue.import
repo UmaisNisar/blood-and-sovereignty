@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c6s680ywu7yjo"
+path="res://.godot/imported/slice_leads.dialogue-924403a759220783ba2993aa855345df.tres"
+
+[deps]
+
+source_file="res://content/dialogue/slice_leads.dialogue"
+dest_files=["res://.godot/imported/slice_leads.dialogue-924403a759220783ba2993aa855345df.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwes8apoqxo1b"
+path="res://.godot/imported/dialogue_guard.dialogue-9763354c200797ecc708fceb9faae5ac.tres"
+
+[deps]
+
+source_file="res://tests/m5/fixtures/dialogue_guard.dialogue"
+dest_files=["res://.godot/imported/dialogue_guard.dialogue-9763354c200797ecc708fceb9faae5ac.tres"]
+
+[params]
+
+defaults=true

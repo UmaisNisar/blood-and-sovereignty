@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_4ydfy"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_2ryfg"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_m3uar"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_yqrbt"]
+
+[sub_resource type="Resource" id="Resource_tvo0k"]
+script = ExtResource("4_yqrbt")
+type = 4
+subject = &"item_slice_notebook"
+
+[resource]
+script = ExtResource("3_m3uar")
+id = &"csq_slice_notebook_read"
+story_effects = Array[ExtResource("4_yqrbt")]([SubResource("Resource_tvo0k")])

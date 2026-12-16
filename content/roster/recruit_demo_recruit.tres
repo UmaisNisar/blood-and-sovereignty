@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecruitData" format=3]
+
+[ext_resource type="Script" path="res://systems/roster/recruit_data.gd" id="1_recruit"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_condition"]
+
+[sub_resource type="Resource" id="Consent_band"]
+script = ExtResource("2_condition")
+type = 8
+subject = &"recruit_demo_recruit"
+values = Array[StringName]([&"steady", &"devoted"])
+
+[resource]
+script = ExtResource("1_recruit")
+id = &"recruit_demo_recruit"
+character = &"char_demo_recruit"
+role = &"scholar"
+rating = 3
+values = Array[StringName]([&"honesty", &"protects_humans"])
+start_loyalty = 50
+can_be_turned = true
+consent_conditions = Array[ExtResource("2_condition")]([SubResource("Consent_band")])
+turning_risk_text = "Nothing known about them makes this turning riskier than any other."

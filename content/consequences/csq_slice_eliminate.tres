@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_ibttp"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_aqqkh"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_i8o56"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_v7skg"]
+
+[sub_resource type="Resource" id="Resource_j1212"]
+script = ExtResource("2_aqqkh")
+type = 5
+subject = &"kf_slice_factor"
+
+[sub_resource type="Resource" id="Resource_h5ykh"]
+script = ExtResource("4_v7skg")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_cst8k"]
+script = ExtResource("4_v7skg")
+type = 9
+subject = &"quest_slice_factors_books"
+value = &"eliminate"
+
+[sub_resource type="Resource" id="Resource_fcr1x"]
+script = ExtResource("4_v7skg")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_hanne"
+
+[sub_resource type="Resource" id="Resource_hmke1"]
+script = ExtResource("4_v7skg")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_deal_with_factor"
+
+[sub_resource type="Resource" id="Resource_7ryjt"]
+script = ExtResource("4_v7skg")
+subject = &"flag_slice_factor_dead"
+
+[resource]
+script = ExtResource("3_i8o56")
+id = &"csq_slice_eliminate"
+story_effects = Array[ExtResource("4_v7skg")]([SubResource("Resource_h5ykh"), SubResource("Resource_cst8k"), SubResource("Resource_fcr1x"), SubResource("Resource_hmke1"), SubResource("Resource_7ryjt")])
+political_effects = Array[ExtResource("2_aqqkh")]([SubResource("Resource_j1212")])

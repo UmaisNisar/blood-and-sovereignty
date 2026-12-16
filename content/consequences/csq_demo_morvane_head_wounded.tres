@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_mgrwa"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_6r2c0"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_85jbm"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_2v1q2"]
+
+[sub_resource type="Resource" id="Resource_035b2"]
+script = ExtResource("2_6r2c0")
+type = 1
+family = &"family_morvane"
+subject = &"stability"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_aluob"]
+script = ExtResource("2_6r2c0")
+type = 13
+family = &"family_morvane"
+value = &"adrian"
+
+[sub_resource type="Resource" id="Resource_avfi4"]
+script = ExtResource("2_6r2c0")
+type = 4
+subject = &"butcher"
+amount = 1
+
+[resource]
+script = ExtResource("3_85jbm")
+id = &"csq_demo_morvane_head_wounded"
+political_effects = Array[ExtResource("2_6r2c0")]([SubResource("Resource_035b2"), SubResource("Resource_aluob"), SubResource("Resource_avfi4")])

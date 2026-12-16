@@ -1,0 +1,270 @@
+# M13 vertical slice: the Lowtown quay (docs/quests/quest_slice_factors_books.md; notes dlg_slice_quay_and_hq.md
+# `hanne`, `reunion` and dlg_slice_factor.md `watch_box`). Every line is [PROPOSED] draft writing for the owner's
+# review; rewritten by hand in M14 (plan E6). Speakers are character ids (content/characters/character_registry.tres).
+# State is reached only through `story`, the StoryBridge; the only mutation is do story.apply("csq_…"). Every response
+# carries [#approach=...]. Run --import and the dialogue lint (tests/m5/dialogue_lint_test.gd) after editing.
+#
+# M14 addendum 4 (H2 voice, H3 memory, H4 reactivity; agent N). Each quay person remembers Adrian:
+# - `story.talks_with("char_…")` counts the talks that ended before this one (the saved counter `talks_<id>`), and
+#   `story.talked_recently("char_…")` is true for a short while after one ends (not saved). A first talk introduces
+#   them; a later one acknowledges it; pestering gets a short, in-character end. Nothing is random.
+# - What they saw: `flag_seen_fight_<id>` and `flag_seen_body_<id>`, set by agent L's witnessing when they could
+#   perceive it. What they heard: existing story flags (the loud quay, the captives home, a dawn and its outcome).
+# - `[#face=<name>]` picks the portrait expression (neutral, warm, angry, afraid, sly, grim, startled).
+# Profiles (personality, speech, mannerisms, gesture): Narrative Bible §3A, "The people of the slice", and its voice
+# profiles block (M14 §4G, F2).
+# M14 §4G (F2, dialogue quality pass): fewer polished closing quips (only the Factor talks in finished sentences),
+# no shared reactions (each witness reacts in their own way), shorter repeats. Titles, conditions, consequences,
+# responses' opening words and face tags are unchanged; added lines read existing state only.
+
+# Hanne at her bollard lamp (optional). Her tip opens the canal hatch and says plainly how to get past the guards.
+# Once the captives are free she talks of Bram (`hanne_after`). M14 (G7): if she already told Adrian about Bram at the
+# HQ (flag_slice_heard_hanne), she greets him instead of telling it again.
+# Voice: short, practical sentences, often orders; never stops mending; nets and holes; never says what she feels.
+~ hanne
+if story.has_flag("flag_slice_captives_freed") and not story.has_flag("flag_slice_reunion_seen"):
+	=> reunion
+if story.has_flag("flag_slice_captives_freed"):
+	=> hanne_after
+if story.has_flag("flag_seen_body_char_slice_hanne"):
+	char_slice_hanne: There's a man lying by the Sable fence. I saw him go down. I'm not asking how. [#face=afraid]
+elif story.has_flag("flag_seen_fight_char_slice_hanne"):
+	char_slice_hanne: I saw that at the gate. Stand out of my lamp. You don't want the Anchor seeing your face. [#face=startled]
+elif story.has_flag("flag_slice_quay_fight"):
+	char_slice_hanne: Half the quay heard that racket at the Sable gate. Keep your head down by my lamp. [#face=afraid]
+if story.has_flag("flag_slice_found_hatch") and story.talked_recently("char_slice_hanne"):
+	char_slice_hanne: Every minute you stand at my nets is a minute he's in there. Go on. [#face=grim]
+	=> END
+if story.has_flag("flag_slice_found_hatch") and story.talks_with("char_slice_hanne") > 1:
+	char_slice_hanne: Past the crane. Down at the water. Go on, I've nets to finish. [#face=grim]
+	=> END
+if story.has_flag("flag_slice_found_hatch"):
+	char_slice_hanne: The hatch is past the crane, down at the water. Those two on the gate never look that way.
+	char_slice_hanne: The Draven box? Empty. Its man drinks at the Anchor till the bell.
+	char_slice_hanne: A hole's only a hole till you mend it. Go and mend this one.
+	=> END
+if story.has_flag("flag_slice_heard_hanne"):
+	char_slice_hanne: You came, then. Mind my nets. That end's dark already, and their gate's lit up like a chapel.
+elif story.talks_with("char_slice_hanne") > 0:
+	char_slice_hanne: You again. Still asking after that end of the quay? Then ask me properly.
+else:
+	char_slice_hanne: Mind my nets. And mind that end of the quay. Nobody goes down there once the lamps are lit.
+	char_slice_hanne: My brother went down there three nights ago. 'Gone to sea,' they told me. Bram's never been past the harbour wall.
+	char_slice_hanne: Hanne Toller. I mend for the lighters. If you're not here about nets, you're here about that gate. [#face=grim]
+- I'm going to bring him home. How do I get in? [#approach=empathetic]
+	char_slice_hanne: Not by the gate. Two of them walk that yard with lanterns, and they don't miss much.
+	char_slice_hanne: There's a canal hatch past the crane. Lightermen use it. Those two never look at the water side.
+	do story.apply("csq_slice_found_hatch")
+- I found this by their gate. 'Cargo, six. Kept dry.' [if story.has_item("item_slice_tally_slip") /] [#approach=investigative]
+	char_slice_hanne: Six. Bram and the grain-shed lads make five. God help them. [#face=afraid]
+	char_slice_hanne: Don't try the gate. Take the canal hatch past the crane. They never watch the water side.
+	do story.apply("csq_slice_found_hatch")
+- Keep your lamp lit tonight. [#approach=diplomatic]
+	char_slice_hanne: I've not let it go out since he went.
+=> END
+
+# Hanne once the captives are free: Bram is beside her. The first talk after is the relief; later ones are short.
+# After a dawn she has heard what the quay says about the night (hearsay by the quest outcome). A threat at the grate
+# shows in what Bram won't say, never in a number. M14 §4G: she remembers her doubt at Adrian's stove, and a threat
+# costs him her welcome.
+~ hanne_after
+if story.talked_recently("char_slice_hanne"):
+	char_slice_hanne: Go home, Mr Vale. He's not going anywhere, and neither am I. [#face=warm]
+	=> END
+if story.has_flag("flag_slice_dawn_passed"):
+	=> hanne_morning
+if story.has_choice("threatened_innocent"):
+	char_slice_hanne: He won't say what you told them in there. He won't look at the water, either. [#face=grim]
+	char_slice_hanne: He's home and I'll thank you for that. Just don't come to my lamp to be thanked.
+	=> END
+char_slice_hanne: He's home. Look at him. Sat on my crate, counting my floats. [#face=warm]
+if story.has_flag("flag_slice_heard_hanne"):
+	char_slice_hanne: At your stove I thought you'd write it up and leave it there. I was wrong about you.
+char_slice_hanne: Supper, any night you like. And don't say no. I'll not hear it.
+=> END
+
+# The next night: what the quay is saying. Grounded: she heard it, she didn't see it.
+~ hanne_morning
+if story.quest_outcome_is("quest_slice_factors_books", "eliminate"):
+	char_slice_hanne: They're saying the Factor's dead. I lit a candle at the mission this morning. Not for him. [#face=grim]
+elif story.quest_outcome_is("quest_slice_factors_books", "frame"):
+	char_slice_hanne: Somebody burned the Draven box before light. Nobody inside. Folk keep saying 'this time'.
+elif story.quest_outcome_is("quest_slice_factors_books", "blackmail"):
+	char_slice_hanne: The Sable men called in every penny on the quay before breakfast. Something's changed up there.
+else:
+	char_slice_hanne: The Sable gate's still lit. Bram sits with his back to it now.
+char_slice_hanne: Bram's mending with me tonight. Badly. Don't tell him I said so. [#face=warm]
+=> END
+
+# Bram home at Hanne's lamp: the calm after danger. The first talk with either of them once the captives are out is
+# the reunion (flag_slice_reunion_seen, set as it ends); later ones are Bram's few words (his NPC) or Hanne's
+# (`hanne_after`). If Adrian threatened the captives, the cost shows on Bram's face.
+# Voice: the fewest words on the quay. Counts people like loads. Never talks about the hold; turns his cap instead.
+~ reunion
+if story.has_flag("flag_slice_reunion_seen"):
+	=> reunion_again
+if story.has_choice("threatened_innocent"):
+	char_slice_bram: Not a word. Not to anyone. You can go now. [#face=afraid]
+else:
+	char_slice_bram: All six of us got home. If anyone asks, I never saw your face.
+	char_slice_bram: Counted us out of that hatch twice. On the lighters you count or you lose one. [#face=grim]
+char_slice_hanne: Now get yourself home before it's light and somebody sees you. And come back for supper. I mean it.
+do story.apply("csq_slice_reunion_seen")
+=> END
+
+~ reunion_again
+if story.talked_recently("char_slice_bram"):
+	char_slice_bram: Still here. Still counting. [#face=grim]
+	=> END
+if story.has_choice("threatened_innocent"):
+	char_slice_bram: I said I'd keep quiet. I'm keeping quiet. [#face=afraid]
+	=> END
+if story.has_flag("flag_slice_dawn_passed"):
+	char_slice_bram: Slept, last night. Woke up and counted the ceiling beams. All there. [#face=warm]
+	=> END
+char_slice_bram: I've counted us four times since. Six, every time. [#face=warm]
+=> END
+
+# Draven's watch box (an NpcHook, verb "Search"): planting the ledger completes the frame. Only with the ledger
+# and no method used yet; the deceptive talk with the Factor is optional. A loud quay makes the frame "seen"
+# (traced at the next dawn); a promise to Ida is broken by it. M14 (G11): before the choice Adrian says what the frame
+# costs him (the quay was loud; the promise to Ida), so the irreversible step is foreshadowed in his own words.
+# Voice (Adrian, alone): a reporter's notes to himself. What he sees, then what it means.
+~ watch_box
+if not story.has_item("item_slice_ledger") or story.quest_outcome_is("quest_slice_factors_books", "blackmail") or story.quest_outcome_is("quest_slice_factors_books", "frame") or story.quest_outcome_is("quest_slice_factors_books", "eliminate"):
+	char_adrian: Draven's watch box. Lamp lit, stool empty. The watch is at the Anchor.
+	=> END
+char_adrian: Draven's box, Draven's lock. The watchman won't be back from the Anchor till the bell.
+if story.has_flag("flag_slice_factor_deceived"):
+	char_adrian: The Factor believes it already. Now his house has to.
+if story.has_flag("flag_slice_quay_fight"):
+	char_adrian: Sable's guards got a good look at me tonight. No Draven coat. This may not hold.
+if story.has_flag("flag_slice_promised_ledger"):
+	char_adrian: I swore to Ida this book would never go back to Sable. This hands it straight to them.
+- Not yet. The book stays with me for now. [#approach=diplomatic]
+- Slip the ledger under Draven's roster and let Sable find it. [#approach=deceptive]
+	do story.apply("csq_slice_frame_planted")
+	if story.has_flag("flag_slice_quay_fight"):
+		do story.apply("csq_slice_frame_seen")
+	else:
+		do story.apply("csq_slice_frame_clean")
+	if story.has_flag("flag_slice_promised_ledger"):
+		do story.apply("csq_slice_promise_broken")
+	char_adrian: Draven will swear blind it wasn't them. Sable won't be listening.
+	char_adrian: That's the frame laid. Home now, before first light.
+=> END
+
+# M14 (F5): the quay's townsfolk, ambient humans (no choices). They are innocent and can't be fed on: they are Npcs,
+# with no Feedable. Winter, late; they know the quay, not what Adrian is.
+# M14 addendum 4: each has a voice and a habit, remembers Adrian, and reacts to what they saw or heard.
+
+# The lamplighter, Matthias Pell [PROPOSED]: dry and put-upon. He grumbles in counts (lamps done, lamps to go) and
+# talks to his lamps by name; he wants to be left to his round and says so.
+~ lamplighter
+if story.talked_recently("char_slice_lamplighter"):
+	char_slice_lamplighter: Margit and I are having words. Private ones. If you don't mind. [#face=grim]
+	=> END
+if story.has_flag("flag_seen_body_char_slice_lamplighter"):
+	char_slice_lamplighter: A Sable man's by that fence and he isn't sleeping. I saw nothing. Nor did my lamps. [#face=afraid]
+	=> END
+if story.has_flag("flag_seen_fight_char_slice_lamplighter"):
+	char_slice_lamplighter: I saw that, at the gate. Nearly dropped my pole. [#face=startled]
+	char_slice_lamplighter: Don't tell me who you are. I've eleven lamps left and I'd like to light them.
+	=> END
+if story.has_flag("flag_slice_dawn_passed"):
+	char_slice_lamplighter: Two nights running, and every soul on this round wants to know what I saw. I saw lamps.
+	=> END
+if story.has_flag("flag_slice_captives_freed"):
+	char_slice_lamplighter: Every lamp lit and nobody's kicked my ladder. Good night, as nights go. [#face=warm]
+	=> END
+if story.has_flag("flag_slice_quay_fight"):
+	char_slice_lamplighter: You hear that row at the Sable gate? I'm doing that lamp tomorrow. Or never.
+	=> END
+if story.talks_with("char_slice_lamplighter") > 1:
+	char_slice_lamplighter: Third time. I've thirty lamps still to do, sir, and you're not one of them. [#face=grim]
+	=> END
+if story.talks_with("char_slice_lamplighter") > 0:
+	char_slice_lamplighter: Back again? Margit's behaving. Old Wenzel by the crane isn't. He never is.
+	=> END
+char_slice_lamplighter: Mind the ladder. Forty lamps on this round, and the cold gets into every wick.
+char_slice_lamplighter: This one's Margit. She gutters if you look at her wrong. So don't. [#face=sly]
+char_slice_lamplighter: Pell. Matthias Pell. I do the Sable gate last and quick. Their men don't like a ladder near that fence.
+=> END
+
+# The fishwife, Marta Brink [PROPOSED]: brisk and kind; feeds the quay's cats; hears everything first and sells it
+# second. She is the quay's hearsay: what she says, the quay knows. Voice: the one long talker on the quay; her news
+# runs on with "and", she calls everyone "love", and she never finishes on a neat line.
+~ fishwife
+if story.talked_recently("char_slice_fishwife"):
+	char_slice_fishwife: Love, I'm packing up and the cats are waiting and I've told you all I know. Tomorrow.
+	=> END
+if story.has_flag("flag_seen_body_char_slice_fishwife"):
+	char_slice_fishwife: A Sable man's lying in that yard. Someone should fetch the watch. Not me. Not you, I think. [#face=grim]
+	=> END
+if story.has_flag("flag_seen_fight_char_slice_fishwife"):
+	char_slice_fishwife: I saw that! At the gate! Don't look at me like that, love. I've seen worse at a wedding. [#face=startled]
+	=> END
+if story.has_flag("flag_slice_dawn_passed"):
+	=> fishwife_news
+if story.talks_with("char_slice_fishwife") > 0:
+	char_slice_fishwife: Back again, love? There's a herring going spare if the cats haven't had it. They usually have.
+else:
+	char_slice_fishwife: We're shut, love. What's left is for the cats, and the cats have had plenty.
+	char_slice_fishwife: Marta Brink. If it happens on this quay I hear it first, and I sell it second. [#face=sly]
+if story.has_flag("flag_slice_captives_freed"):
+	char_slice_fishwife: And Hanne's brother's home, they're saying, and the grain-shed lads with him. Best news all winter. [#face=warm]
+elif story.has_flag("flag_slice_quay_fight"):
+	char_slice_fishwife: Somebody turned the Sable yard upside down. My cats went under the boards and won't come out.
+=> END
+
+# The next night: the quay's version of what happened, by the quest outcome (the rumour as one person tells it).
+~ fishwife_news
+if story.quest_outcome_is("quest_slice_factors_books", "eliminate"):
+	char_slice_fishwife: The Factor's door was shut from the inside, they say, and him behind it. Not a scratch on the lock.
+elif story.quest_outcome_is("quest_slice_factors_books", "frame"):
+	char_slice_fishwife: Sable and Draven at each other's throats again. Somebody handed them the knives, if you ask me.
+elif story.quest_outcome_is("quest_slice_factors_books", "blackmail"):
+	char_slice_fishwife: The Factor's taken a new master, they say. Nobody knows whose face it wears. [#face=sly]
+else:
+	char_slice_fishwife: The Sable hold's empty and the Factor's still counting. Odd sort of night, love.
+char_slice_fishwife: That's all I've got, love, and you can have this herring before the cats do.
+=> END
+
+# The two dockhands (one character, char_slice_dockhand, so they share a talk count): off their shift by the crane.
+# One wants his bed and blames the other; the other reads the wind and blames nobody. Plain words, no jokes made on
+# purpose: each complains about the other.
+~ dockhand_a
+if story.talked_recently("char_slice_dockhand"):
+	char_slice_dockhand: Friend, I'm dead on my feet. Ask him. He likes talking. Mostly about wind.
+	=> END
+if story.has_flag("flag_seen_body_char_slice_dockhand") or story.has_flag("flag_seen_fight_char_slice_dockhand"):
+	char_slice_dockhand: I saw you at that gate. No. I never. I'm off to my bed. [#face=afraid]
+	=> END
+if story.has_flag("flag_slice_captives_freed"):
+	char_slice_dockhand: They're saying the Sable hold's empty. No night work at their end, then. Thank God.
+	=> END
+if story.has_flag("flag_slice_quay_fight"):
+	char_slice_dockhand: You hear that at the Sable gate? Double pay, he said. I said what's it for, then.
+	=> END
+if story.talks_with("char_slice_dockhand") > 0:
+	char_slice_dockhand: Still up? Me too. Can't sleep with him going on about the wind.
+	=> END
+char_slice_dockhand: Shift's done. Sable pays double for night work at their end. I'd sooner be poor and asleep.
+=> END
+
+~ dockhand_b
+if story.talked_recently("char_slice_dockhand"):
+	char_slice_dockhand: Shh. I'm listening to it. [#face=grim]
+	=> END
+if story.has_flag("flag_seen_body_char_slice_dockhand") or story.has_flag("flag_seen_fight_char_slice_dockhand"):
+	char_slice_dockhand: Wind's gone still. It does that when something's wrong. [#face=afraid]
+	=> END
+if story.has_flag("flag_slice_dawn_passed"):
+	char_slice_dockhand: Wind came round east at dawn. East means change. Ask anybody. Nobody believes me.
+	=> END
+if story.talks_with("char_slice_dockhand") > 0:
+	char_slice_dockhand: Wind's turned. Feel it? North, by a hair. He says I'm mad. He's asleep standing up.
+	=> END
+char_slice_dockhand: Don't stand in that wind, friend. It comes off the harbour and straight through your coat.
+char_slice_dockhand: North-easter. Won't last. They never do this late in the year. [#face=sly]
+=> END

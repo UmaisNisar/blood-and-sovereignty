@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_recruit"]
+
+[resource]
+script = ExtResource("1_recruit")
+id = &"char_demo_recruit"
+display_name = "Demo recruit"
+description = "Demo character for M10 testing. Not canon (M10 plan E12)."

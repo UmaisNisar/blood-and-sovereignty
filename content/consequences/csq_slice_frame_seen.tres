@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_bvgbl"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_lg5je"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_0t5gl"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_hpfh8"]
+
+[sub_resource type="Resource" id="Resource_1eoun"]
+script = ExtResource("2_lg5je")
+type = 13
+family = &"family_sable"
+other = &"family_draven"
+value = &"framed"
+amount = 3
+
+[sub_resource type="Resource" id="Resource_chbwr"]
+script = ExtResource("4_hpfh8")
+subject = &"flag_slice_frame_seen"
+
+[resource]
+script = ExtResource("3_0t5gl")
+id = &"csq_slice_frame_seen"
+story_effects = Array[ExtResource("4_hpfh8")]([SubResource("Resource_chbwr")])
+political_effects = Array[ExtResource("2_lg5je")]([SubResource("Resource_1eoun")])

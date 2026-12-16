@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item_slice_casebook_page"
+display_name = "A page in Clara's hand"
+kind = 2
+description = "Torn from her casebook and pinned inside the back cover of the Factor's ledger."
+purpose = "Clara was hunting the same book, and she got here before me."
+body = "Grain sheds again tonight. That's the third time for the grey cart. It only ever comes once the lamps are lit.
+
+Nobody here says taken. They say gone to sea. Half of them couldn't tell you which way the sea is.
+
+A. would say I write too much and prove too little. Well, A. isn't here. So I'm writing all of it.
+
+People like this keep books. Somebody wrote every one of them down. Find the book."
+found_at = "Pinned inside the Factor's true ledger"

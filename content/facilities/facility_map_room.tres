@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FacilityData" format=3]
+
+[ext_resource type="Script" path="res://systems/headquarters/facility_data.gd" id="1_facility"]
+
+[resource]
+script = ExtResource("1_facility")
+id = &"facility_map_room"
+display_name = "Map room"
+description = "A table spread with street maps. With it, your contacts plan better: every assignment goes a step better."
+cost = 40
+intel_bonus = 1

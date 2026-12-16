@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_0xhym"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_2xglp"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_15uuf"]
+
+[sub_resource type="Resource" id="Resource_0kb6c"]
+script = ExtResource("2_2xglp")
+report_text = "{who} came back with proof the lieutenant cannot afford to have shown. From now on the lieutenant will do as asked."
+consequence = &"csq_demo_lieutenant_compromised"
+
+[sub_resource type="Resource" id="Resource_31os3"]
+script = ExtResource("2_2xglp")
+result = &"partial"
+report_text = "{who} found the shape of a secret, but not yet the proof."
+
+[sub_resource type="Resource" id="Resource_dyn1g"]
+script = ExtResource("2_2xglp")
+result = &"failure"
+report_text = "{who} asked the wrong person about the lieutenant, and the barracks heard of it."
+notoriety = 5
+
+[sub_resource type="Resource" id="Resource_uthnj"]
+script = ExtResource("1_0xhym")
+subject = &"flag_demo_lieutenant_dead"
+negate = true
+
+[sub_resource type="Resource" id="Resource_2l04o"]
+script = ExtResource("1_0xhym")
+subject = &"flag_slice_active"
+negate = true
+
+[resource]
+script = ExtResource("3_15uuf")
+id = &"op_demo_lieutenant_blackmail"
+title = "Blackmail the lieutenant (greybox)"
+briefing = "Whoever goes gathers proof of what the test lieutenant of House Draven would rather keep hidden, and lets the lieutenant know who holds it."
+template = 4
+objective = &"blackmail"
+requirements = Array[ExtResource("1_0xhym")]([SubResource("Resource_uthnj"), SubResource("Resource_2l04o")])
+difficulty = 3
+outcomes = Array[ExtResource("2_2xglp")]([SubResource("Resource_0kb6c"), SubResource("Resource_31os3"), SubResource("Resource_dyn1g")])

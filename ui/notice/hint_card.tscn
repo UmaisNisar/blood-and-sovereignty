@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/notice/guidance_card.gd" id="1_script"]
+
+[node name="HintCard" type="Panel"]
+visible = false
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 208.0
+offset_bottom = 62.0
+mouse_filter = 2
+script = ExtResource("1_script")
+max_waiting = 2
+max_wait_seconds = 16.0
+
+[node name="Body" type="Label" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 194.0
+offset_bottom = 20.0
+mouse_filter = 2
+autowrap_mode = 3

@@ -1,0 +1,33 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_study",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {
+			"char_demo_ferryman": "suspicious",
+			"char_demo_lamplighter": "cooperative"
+		},
+		"choices": [
+			{
+				"night": 0,
+				"source": "char_demo_ferryman",
+				"tag": "threatened_innocent"
+			}
+		],
+		"counters": {
+			"counter_demo_visits": 3
+		},
+		"flags": [
+			"flag_demo_read_letter"
+		],
+		"items": [
+			"item_demo_letter"
+		],
+		"night": 4
+	},
+	"game_version": "0.1.0",
+	"playtime_seconds": 0,
+	"save_version": 1,
+	"saved_at": "2026-11-02T14:09:01Z"
+}

@@ -6,19 +6,23 @@ guidance under each field is `[PROPOSED]`.
 **Use it for:**
 - every main-story quest, including playable story operations (templates T1–T4, GDD §12.2), recruits'
   personal missions and Seraphina's personal quest;
-- side quests too, but only once the main story plays end to end (B-10, Roadmap M17A).
+- side quests too, but only once the main story plays end to end (B-10, Roadmap M18A).
 
 Write the note **before** any level, dialogue or data work. Each important conversation it lists gets a
 note in the [dialogue-design template](DIALOGUE_DESIGN_TEMPLATE.md). A filled-in example is in
 [EXAMPLE_DRAVEN_WAREHOUSE.md](EXAMPLE_DRAVEN_WAREHOUSE.md).
 
-`[PROPOSED]` Real notes go in `docs/quests/<quest_id>.md`, a folder created by the first milestone that
-needs one (M12, for the vertical slice).
+`[PROPOSED]` Real notes go in `docs/quests/<quest_id>.md`. M7 created the folder for its non-canon demo
+quest (`quest_demo_broken_seal.md`, with its dialogue note `dlg_demo_ferryman_letter.md` beside it).
 
 ## Rules before you start
 
 - **Purpose and objective first, then approaches.** Never write the linear version and add choices
   afterwards (B-5).
+- **Motive before choice** (owner, M14 addendum 3, G7). Before the player plans or commits to a mission, a natural
+  story beat (a conversation, a letter, evidence, or a mix; never an explanatory panel) says who brought the
+  information, why the place matters, what is believed to happen there, why Adrian acts, what he hopes to gain and
+  what is still uncertain. Planning comes after it, gated by a flag.
 - **Canon.** The [Narrative Bible](../NARRATIVE_BIBLE.md) is the source of truth.
   - Anything new is tagged `[PROPOSED]`.
   - Never settle an open question (GDD §17) inside a quest.
@@ -52,7 +56,8 @@ One to three sentences:
 If the only purpose is moving the plot along, merge the quest into another or cut it.
 
 ### 3. Starting conditions
-- The conditions that make it available, from the closed condition list.
+- The conditions that make it available, from the closed condition list. Since M11 that includes Adrian's
+  intelligence tier on a family (`INTEL_TIER_IN`, approved by the owner, 2026-11-03); no other political state is a story condition.
 - How the player learns of it: a briefing, rumour, scene or intelligence report.
 
 ### 4. Characters involved
@@ -86,7 +91,8 @@ One line, in Adrian's terms. It is usually the convergence point (field 15).
 
 - **Level 2 means different gameplay**, not different words leading to the same gameplay.
 - Mark which approach is **always available**.
-- Sneaking depends on Q-19 (stealth depth).
+- Sneaking uses light stealth (Q-19, decided by the owner on 2026-11-02; GDD §8.4): patrols, sight
+  cones and alert states; an alarm becomes a fight or an escape.
 - Each act still needs at least one meaningful combat encounter (Q-44).
 
 ### 9. Branching outcomes
@@ -99,7 +105,7 @@ One line, in Adrian's terms. It is usually the convergence point (field 15).
 
 ### 10. Persistent state changes
 
-| Id | Kind (flag, NPC attitude, quest approach or outcome, recruit state, choice tag; item once Q-20 is decided) | Set by | Read by |
+| Id | Kind (flag, NPC attitude, quest approach or outcome, recruit state, choice tag, item) | Set by | Read by |
 |---|---|---|---|
 
 - **Every piece of state written here has a reader.** If nothing will ever read it, don't write it.
@@ -110,10 +116,14 @@ What changes during the same night: reactions, alarms, items gained or spent, ac
 
 ### 12. Delayed consequences
 What changes at dawn or later, by kind:
-- **Political effects,** from the closed `EffectData` list and applied at dawn (TDD §8.3): standing,
-  relations, attributes, key figures, war modifiers.
-- **Reputation tags,** only for outcomes that others could learn about (Q-54).
-- **Civilian Harm events,** with their severity and intent (GDD §12.7).
+- **Political effects,** from the closed `PoliticalEffectData` list (TDD §5.1 "As built (M11)"; approved by the
+  owner, 2026-11-03), in the
+  outcome's or response's consequence (`political_effects`) and applied at the next dawn (TDD §8.3):
+  attributes, relations, standing, key figures, heads, crises, intelligence. Who is blamed for an attack is
+  one of them (`RECORD_ATTACK`: attribution and exposure, GDD §12.4.4). War modifiers are not built yet.
+- **Reputation** (`ADD_REPUTATION` effects), only for outcomes that others could learn about (Q-54).
+- **Civilian Harm events,** with their severity, intent and circumstance, in the consequence's `harm`, also
+  applied at dawn (GDD §12.7). Using innocents as leverage is always deliberate (Q-58).
 - **Choice tags** read by recruit loyalty and by Seraphina.
 - **Discovery rules** for any lie. They are deterministic and authored; there is no hidden roll.
 
@@ -130,7 +140,11 @@ One line per system, referring to its rules rather than restating them:
 
 ### 14. Failure and recovery conditions
 - How the quest can fail: an alarm, dawn, a key NPC dead or hostile, a refusal.
-- The fail-forward result (Q-21).
+- The fail-forward result (Q-21, decided): an authored consequence or a new situation, never a dead end
+  or a hidden random failure.
+- A recruit can die only if this is an explicitly story-flagged mission (Q-16, decided).
+- Only a defector can betray, and only through conditions this quest authors, with warning signs shown
+  first; never by chance or by low loyalty alone. Betrayal never kills (Q-60, decided).
 - What can be recovered on a later night.
 - Confirm that no failure blocks the main story.
 
@@ -157,6 +171,7 @@ One line per system, referring to its rules rather than restating them:
 
 ## Checklist before review
 - [ ] Purpose (2) and objective (5) were written before the approaches (8).
+- [ ] The player learns the mission's motive in a story beat before planning or committing to it (G7).
 - [ ] Each Level 2 approach plays differently; at least one is always available.
 - [ ] Convergence (15) is guaranteed, and the decisions still differ afterwards.
 - [ ] Every piece of state in field 10 has a reader; every delayed consequence has a place where it is seen.

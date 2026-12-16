@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FacilityRegistry" format=3]
+
+[ext_resource type="Script" path="res://systems/headquarters/facility_registry.gd" id="1_registry"]
+[ext_resource type="Script" path="res://systems/headquarters/facility_data.gd" id="2_facility"]
+[ext_resource type="Resource" path="res://content/facilities/facility_map_room.tres" id="3_map_room"]
+
+[resource]
+script = ExtResource("1_registry")
+facilities = Array[ExtResource("2_facility")]([ExtResource("3_map_room")])

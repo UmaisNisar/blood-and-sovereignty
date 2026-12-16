@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_character"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_factor.png" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_factor_calculating.png" id="3_factor_calculating"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_factor_afraid.png" id="4_factor_afraid"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_factor_angry.png" id="5_factor_angry"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_factor_startled.png" id="6_factor_startled"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_factor_grim.png" id="7_factor_grim"]
+
+[resource]
+script = ExtResource("1_character")
+id = &"char_slice_factor"
+display_name = "The Factor"
+portrait = ExtResource("2_portrait")
+expressions = Dictionary[StringName, Texture2D]({
+&"sly": ExtResource("3_factor_calculating"),
+&"afraid": ExtResource("4_factor_afraid"),
+&"angry": ExtResource("5_factor_angry"),
+&"startled": ExtResource("6_factor_startled"),
+&"grim": ExtResource("7_factor_grim")
+})
+family = &"family_sable"
+description = "Anselm Wyck, called the Factor: a vampire of House Sable who keeps its Lowtown accounts (key figure kf_slice_factor; Q-50 A). Vertical slice, [PROPOSED] (docs/quests/dlg_slice_factor.md)."

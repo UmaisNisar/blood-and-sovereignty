@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bidymhqkv0uw5"
+path="res://.godot/imported/living_entrance_stub.dialogue-ae9780131953f287ac2a132b80a1eb3c.tres"
+
+[deps]
+
+source_file="res://tests/m14/fixtures/living_entrance_stub.dialogue"
+dest_files=["res://.godot/imported/living_entrance_stub.dialogue-ae9780131953f287ac2a132b80a1eb3c.tres"]
+
+[params]
+
+defaults=true

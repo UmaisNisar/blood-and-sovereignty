@@ -1,0 +1,15 @@
+{
+	"save_version": 1,
+	"game_version": "0.1.0",
+	"saved_at": "2026-10-29T09:15:00Z",
+	"playtime_seconds": 3725,
+	"checkpoint": {"location_id": "loc_demo_yard", "spawn_id": "from_street"},
+	"game_state": {
+		"flags": ["flag_demo_ferryman_called"],
+		"counters": {},
+		"items": ["item_qa_backup_token"],
+		"attitudes": {"char_demo_lamplighter": "cooperative"},
+		"choices": [],
+		"night": 0
+	}
+}

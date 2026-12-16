@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_2oqrb"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_7jplb"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_ysic8"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_8u7rn"]
+
+[sub_resource type="Resource" id="Resource_isonq"]
+script = ExtResource("4_8u7rn")
+subject = &"flag_event_lad_heard"
+
+[sub_resource type="Resource" id="Resource_pir6d"]
+script = ExtResource("4_8u7rn")
+subject = &"flag_event_lad_home"
+
+[sub_resource type="Resource" id="Resource_jgpkr"]
+script = ExtResource("4_8u7rn")
+type = 6
+subject = &"quest_lead_nameless_boat"
+
+[resource]
+script = ExtResource("3_ysic8")
+id = &"csq_event_lad_heard"
+story_effects = Array[ExtResource("4_8u7rn")]([SubResource("Resource_isonq"), SubResource("Resource_pir6d"), SubResource("Resource_jgpkr")])

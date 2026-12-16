@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_dudro"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_it3rn"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_2vxui"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_vgjs2"]
+
+[sub_resource type="Resource" id="Resource_hlysr"]
+script = ExtResource("4_vgjs2")
+subject = &"flag_slice_quay_fight"
+
+[sub_resource type="Resource" id="Resource_66j4v"]
+script = ExtResource("4_vgjs2")
+subject = &"flag_slice_quay_guard_b_down"
+
+[resource]
+script = ExtResource("3_2vxui")
+id = &"csq_slice_quay_guard_b_fought"
+story_effects = Array[ExtResource("4_vgjs2")]([SubResource("Resource_hlysr"), SubResource("Resource_66j4v")])

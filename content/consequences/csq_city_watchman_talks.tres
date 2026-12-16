@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_hop00"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_sk6cp"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_grxkq"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_8wkhu"]
+
+[sub_resource type="Resource" id="Resource_qih2e"]
+script = ExtResource("2_sk6cp")
+type = 10
+family = &"family_sable"
+
+[sub_resource type="Resource" id="Resource_7cxk8"]
+script = ExtResource("2_sk6cp")
+type = 10
+family = &"family_draven"
+
+[resource]
+script = ExtResource("3_grxkq")
+id = &"csq_city_watchman_talks"
+political_effects = Array[ExtResource("2_sk6cp")]([SubResource("Resource_qih2e"), SubResource("Resource_7cxk8")])

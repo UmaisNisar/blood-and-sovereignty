@@ -1,0 +1,123 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://core/main/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://ui/transition/screen_fade.gd" id="2_fade"]
+[ext_resource type="Script" path="res://core/camera/world_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://ui/prompt/interaction_prompt.tscn" id="4_prompt"]
+[ext_resource type="PackedScene" path="res://ui/notice/inspect_notice.tscn" id="5_notice"]
+[ext_resource type="PackedScene" path="res://ui/dialogue/dialogue_box.tscn" id="6_dialogue"]
+[ext_resource type="PackedScene" path="res://ui/menus/save_menu.tscn" id="7_save"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://ui/debug/debug_menu.tscn" id="9_debug"]
+[ext_resource type="PackedScene" path="res://ui/journal/journal.tscn" id="10_journal"]
+[ext_resource type="Script" path="res://systems/abilities/enhanced_senses.gd" id="11_senses"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="12_hud"]
+[ext_resource type="Script" path="res://systems/combat/fx/combat_feedback.gd" id="13_feedback"]
+[ext_resource type="Script" path="res://systems/combat/fx/hitbox_overlay.gd" id="14_overlay"]
+[ext_resource type="Script" path="res://systems/combat/fx/combat_clock_counter.gd" id="15_clock"]
+[ext_resource type="PackedScene" path="res://ui/hq/operations_board.tscn" id="16_board"]
+[ext_resource type="PackedScene" path="res://ui/hq/facility_prompt.tscn" id="17_prompt"]
+[ext_resource type="PackedScene" path="res://ui/hq/dawn_report.tscn" id="18_dawn"]
+[ext_resource type="Script" path="res://ui/hq/hq_screen_clock.gd" id="19_hq_clock"]
+[ext_resource type="PackedScene" path="res://ui/hq/roster_panel.tscn" id="20_roster"]
+[ext_resource type="PackedScene" path="res://ui/hq/recruitment_flow_screen.tscn" id="21_flow"]
+[ext_resource type="PackedScene" path="res://ui/hq/politics_screen.tscn" id="22_politics"]
+[ext_resource type="Script" path="res://systems/audio/audio_director.gd" id="23_audio"]
+[ext_resource type="PackedScene" path="res://ui/map/map_screen.tscn" id="m14_map_screen"]
+[ext_resource type="Script" path="res://systems/guidance/guidance_director.gd" id="m14_guidance"]
+[ext_resource type="PackedScene" path="res://ui/hud/objective_tracker.tscn" id="m14_tracker"]
+[ext_resource type="PackedScene" path="res://ui/notice/pickup_toast.tscn" id="m14_toast"]
+[ext_resource type="PackedScene" path="res://ui/notice/hint_card.tscn" id="m14_hint_card"]
+[ext_resource type="PackedScene" path="res://ui/hud/ability_bar.tscn" id="m14_ability_bar"]
+[ext_resource type="PackedScene" path="res://ui/document/document_reader.tscn" id="m14c_document_reader"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="WorldRoot" type="Node2D" parent="World"]
+
+[node name="WorldCamera" type="Camera2D" parent="World"]
+script = ExtResource("3_camera")
+
+[node name="CombatFeedback" type="Node" parent="."]
+script = ExtResource("13_feedback")
+
+[node name="HitboxOverlay" type="Node2D" parent="."]
+script = ExtResource("14_overlay")
+
+[node name="CombatClock" type="Node" parent="."]
+script = ExtResource("15_clock")
+
+[node name="HqScreenClock" type="Node" parent="."]
+script = ExtResource("19_hq_clock")
+
+[node name="AudioDirector" type="Node" parent="."]
+script = ExtResource("23_audio")
+
+[node name="GuidanceDirector" type="Node" parent="."]
+script = ExtResource("m14_guidance")
+tracker_path = NodePath("../UI/ObjectiveTracker")
+toast_path = NodePath("../UI/PickupToast")
+hint_card_path = NodePath("../UI/HintCard")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Hud" parent="UI" instance=ExtResource("12_hud")]
+
+[node name="AbilityBar" parent="UI" instance=ExtResource("m14_ability_bar")]
+
+[node name="ObjectiveTracker" parent="UI" instance=ExtResource("m14_tracker")]
+
+[node name="PickupToast" parent="UI" instance=ExtResource("m14_toast")]
+
+[node name="HintCard" parent="UI" instance=ExtResource("m14_hint_card")]
+
+[node name="InteractionPrompt" parent="UI" instance=ExtResource("4_prompt")]
+
+[node name="InspectNotice" parent="UI" instance=ExtResource("5_notice")]
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("6_dialogue")]
+
+[node name="SaveMenu" parent="UI" instance=ExtResource("7_save")]
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("8_pause")]
+
+[node name="Journal" parent="UI" instance=ExtResource("10_journal")]
+
+[node name="DocumentReader" parent="UI" instance=ExtResource("m14c_document_reader")]
+
+[node name="OperationsBoard" parent="UI" instance=ExtResource("16_board")]
+
+[node name="FacilityPrompt" parent="UI" instance=ExtResource("17_prompt")]
+
+[node name="DawnReport" parent="UI" instance=ExtResource("18_dawn")]
+
+[node name="RosterPanel" parent="UI" node_paths=PackedStringArray("flow_screen") instance=ExtResource("20_roster")]
+flow_screen = NodePath("../RecruitmentFlow")
+
+[node name="RecruitmentFlow" parent="UI" instance=ExtResource("21_flow")]
+
+[node name="MapScreen" parent="UI" instance=ExtResource("m14_map_screen")]
+
+[node name="PoliticsScreen" parent="UI" instance=ExtResource("22_politics")]
+
+[node name="DebugMenu" parent="UI" instance=ExtResource("9_debug")]
+
+[node name="EnhancedSenses" type="Node" parent="."]
+script = ExtResource("11_senses")
+
+[node name="Transition" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="ScreenFade" type="ColorRect" parent="Transition"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431373, 0.054902, 0.101961, 1)
+script = ExtResource("2_fade")

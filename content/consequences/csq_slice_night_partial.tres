@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_iovi1"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_38vl7"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_gn5jb"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_rvc2t"]
+
+[sub_resource type="Resource" id="Resource_nn5hi"]
+script = ExtResource("2_38vl7")
+type = 1
+family = &"family_sable"
+subject = &"resources"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_4yb0o"]
+script = ExtResource("4_rvc2t")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_l4kmb"]
+script = ExtResource("4_rvc2t")
+type = 1
+subject = &"flag_slice_work_pending"
+
+[resource]
+script = ExtResource("3_gn5jb")
+id = &"csq_slice_night_partial"
+story_effects = Array[ExtResource("4_rvc2t")]([SubResource("Resource_4yb0o"), SubResource("Resource_l4kmb")])
+political_effects = Array[ExtResource("2_38vl7")]([SubResource("Resource_nn5hi")])

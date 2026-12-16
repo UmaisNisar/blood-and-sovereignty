@@ -1,0 +1,40 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_hq",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {},
+		"choices": [],
+		"counters": {},
+		"flags": [],
+		"items": [],
+		"night": 1
+	},
+	"game_version": "0.1.0",
+	"headquarters": {
+		"blood_reserve": 20,
+		"facilities": [],
+		"money": 30,
+		"notoriety": 0
+	},
+	"night_cycle": {
+		"clock": {
+			"running": false,
+			"seconds_left": 480
+		},
+		"phase": "dusk",
+		"plan": {
+			"assignment": "",
+			"operation": ""
+		},
+		"records": {}
+	},
+	"playtime_seconds": 1,
+	"quests": {},
+	"save_version": 4,
+	"saved_at": "2026-11-02T22:17:34Z",
+	"vitals": {
+		"blood": 100
+	}
+}

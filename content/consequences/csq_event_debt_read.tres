@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_4l7o6"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_7diwi"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_6tg71"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_7yde4"]
+
+[sub_resource type="Resource" id="Resource_8r4ly"]
+script = ExtResource("2_7diwi")
+type = 10
+family = &"family_sable"
+
+[sub_resource type="Resource" id="Resource_jq0nd"]
+script = ExtResource("4_7yde4")
+subject = &"flag_event_debt_read"
+
+[resource]
+script = ExtResource("3_6tg71")
+id = &"csq_event_debt_read"
+story_effects = Array[ExtResource("4_7yde4")]([SubResource("Resource_jq0nd")])
+political_effects = Array[ExtResource("2_7diwi")]([SubResource("Resource_8r4ly")])

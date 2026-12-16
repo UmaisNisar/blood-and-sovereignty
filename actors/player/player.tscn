@@ -1,0 +1,79 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://actors/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://actors/player/interactor.gd" id="2_interactor"]
+[ext_resource type="SpriteFrames" path="res://actors/player/adrian_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://systems/combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://systems/combat/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Script" path="res://systems/combat/hitbox.gd" id="6_hitbox"]
+[ext_resource type="Script" path="res://actors/player/player_melee.gd" id="7_melee"]
+[ext_resource type="Script" path="res://systems/abilities/blood_veil.gd" id="8_veil"]
+[ext_resource type="Script" path="res://actors/player/takedown_cue.gd" id="10_cue"]
+[ext_resource type="Script" path="res://systems/abilities/feeding.gd" id="11_feeding"]
+[ext_resource type="Script" path="res://actors/player/feeding_embrace.gd" id="12_embrace"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_feet"]
+radius = 3.0
+height = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(10, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swing"]
+size = Vector2(14, 18)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 13
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="FeetShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_feet")
+
+[node name="BloodVeil" type="Node2D" parent="."]
+script = ExtResource("8_veil")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_down"
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Interactor" type="Area2D" parent="."]
+script = ExtResource("2_interactor")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("5_hurtbox")
+hit_mask = 32
+flash_visual = NodePath("../Sprite")
+
+[node name="BodyShape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Melee" type="Node2D" parent="."]
+script = ExtResource("7_melee")
+
+[node name="Hitbox" type="Area2D" parent="Melee"]
+position = Vector2(0, -10)
+script = ExtResource("6_hitbox")
+team_layer = 16
+
+[node name="SwingShape" type="CollisionShape2D" parent="Melee/Hitbox"]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_swing")
+
+[node name="Feeding" type="Node" parent="."]
+script = ExtResource("11_feeding")
+
+[node name="FeedingEmbrace" type="Node" parent="."]
+script = ExtResource("12_embrace")
+
+[node name="TakedownCue" type="Node2D" parent="."]
+script = ExtResource("10_cue")

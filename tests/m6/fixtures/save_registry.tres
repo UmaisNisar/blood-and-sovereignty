@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LocationRegistry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/location/location_registry.gd" id="1_registry"]
+
+[resource]
+script = ExtResource("1_registry")
+scenes = Dictionary[StringName, String]({
+&"loc_save_a": "res://tests/m6/fixtures/save_room_a.tscn",
+&"loc_save_b": "res://tests/m6/fixtures/save_room_b.tscn",
+&"loc_save_no_scene": "res://tests/m6/fixtures/save_room_does_not_exist.tscn"
+})
+names = Dictionary[StringName, String]({
+&"loc_save_a": "Room A",
+&"loc_save_b": "Room B"
+})

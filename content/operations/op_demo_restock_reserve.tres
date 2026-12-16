@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="1_op"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_outcome"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="3_condition"]
+
+[sub_resource type="Resource" id="Condition_not_slice"]
+script = ExtResource("3_condition")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Outcome_success"]
+script = ExtResource("2_outcome")
+result = &"success"
+report_text = "{who} came back well stocked. The Blood reserve is fuller."
+blood_reserve = 15
+
+[sub_resource type="Resource" id="Outcome_partial"]
+script = ExtResource("2_outcome")
+result = &"partial"
+report_text = "{who} brought back a little for the Blood reserve."
+blood_reserve = 5
+
+[sub_resource type="Resource" id="Outcome_failure"]
+script = ExtResource("2_outcome")
+result = &"failure"
+report_text = "{who} came back empty-handed, and someone asked why they were out."
+notoriety = 5
+
+[resource]
+script = ExtResource("1_op")
+id = &"op_demo_restock_reserve"
+title = "Restock the reserve"
+briefing = "Whoever goes brings in what they can for the Blood reserve."
+template = 4
+objective = &"supply"
+requirements = Array[ExtResource("3_condition")]([SubResource("Condition_not_slice")])
+repeatable = true
+difficulty = 3
+outcomes = Array[ExtResource("2_outcome")]([SubResource("Outcome_success"), SubResource("Outcome_partial"), SubResource("Outcome_failure")])

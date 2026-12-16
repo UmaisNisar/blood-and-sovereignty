@@ -1,0 +1,28 @@
+{
+	"save_version": 1,
+	"game_version": "0.0.9",
+	"saved_at": "2026-10-30T19:05:00Z",
+	"playtime_seconds": 754,
+	"checkpoint": {
+		"location_id": "loc_save_a",
+		"spawn_id": "by_fire"
+	},
+	"game_state": {
+		"flags": {
+			"flag_test_letter_read": true,
+			"flag_test_door_open": true,
+			"flag_test_never_set": false
+		},
+		"counters": {
+			"counter_test_visits": 3
+		},
+		"items": ["item_test_key"],
+		"npc_attitudes": {
+			"char_test_lamplighter": "fearful"
+		},
+		"choices": [
+			{"tag": "tag_test_threatened", "source": "dlg_test_yard", "night": 2}
+		],
+		"night": 2
+	}
+}

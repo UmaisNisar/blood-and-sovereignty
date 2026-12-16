@@ -18,3 +18,6 @@ CLAUDE.local.md
 Thumbs.db
 desktop.ini
 *.tmp
+
+# Python bytecode (tools/qa/hidden_run.py and its callers)
+__pycache__/

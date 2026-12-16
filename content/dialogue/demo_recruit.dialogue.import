@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cq2cspv2bryae"
+path="res://.godot/imported/demo_recruit.dialogue-9e4e38697b84423111018849105330bb.tres"
+
+[deps]
+
+source_file="res://content/dialogue/demo_recruit.dialogue"
+dest_files=["res://.godot/imported/demo_recruit.dialogue-9e4e38697b84423111018849105330bb.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item_demo_notebook"
+display_name = "Rain-swollen notebook"
+description = "Dropped outside the study door. Crossings and fares in a small, hard hand. A page near the back is torn out."
+purpose = "Its owner wrote in a small, hard hand. The torn page by the desk may be his."

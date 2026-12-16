@@ -1,0 +1,160 @@
+# M14 §4G (F4): the slice's investigative leads (owner brief OB-2026-11-11 gameplay fun §5 "Rumours become investigative
+# leads"). Three leads, each rooted in the slice's own rumours and places: the grey cart in the Sable yard, the Draven
+# watchman who drinks at the Anchor with Sable's men, and the boat that was meant for the captives. Every line is
+# [PROPOSED] draft writing for the owner's review. Speakers are character ids. State only through `story`; the only
+# mutation is do story.apply("csq_…"). Every response carries [#approach=...]. Run --import and the dialogue lint
+# (tests/m5/dialogue_lint_test.gd) after editing. M14 §4G (F2 voice pass): lines only; no rule-of-three lists or closing
+# sayings, and the freed dockhands no longer borrow other speakers' images. Ids, conditions and response openings kept.
+# Q-51: nobody here says what Adrian hasn't learned, and nothing is a number. A decision is offered only once the
+# steps that reveal it are done (their flags).
+
+# Lead 1, the grey cart (quest_lead_grey_cart). The cart in the Sable yard, inside the guards' beat. Looking at it
+# starts the lead; once the chalk is sensed on its axle (a Senses mark), its runs are found on the warehouse's tally
+# board, and the freed dockhands have told how it brought them, Adrian decides.
+~ cart
+do story.apply("csq_lead_cart_looked")
+if story.quest_outcome_is("quest_lead_grey_cart", "broken"):
+	char_adrian: The grey cart, sitting on its own axle like a dropped stool. It isn't going anywhere.
+	=> END
+if story.quest_outcome_is("quest_lead_grey_cart", "watched"):
+	char_adrian: The grey cart. My own chalk mark is under the tail-board, next to theirs. Let it run.
+	=> END
+if story.has_flag("flag_lead_grey_cart_chalk") and story.has_flag("flag_lead_grey_cart_heard") and story.has_flag("flag_lead_grey_cart_slate"):
+	=> cart_decide
+char_adrian: Sable's grey cart. Clean straw in the bed, and a blanket folded on it. Nobody beds down straw for a crate.
+if not story.has_flag("flag_lead_grey_cart_chalk"):
+	char_adrian: Someone counts this cart's trips. If they mark it, the other sight might show me where.
+elif not story.has_flag("flag_lead_grey_cart_slate"):
+	char_adrian: Crosses on the axle and a bell by every one. A house that marks its cart keeps a tally of the runs too.
+elif not story.has_flag("flag_lead_grey_cart_heard"):
+	char_adrian: Bells on the axle and bells in the tally. The people who rode in it could tell me what the bells mean.
+else:
+	char_adrian: They heard bells before the sacks came off. The cart and its tally say the same.
+=> END
+
+~ cart_decide
+char_adrian: Crosses for its trips, a bell for where it loads. Close to the cathedral. That's where Sable fetches people from.
+char_adrian: I could let it run and learn its road. Or I could make sure it doesn't run at all.
+- Leave it be. Mark it, and watch where it goes. [#approach=investigative]
+	do story.apply("csq_lead_cart_watched")
+	char_adrian: A chalk cross of my own, under the tail-board. Every trip it makes from now on, I'll know of.
+- Draw the axle pin. Let it break down in the street. [#approach=intimidating]
+	do story.apply("csq_lead_cart_broken")
+	char_adrian: Pin out, wheel left on loose. The first corner it takes, it stops being a cart.
+- Not yet. [#approach=diplomatic]
+	char_adrian: The cart will keep.
+=> END
+
+# The warehouse loading bay's tally board, once the lead is open (the chalk on the axle is a Senses mark, not a talk).
+~ cart_slate
+do story.apply("csq_lead_cart_slate")
+char_adrian: The loading bay's tally board. Under the bale counts, a column for the grey cart.
+char_adrian: A cross for every run and a small bell by most of them. The same marks as on its axle.
+=> END
+
+# The freed dockhands at the Anchor's door (two of the people from the hold; char_slice_dockhand speaks for them). They
+# know the cart because they rode in it, and the boat because they were waiting for it. Present once the captives are
+# free; a talk here never counts against the crane dockhands' memory (counts_as_talk off).
+~ freed_dockhands
+if story.has_flag("flag_slice_dawn_passed") and not story.has_flag("flag_lead_nameless_boat_told"):
+	=> freed_boat
+if not story.has_flag("flag_lead_grey_cart_heard"):
+	char_slice_dockhand: You're him. From the hold. We're having a drink we can't afford, and we're having it standing up. [#face=warm]
+	char_slice_dockhand: They fetched us in a cart. Grey, I think. Sacks over our heads before we were round the corner.
+	char_slice_dockhand: Bells, right overhead. Loud enough to rattle your teeth. Then the sacks came off and it was the hold.
+	do story.apply("csq_lead_cart_asked")
+	char_adrian: Bells. Loud ones. Thank you. Go home when that's finished.
+	=> END
+if story.has_flag("flag_lead_nameless_boat_told"):
+	char_slice_dockhand: We don't go near that end now. Not for double pay. [#face=grim]
+	=> END
+char_slice_dockhand: Still here. Still standing. Haven't sat down since the hold. [#face=grim]
+=> END
+
+~ freed_boat
+char_slice_dockhand: In the hold they told us a boat was coming for us. Said it like a tailor promising a coat. [#face=afraid]
+char_slice_dockhand: That's her, off their gate. Only nobody ever saw her come or go. She just sits there with her lamp out.
+do story.apply("csq_lead_boat_asked")
+char_adrian: Never seen to sail. Then I'd like to know what she's moored there for.
+=> END
+
+# Lead 2, the watchman's coin (quest_lead_watch_coin). The Anchor's lit window: Draven's watchman and a Sable man inside.
+~ anchor_window
+if story.quest_status_is("quest_lead_watch_coin", "completed"):
+	char_adrian: Warm in there. Draven's man is at the same table, a little less easy than he was.
+	=> END
+if story.has_flag("flag_lead_watch_coin_heard"):
+	char_adrian: Still at it. Same table, same company. I've heard all I need from this side of the glass.
+	=> END
+char_adrian: Through the glass: Draven's watchman with his coat open. Across from him, a Sable man in a pea coat.
+char_adrian: The Sable man slides something across the table. The watchman pockets it without looking.
+char_adrian: 'Same as last week. Your box, your hook.' So that's what the watch costs.
+do story.apply("csq_lead_coin_heard")
+char_adrian: Draven's box stands empty while he drinks. If Sable pays him in kind, it'll be hanging there.
+=> END
+
+# Under Enhanced Senses only (SensesReveal): the roster box at the side of Draven's watch box.
+~ watch_tags
+do story.apply("csq_lead_coin_proof")
+char_adrian: The roster box. Under the duty list, on a nail: a pewter tag on a cord. Sable's tally mark, stamped deep.
+char_adrian: That's a receipt, of a kind. Sable's sign, kept in Draven's box.
+=> END
+
+~ watch_decide
+if not story.has_flag("flag_lead_watch_coin_heard"):
+	char_adrian: A Sable tag in a Draven box. It means something. Whoever keeps this box could tell me what, without knowing it.
+	=> END
+if not story.has_flag("flag_lead_watch_coin_roll"):
+	char_adrian: If Sable pays him, Sable wrote it down. It writes everything down. The wages will be in its counting room.
+	=> END
+char_adrian: Sable pays the watch on its own quay, and the watchman keeps the receipt where he works.
+- Keep the tag. Let him know I have it. [#approach=intimidating]
+	do story.apply("csq_lead_coin_leverage")
+	char_adrian: A man who knows I hold his receipt will look the other way for me too. Or at least look carefully.
+- Hang it on the box's front, for his sergeant to find. [#approach=deceptive]
+	do story.apply("csq_lead_coin_exposed")
+	char_adrian: Draven doesn't like its men bought by anyone but Draven. Sable will need a new pair of eyes.
+- Not yet. [#approach=diplomatic]
+	char_adrian: It keeps. He'll be drinking again tomorrow.
+=> END
+
+# The Sable warehouse's counting-room cabinet, once the watchman lead is open: the wages book.
+~ pay_roll
+do story.apply("csq_lead_coin_roll")
+char_adrian: The wages book, in a clerk's tidy hand. Quay guards and hold keepers, and a line for the cart's man.
+char_adrian: And one line on its own: 'The box, east quay. A tag a week.' Sable pays Draven's watch, and writes it down.
+=> END
+
+# Lead 3, the boat with no name (quest_lead_nameless_boat), nights 2+. The boat moored off the Sable gate.
+~ boat
+do story.apply("csq_lead_boat_looked")
+if story.quest_outcome_is("quest_lead_nameless_boat", "exposed"):
+	char_adrian: Still there, still dark. Nobody on the quay will go near her now. That was the point of her.
+	=> END
+if story.has_flag("flag_lead_nameless_boat_rings") and not story.has_flag("flag_lead_nameless_boat_told") and story.has_flag("flag_contact_bram_counts"):
+	char_adrian: Bram counts every boat on this quay for me. His chalk says she hasn't moved since she came.
+	do story.apply("csq_lead_boat_asked")
+if story.has_flag("flag_lead_nameless_boat_rings") and story.has_flag("flag_lead_nameless_boat_told"):
+	=> boat_decide
+char_adrian: A lighter with no name. Fresh tar over the bow where a name would be, and her lamp out.
+if story.has_flag("flag_lead_nameless_boat_rings"):
+	char_adrian: New rings that were never pulled on. The people from the hold were promised a boat. They'd know if this is her.
+elif story.has_flag("flag_lead_nameless_boat_told"):
+	char_adrian: Promised to the people in the hold, and never seen to sail. Her hold would say whether she's ever been used.
+else:
+	char_adrian: The quay says she takes the next lot any night now. Her hold would say whether she's ever taken anyone.
+=> END
+
+~ boat_decide
+char_adrian: Rings never pulled on and a name tarred over. She was never meant to sail.
+char_adrian: She's bait. Sable lets the quay think the next lot goes tonight, and counts who comes to stop it.
+- Leave her. Let the quay laugh at her instead. [#approach=sarcastic]
+	do story.apply("csq_lead_boat_exposed")
+	char_adrian: Once the whole quay knows she's a snare, she's no use to Sable. The freed men will tell the Anchor by morning.
+- Cut her mooring and let the tide have her. [#approach=intimidating]
+	do story.apply("csq_lead_boat_cut")
+	char_adrian: One rope, one knife. She'll be in the harbour mouth by the bell, and Sable's watchers will have nothing to watch.
+- Not yet. [#approach=diplomatic]
+	char_adrian: She's not going anywhere.
+=> END
+

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_oyqlx"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_je7kb"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_8gbb7"]
+
+[sub_resource type="Resource" id="Resource_44vj2"]
+script = ExtResource("2_je7kb")
+report_text = "{who} watched the Sable gate from the Anchor's step until the bell. Who went in and who came out is known now, and so is how many men keep the door."
+consequence = &"csq_city_gate_watched"
+
+[sub_resource type="Resource" id="Resource_77sj6"]
+script = ExtResource("2_je7kb")
+result = &"partial"
+report_text = "The cold drove {who} off the Anchor's step before the bell. A little seen, nothing certain."
+
+[sub_resource type="Resource" id="Resource_ymxyf"]
+script = ExtResource("2_je7kb")
+result = &"failure"
+report_text = "Sable's door men noticed {who} on the Anchor's step and came over to ask why."
+notoriety = 2
+
+[sub_resource type="Resource" id="Resource_l2glx"]
+script = ExtResource("1_oyqlx")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_veotu"]
+script = ExtResource("1_oyqlx")
+subject = &"flag_slice_dawn_passed"
+
+[resource]
+script = ExtResource("3_8gbb7")
+id = &"op_city_watch_gate"
+title = "Keep watch on the Sable gate"
+briefing = "Send someone to sit out the night on the Anchor's step and watch who comes and goes at Sable's gate.
+Why: whatever Sable does next on the quay goes in and out of that gate.
+Known: the Anchor's step looks straight down the quay, and nobody minds a drinker who stays late.
+Risk: Sable's door men notice anyone who stays too long."
+template = 4
+objective = &"gather_intel"
+requirements = Array[ExtResource("1_oyqlx")]([SubResource("Resource_l2glx"), SubResource("Resource_veotu")])
+repeatable = true
+difficulty = 2
+outcomes = Array[ExtResource("2_je7kb")]([SubResource("Resource_44vj2"), SubResource("Resource_77sj6"), SubResource("Resource_ymxyf")])

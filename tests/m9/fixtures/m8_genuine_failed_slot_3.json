@@ -1,0 +1,33 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_study",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {},
+		"choices": [],
+		"counters": {},
+		"flags": [
+			"flag_demo_read_letter"
+		],
+		"items": [
+			"item_demo_letter"
+		],
+		"night": 0
+	},
+	"game_version": "0.1.0",
+	"playtime_seconds": 1,
+	"quests": {
+		"quest_demo_broken_seal": {
+			"approach": "",
+			"objectives": [],
+			"outcome": "",
+			"status": "failed"
+		}
+	},
+	"save_version": 3,
+	"saved_at": "2026-11-02T19:41:40Z",
+	"vitals": {
+		"blood": 100
+	}
+}

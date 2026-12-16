@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterRegistry" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_c7njm"]
+[ext_resource type="Resource" path="res://content/characters/char_adrian.tres" id="2_38jh6"]
+[ext_resource type="Resource" path="res://content/characters/char_demo_lamplighter.tres" id="3_ntj8e"]
+[ext_resource type="Resource" path="res://content/characters/char_demo_ferryman.tres" id="4_ht4by"]
+[ext_resource type="Script" path="res://core/content/character_registry.gd" id="5_vewue"]
+[ext_resource type="Resource" path="res://content/characters/char_demo_recruit.tres" id="6_recruit"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_contact.tres" id="m13_char_slice_contact"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_hanne.tres" id="m13_char_slice_hanne"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_bram.tres" id="m13_char_slice_bram"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_ida.tres" id="m13_char_slice_ida"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_factor.tres" id="m13_char_slice_factor"]
+[ext_resource type="Resource" path="res://content/characters/char_clara.tres" id="m13_char_clara"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_lamplighter.tres" id="m14w_char_slice_lamplighter"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_fishwife.tres" id="m14w_char_slice_fishwife"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_dockhand.tres" id="m14w_char_slice_dockhand"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_collector.tres" id="m14f4_char_slice_collector"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_warden.tres" id="m14f4_char_slice_warden"]
+[ext_resource type="Resource" path="res://content/characters/char_slice_coal_lad.tres" id="m14f4_char_slice_coal_lad"]
+
+[resource]
+script = ExtResource("5_vewue")
+characters = Array[ExtResource("1_c7njm")]([ExtResource("2_38jh6"), ExtResource("3_ntj8e"), ExtResource("4_ht4by"), ExtResource("6_recruit"), ExtResource("m13_char_slice_contact"), ExtResource("m13_char_slice_hanne"), ExtResource("m13_char_slice_bram"), ExtResource("m13_char_slice_ida"), ExtResource("m13_char_slice_factor"), ExtResource("m13_char_clara"), ExtResource("m14w_char_slice_lamplighter"), ExtResource("m14w_char_slice_fishwife"), ExtResource("m14w_char_slice_dockhand"), ExtResource("m14f4_char_slice_collector"), ExtResource("m14f4_char_slice_warden"), ExtResource("m14f4_char_slice_coal_lad")])

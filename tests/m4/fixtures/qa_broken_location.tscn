@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://world/location/location.gd" id="1_location"]
+[ext_resource type="Script" path="res://world/location/spawn_point.gd" id="2_spawn"]
+[ext_resource type="Script" path="res://world/components/door.gd" id="3_door"]
+[ext_resource type="Script" path="res://world/components/exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://world/components/inspectable.gd" id="5_inspect"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(80, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_item"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(16, 96)
+
+[node name="QaBroken" type="Node2D"]
+script = ExtResource("1_location")
+location_id = &"loc_qa_broken"
+bounds = Rect2i(0, 0, 160, 96)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Block" type="CollisionShape2D" parent="Walls"]
+position = Vector2(80, 48)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Sorted" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="InspectBuried" type="Area2D" parent="Sorted"]
+position = Vector2(80, 48)
+script = ExtResource("5_inspect")
+lines = PackedStringArray("Buried in the wall.")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sorted/InspectBuried"]
+shape = SubResource("RectangleShape2D_item")
+
+[node name="DoorBadSpawn" type="Area2D" parent="Sorted"]
+position = Vector2(16, 40)
+script = ExtResource("3_door")
+target_location = &"loc_qa_broken"
+target_spawn = &"no_such_spawn"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(16, 88)
+script = ExtResource("2_spawn")
+
+[node name="in_wall" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(80, 40)
+script = ExtResource("2_spawn")
+
+[node name="in_exit" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(152, 48)
+script = ExtResource("2_spawn")
+
+[node name="outside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(200, 48)
+script = ExtResource("2_spawn")
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ExitNowhere" type="Area2D" parent="Exits"]
+position = Vector2(152, 48)
+script = ExtResource("4_exit")
+target_location = &"loc_qa_unregistered"
+target_spawn = &"start"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitNowhere"]
+shape = SubResource("RectangleShape2D_exit")

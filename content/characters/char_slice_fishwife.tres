@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_character"]
+
+[resource]
+script = ExtResource("1_character")
+id = &"char_slice_fishwife"
+display_name = "Fishwife"
+description = "A fishwife packing up her stall by the pier at the end of the night. Innocent human, unnamed townsperson (M14 F5): ambient lines only; cannot be fed on. Vertical slice, [PROPOSED]."

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/m9/qa_restart/restart_harness_m9.gd" id="1_harness"]
+
+[node name="RestartHarnessM9" type="Node"]
+script = ExtResource("1_harness")

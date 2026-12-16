@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bjppqnqimaumc"
+path="res://.godot/imported/slice_hq.dialogue-d4a4a4dec71ae320ee1d5f4ad319e6df.tres"
+
+[deps]
+
+source_file="res://content/dialogue/slice_hq.dialogue"
+dest_files=["res://.godot/imported/slice_hq.dialogue-d4a4a4dec71ae320ee1d5f4ad319e6df.tres"]
+
+[params]
+
+defaults=true

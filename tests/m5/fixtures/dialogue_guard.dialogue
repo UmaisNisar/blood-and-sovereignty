@@ -1,0 +1,10 @@
+# Run-time guard fixture for tests/m5/dialogue_guard_test.gd. It deliberately calls GameState directly,
+# which dialogue must never do, so it lives here and not in content/dialogue/ (the content lint never
+# reads it). The test sets flag_demo_ferryman_called first, so the condition is true if it gets through.
+
+~ start
+do GameState.set_flag("flag_demo_read_letter")
+if GameState.has_flag("flag_demo_ferryman_called"):
+	char_demo_lamplighter: The guard let a condition through.
+char_demo_lamplighter: After the guard.
+=> END

@@ -6,11 +6,11 @@
 > - Every id carries `_ex_` so it can never collide with real content.
 > - The dockworker is an example character. Under Q-55 only named, important NPCs get an attitude; he is
 >   treated here as one because he can become a recurring contact. A one-scene NPC would use flags.
-> - The vertical slice's warehouse (Roadmap M12) is a Sable site and is a separate thing.
+> - The vertical slice's warehouse (Roadmap M13) is a Sable site and is a separate thing.
 > - Lines of dialogue below are samples of the format, not approved writing.
-> - **Vocabulary not yet available (Q-53):** the bribe needs money effects (excluded for now) and the
->   side-door key and evidence items need item effects (deferred until Q-20). They are kept to show the
->   shape of Level 2 approaches; until then a real quest would record them with story flags.
+> - **Vocabulary not yet available (Q-53):** the bribe needs money effects (excluded for now); a real quest
+>   would record it with story flags. The side-door key and the evidence items need item conditions and
+>   effects, **available since M7** (Q-20 decided: `ITEM_HELD`, `GIVE_ITEM`, `TAKE_ITEM`).
 
 ## Quest note
 
@@ -68,7 +68,7 @@ Get inside the warehouse and find out what the shipment is.
 |---|---|---|---|---|---|
 | Sneak in | 2 | Sneak (Q-19) | **Always** | Reads patrols and slips through; the rotation tip opens a shorter route | An alarm turns it into a fight or an escape |
 | Bribe the gate guard | 2 | Talk, plus money (money effects excluded for now) | Has enough money | A short conversation, then walks in through the front | The guard remembers Adrian (exposure) |
-| Side-door key | 2 | Investigate, plus a key item (item conditions wait for Q-20) | `item_ex_side_door_key` | A quiet route through the back, past an evidence room | Implicates the dockworker if Draven investigates |
+| Side-door key | 2 | Investigate, plus a key item (item conditions available since M7, Q-20) | `item_ex_side_door_key` | A quiet route through the back, past an evidence room | Implicates the dockworker if Draven investigates |
 | Force the gate | 2 | Fight (T4-style encounter) | **Always** | A combat encounter at the gate | Loud: notoriety, and attributed to Adrian |
 
 ### 9. Branching outcomes (the dockworker conversation)
@@ -103,7 +103,9 @@ shipment evidence or uses it to blackmail someone (GDD §12.2).
 - **Sneak or key:** nothing, if Adrian is unseen.
 
 ### 12. Delayed consequences
-All of these apply at dawn, through `Factions`, as part of the night's outcome.
+All of these apply at dawn, through `Factions`, as part of the night's outcome. As built in M11 each is
+authored in the outcome's consequence: `RECORD_ATTACK` for who is blamed (with its exposure),
+`ADD_REPUTATION` for the Butcher or the Ghost, and a `HarmEventData` in `harm` for any Civilian Harm.
 
 - **Force the gate:**
   - notoriety rises, and the attack is attributed to Adrian;
@@ -136,7 +138,7 @@ All of these apply at dawn, through `Factions`, as part of the night's outcome.
 
 ### 14. Failure and recovery conditions
 - **Alarm:** a fight or an escape (Q-19). If Adrian escapes, the quest stays active for another night.
-- **Dawn arrives first:** a partial result, and the quest stays active (fail forward, Q-21).
+- **Dawn arrives first:** a partial result, and the quest stays active (fail forward, Q-21, decided).
 - **Dockworker hurt, dead or hostile:** his information and the key approach are lost, but Sneak and
   Force still reach the shipment.
 - No permanent failure.
@@ -211,7 +213,8 @@ Not offered: Empathetic and Sarcastic. Here they would repeat response 1, and sa
 place with a frightened man.
 
 ### 5. Conditions
-- `reputation_level(butcher) >= whispered`, for the opening variant.
+- `reputation_level(butcher) >= whispered`, for the opening variant. **Not available to dialogue as built in
+  M11** (Q-53 approved no reputation condition): a real note would read a flag that a family event sets.
 - `has_flag(flag_ex_saw_missing_notices)`, for response 4.
 
 ### 6. Consequences

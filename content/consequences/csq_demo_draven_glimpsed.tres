@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_uqwhy"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_vksbj"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_ec7oy"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_5iakt"]
+
+[sub_resource type="Resource" id="Resource_thrt5"]
+script = ExtResource("2_vksbj")
+type = 10
+family = &"family_draven"
+
+[resource]
+script = ExtResource("3_ec7oy")
+id = &"csq_demo_draven_glimpsed"
+political_effects = Array[ExtResource("2_vksbj")]([SubResource("Resource_thrt5")])

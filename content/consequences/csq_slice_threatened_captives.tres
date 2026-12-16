@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_8b1me"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_5n82k"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_m3ie0"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_pw7fb"]
+
+[sub_resource type="Resource" id="Resource_cxx7i"]
+script = ExtResource("4_pw7fb")
+type = 3
+subject = &"threatened_innocent"
+
+[resource]
+script = ExtResource("3_m3ie0")
+id = &"csq_slice_threatened_captives"
+story_effects = Array[ExtResource("4_pw7fb")]([SubResource("Resource_cxx7i")])

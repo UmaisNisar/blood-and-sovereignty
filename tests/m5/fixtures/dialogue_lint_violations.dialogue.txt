@@ -1,0 +1,86 @@
+# Planted violations for tests/m5/dialogue_lint_test.gd. Each block breaks one lint rule; the test expects
+# every one to be reported. A .txt file, so Godot does not import it as dialogue.
+using GameState
+
+~ start
+do GameState.set_flag("flag_demo_read_letter")
+if story.has_flag("flag_typo"):
+	char_demo_lamplighter: Unregistered flag.
+do story.apply("csq_typo")
+if story.attitude_is("char_nobody", "angry"):
+	char_demo_lamplighter: Unknown character and attitude.
+if story.has_choice("tag_typo"):
+	char_demo_lamplighter: Unregistered choice tag.
+char_stranger: Unknown speaker.
+% char_demo_lamplighter: Random line one.
+% char_demo_lamplighter: Random line two.
+char_demo_lamplighter: [[Hello|Evening]], random alternatives.
+if roll_dice(6) > 3:
+	char_demo_lamplighter: Dice.
+do story.apply("csq_record_consent")
+do story.apply("csq_demo_fixture_promise")
+set story.source = "somewhere"
+char_demo_lamplighter: An expression {{story.source}} in text.
+char_demo_lamplighter: An inline mutation [do story.apply("csq_demo_ferryman_called")] here.
+char_demo_lamplighter: A tab after the keyword [do	story.apply("csq_demo_ferryman_called")] here.
+char_demo_lamplighter: A wait on an expression [wait=story.has_flag("flag_demo_read_letter")] here.
+char_demo_lamplighter: A plain pause [wait=0.5] is allowed.
+if story.apply("csq_demo_ferryman_called"):
+	char_demo_lamplighter: Apply in a condition.
+if story.source:
+	char_demo_lamplighter: Not a bridge method.
+if story.has_flag(story.source):
+	char_demo_lamplighter: Not a literal.
+if story.has_item("item_typo"):
+	char_demo_lamplighter: Unknown item.
+if story.quest_status_is("quest_typo", "active"):
+	char_demo_lamplighter: Unknown quest.
+if story.quest_status_is("quest_demo_fixture", "done"):
+	char_demo_lamplighter: Not a quest status.
+if story.quest_approach_is("quest_demo_fixture", "approach_typo"):
+	char_demo_lamplighter: An approach the quest does not declare.
+if story.quest_outcome_is("quest_demo_fixture", "outcome_typo"):
+	char_demo_lamplighter: An outcome the quest does not declare.
+if story.quest_outcome_is("quest_demo_fixture"):
+	char_demo_lamplighter: One argument short.
+if story.recruit_state_is("recruit_typo", "met"):
+	char_demo_lamplighter: Unknown recruit.
+if story.recruit_state_is("recruit_demo_fixture", "dead"):
+	char_demo_lamplighter: Not a recruit state.
+if story.loyalty_band_is("recruit_demo_fixture", "loyal"):
+	char_demo_lamplighter: Not a loyalty band.
+if story.loyalty_band_is("recruit_demo_fixture"):
+	char_demo_lamplighter: One argument short.
+if story.record_consent("recruit_demo_fixture"):
+	char_demo_lamplighter: Consent is not a bridge method.
+if story.recruit_state_is("recruit_demo_fixture", "candidate") and story.loyalty_band_is("recruit_demo_fixture", "steady"):
+	char_demo_lamplighter: Valid recruit queries pass.
+if story.intel_tier_is("family_typo", "limited"):
+	char_demo_lamplighter: Not a family.
+if story.intel_tier_is("family_veyr", "perfect"):
+	char_demo_lamplighter: Not an intelligence tier.
+if story.intel_tier_is("family_veyr"):
+	char_demo_lamplighter: One argument short.
+if story.intel_tier_is("family_draven", "excellent"):
+	char_demo_lamplighter: A valid intelligence query passes.
+if story.has_item("item_demo_fixture") and story.quest_approach_is("quest_demo_fixture", "talk"):
+	char_demo_lamplighter: Valid item and quest queries pass.
+if story.quest_status_is("quest_demo_fixture", "active") or story.quest_outcome_is("quest_demo_fixture", "spared"):
+	char_demo_lamplighter: Valid status and outcome queries pass.
+char_demo_lamplighter: Choose.
+- No approach tag.
+- Wrong approach. [#approach=charming]
+- A response far too long for its row, which holds about eighty characters at most here. [#approach=diplomatic]
+char_demo_lamplighter: Choose again.
+- Only with the flag. [if story.has_flag("flag_demo_read_letter") /] [#approach=investigative]
+- Only with the choice. [if story.has_choice("threatened_innocent") /] [#approach=intimidating]
+=> END
+if story.talks_with("char_demo_lamplighter") > 0 and not story.talked_recently("char_demo_lamplighter"):
+	char_demo_lamplighter: M14 (H3): a talk count against a whole number passes.
+if story.has_flag("flag_typo") == true:
+	char_demo_lamplighter: Only the talk count may be compared.
+if story.talks_with("char_demo_lamplighter") > story.talks_with("char_demo_lamplighter"):
+	char_demo_lamplighter: A talk count compares only with a whole number.
+if story.talked_recently("char_nobody_talks"):
+	char_demo_lamplighter: Unknown character in a talk query.
+=> END

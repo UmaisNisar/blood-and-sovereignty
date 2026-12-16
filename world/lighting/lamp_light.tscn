@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://world/lighting/light_radial.tres" id="1_psimq"]
+[ext_resource type="Script" path="res://world/lighting/flicker_light.gd" id="2_582v1"]
+
+[node name="LampLight" type="PointLight2D" unique_id=1606993337]
+color = Color(1, 0.6901961, 0.3137255, 1)
+texture = ExtResource("1_psimq")
+texture_scale = 1.35
+script = ExtResource("2_582v1")
+amount = 0.06

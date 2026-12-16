@@ -1,0 +1,241 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://ui/debug/debug_menu.gd" id="1_debug"]
+[ext_resource type="Script" path="res://ui/debug/debug_quest_section.gd" id="2_quests"]
+[ext_resource type="Script" path="res://ui/debug/debug_combat_section.gd" id="3_combat"]
+[ext_resource type="Script" path="res://ui/debug/debug_night_section.gd" id="4_night"]
+[ext_resource type="Script" path="res://ui/debug/debug_roster_section.gd" id="5_roster"]
+[ext_resource type="Script" path="res://ui/debug/debug_factions_section.gd" id="6_factions"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.043137256, 0.05490196, 0.101960786, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+anti_aliasing = false
+
+[node name="DebugMenu" type="Panel"]
+visible = false
+auto_translate_mode = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = -164.0
+offset_right = 304.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("1_debug")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 84.0
+offset_bottom = 21.0
+text = "Debug menu"
+clip_text = true
+
+[node name="WorldPage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 1.0
+offset_right = 154.0
+offset_bottom = 22.0
+text = "> World"
+
+[node name="QuestPage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 1.0
+offset_right = 224.0
+offset_bottom = 22.0
+text = "Quests"
+
+[node name="CombatPage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 228.0
+offset_top = 1.0
+offset_right = 294.0
+offset_bottom = 22.0
+text = "Combat"
+
+[node name="NightPage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 1.0
+offset_right = 364.0
+offset_bottom = 22.0
+text = "Night"
+
+[node name="RosterPage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 1.0
+offset_right = 434.0
+offset_bottom = 22.0
+text = "Roster"
+
+[node name="FactionsPage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 1.0
+offset_right = 504.0
+offset_bottom = 22.0
+text = "Factions"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 3.0
+offset_right = 600.0
+offset_bottom = 21.0
+text = ""
+horizontal_alignment = 2
+clip_text = true
+
+[node name="FlagHeader" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 240.0
+offset_bottom = 41.0
+text = "Flags"
+clip_text = true
+
+[node name="FlagScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 43.0
+offset_right = 240.0
+offset_bottom = 302.0
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="FlagScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="JumpHeader" type="Label" parent="."]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 23.0
+offset_right = 424.0
+offset_bottom = 41.0
+text = "Jump to"
+clip_text = true
+
+[node name="JumpScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 43.0
+offset_right = 424.0
+offset_bottom = 302.0
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="JumpScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemHeader" type="Label" parent="."]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 23.0
+offset_right = 600.0
+offset_bottom = 41.0
+text = "Items"
+clip_text = true
+
+[node name="ItemId" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 43.0
+offset_right = 600.0
+offset_bottom = 68.0
+placeholder_text = "item id"
+
+[node name="AddItem" type="Button" parent="."]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 71.0
+offset_right = 512.0
+offset_bottom = 92.0
+text = "Add"
+
+[node name="RemoveItem" type="Button" parent="."]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 71.0
+offset_right = 600.0
+offset_bottom = 92.0
+text = "Remove"
+
+[node name="ItemScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 96.0
+offset_right = 600.0
+offset_bottom = 302.0
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="ItemScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QuestSection" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 600.0
+offset_bottom = 302.0
+script = ExtResource("2_quests")
+
+[node name="CombatSection" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 600.0
+offset_bottom = 302.0
+script = ExtResource("3_combat")
+
+[node name="NightSection" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 600.0
+offset_bottom = 302.0
+script = ExtResource("4_night")
+
+[node name="RosterSection" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 600.0
+offset_bottom = 302.0
+script = ExtResource("5_roster")
+
+[node name="FactionsSection" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 600.0
+offset_bottom = 302.0
+script = ExtResource("6_factions")
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 305.0
+offset_right = 600.0
+offset_bottom = 323.0
+clip_text = true

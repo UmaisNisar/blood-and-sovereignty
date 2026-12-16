@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PropAtlas" format=3]
+
+[ext_resource type="Script" path="res://world/props/prop_atlas.gd" id="1_p6kua"]
+[ext_resource type="Texture2D" path="res://assets/props/slice_quay_props.png" id="2_lwdos"]
+
+[resource]
+script = ExtResource("1_p6kua")
+texture = ExtResource("2_lwdos")
+columns = 9

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="1_csq"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="2_effect"]
+
+[sub_resource type="Resource" id="Effect_0"]
+script = ExtResource("2_effect")
+subject = &"flag_slice_tallyman_down"
+
+
+[resource]
+script = ExtResource("1_csq")
+id = &"csq_slice_tallyman_down"
+story_effects = Array[ExtResource("2_effect")]([SubResource("Effect_0")])

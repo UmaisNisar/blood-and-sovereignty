@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://world/location/location.gd" id="1_location"]
+[ext_resource type="Script" path="res://world/location/spawn_point.gd" id="2_spawn"]
+[ext_resource type="Script" path="res://world/components/door.gd" id="3_door"]
+[ext_resource type="Script" path="res://world/components/exit.gd" id="4_exit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(16, 64)
+
+[node name="RouterRoomA" type="Node2D"]
+script = ExtResource("1_location")
+location_id = &"loc_router_a"
+bounds = Rect2i(0, 0, 320, 180)
+
+[node name="Sorted" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DoorToB" type="Area2D" parent="Sorted"]
+position = Vector2(160, 40)
+script = ExtResource("3_door")
+target_location = &"loc_router_b"
+target_spawn = &"from_a_door"
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(40, 90)
+script = ExtResource("2_spawn")
+
+[node name="from_b" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(160, 64)
+script = ExtResource("2_spawn")
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="EastExit" type="Area2D" parent="Exits"]
+position = Vector2(312, 90)
+script = ExtResource("4_exit")
+target_location = &"loc_router_b"
+target_spawn = &"from_a_edge"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/EastExit"]
+shape = SubResource("RectangleShape2D_exit")

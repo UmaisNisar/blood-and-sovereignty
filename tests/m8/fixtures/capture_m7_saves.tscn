@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/m8/fixtures/capture_m7_saves.gd" id="1_capture"]
+
+[node name="CaptureM7Saves" type="Node"]
+script = ExtResource("1_capture")

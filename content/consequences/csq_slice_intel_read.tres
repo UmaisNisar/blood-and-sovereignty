@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_qi0bk"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_wu13f"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_e64hc"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_5j8ku"]
+
+[sub_resource type="Resource" id="Resource_cpx0q"]
+script = ExtResource("4_5j8ku")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_tr4p0"]
+script = ExtResource("4_5j8ku")
+type = 4
+subject = &"item_slice_contact_note"
+
+[sub_resource type="Resource" id="Resource_cbpd6"]
+script = ExtResource("4_5j8ku")
+subject = &"flag_read_item_slice_contact_note"
+
+[sub_resource type="Resource" id="Resource_2524s"]
+script = ExtResource("4_5j8ku")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_read_intel"
+
+[resource]
+script = ExtResource("3_e64hc")
+id = &"csq_slice_intel_read"
+story_effects = Array[ExtResource("4_5j8ku")]([SubResource("Resource_cpx0q"), SubResource("Resource_tr4p0"), SubResource("Resource_cbpd6"), SubResource("Resource_2524s")])

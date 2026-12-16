@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_bfwo3"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_joget"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_401ev"]
+
+[sub_resource type="Resource" id="Resource_1jhbh"]
+script = ExtResource("2_joget")
+report_text = "{who} sat out the night with Bram Toller's count at the mission window. Sable's lighters go up the canal empty after the bell and come back low in the water. The trade has moved, not stopped."
+consequence = &"csq_city_contact_bram_canal"
+
+[sub_resource type="Resource" id="Resource_fc4j4"]
+script = ExtResource("2_joget")
+result = &"partial"
+report_text = "{who} kept Bram's count company until the cold won. The lighters came and went; where they went, nobody saw."
+
+[sub_resource type="Resource" id="Resource_6jag0"]
+script = ExtResource("2_joget")
+result = &"failure"
+report_text = "Sable's tallyman noticed {who} at the mission window. Bram's count will have to wait."
+notoriety = 3
+
+[sub_resource type="Resource" id="Resource_u32q6"]
+script = ExtResource("1_bfwo3")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_w22ru"]
+script = ExtResource("1_bfwo3")
+subject = &"flag_contact_bram_counts"
+
+[sub_resource type="Resource" id="Resource_2dirt"]
+script = ExtResource("1_bfwo3")
+subject = &"flag_contact_hanne_mission"
+
+[resource]
+script = ExtResource("3_401ev")
+id = &"op_city_count_lighters"
+title = "Count Sable's lighters"
+briefing = "Sit out the night at the seamen's mission window with Bram Toller's count, and see where Sable's lighters go after the bell.
+Why: Bram counts every load on the quay out of habit, and he has offered to count for you.
+Known: Bram leaves his count with the mission's warden, behind Hanne's bolt.
+Risk: Sable's tallyman watches the windows on the quay. Someone patient goes; someone careless is noticed."
+template = 4
+objective = &"gather_intel"
+requirements = Array[ExtResource("1_bfwo3")]([SubResource("Resource_u32q6"), SubResource("Resource_w22ru"), SubResource("Resource_2dirt")])
+difficulty = 3
+outcomes = Array[ExtResource("2_joget")]([SubResource("Resource_1jhbh"), SubResource("Resource_fc4j4"), SubResource("Resource_6jag0")])

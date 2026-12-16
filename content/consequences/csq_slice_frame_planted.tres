@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_odrii"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_rg2ww"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_ud304"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_gqen6"]
+
+[sub_resource type="Resource" id="Resource_op6lg"]
+script = ExtResource("2_rg2ww")
+type = 4
+subject = &"architect"
+amount = 3
+
+[sub_resource type="Resource" id="Resource_u3q70"]
+script = ExtResource("4_gqen6")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_k1iq0"]
+script = ExtResource("4_gqen6")
+type = 5
+subject = &"item_slice_ledger"
+
+[sub_resource type="Resource" id="Resource_if3ym"]
+script = ExtResource("4_gqen6")
+type = 9
+subject = &"quest_slice_factors_books"
+value = &"frame"
+
+[sub_resource type="Resource" id="Resource_t7w5w"]
+script = ExtResource("4_gqen6")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_hanne"
+
+[sub_resource type="Resource" id="Resource_r6aul"]
+script = ExtResource("4_gqen6")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_deal_with_factor"
+
+[resource]
+script = ExtResource("3_ud304")
+id = &"csq_slice_frame_planted"
+story_effects = Array[ExtResource("4_gqen6")]([SubResource("Resource_u3q70"), SubResource("Resource_k1iq0"), SubResource("Resource_if3ym"), SubResource("Resource_t7w5w"), SubResource("Resource_r6aul")])
+political_effects = Array[ExtResource("2_rg2ww")]([SubResource("Resource_op6lg")])

@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="1_op"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_outcome"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="3_condition"]
+
+[sub_resource type="Resource" id="Condition_not_slice"]
+script = ExtResource("3_condition")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Condition_open"]
+script = ExtResource("3_condition")
+type = 4
+subject = &"quest_demo_broken_seal"
+values = Array[StringName]([&"inactive", &"active"])
+
+[sub_resource type="Resource" id="Condition_completed"]
+script = ExtResource("3_condition")
+type = 4
+subject = &"quest_demo_broken_seal"
+values = Array[StringName]([&"completed"])
+
+[sub_resource type="Resource" id="Condition_failed"]
+script = ExtResource("3_condition")
+type = 4
+subject = &"quest_demo_broken_seal"
+values = Array[StringName]([&"failed"])
+
+[sub_resource type="Resource" id="Condition_notebook"]
+script = ExtResource("3_condition")
+type = 3
+subject = &"item_demo_notebook"
+
+[sub_resource type="Resource" id="Condition_page"]
+script = ExtResource("3_condition")
+type = 3
+subject = &"item_demo_torn_page"
+
+[sub_resource type="Resource" id="Outcome_success"]
+script = ExtResource("2_outcome")
+result = &"success"
+report_text = "The matter of the broken seal is settled, and what was learned is worth something. The funds grow."
+money = 30
+
+[sub_resource type="Resource" id="Outcome_partial"]
+script = ExtResource("2_outcome")
+result = &"partial"
+report_text = "The seal is not settled yet, but what was found is kept. The trail is still warm."
+
+[sub_resource type="Resource" id="Outcome_failure"]
+script = ExtResource("2_outcome")
+result = &"failure"
+report_text = "The night ends with nothing to show for the seal. The questions asked on the street were noticed."
+notoriety = 5
+
+[resource]
+script = ExtResource("1_op")
+id = &"op_demo_broken_seal"
+title = "The broken seal"
+briefing = "Someone opened the study letter before it was read. Ask in the street and the yard; look for what was left."
+template = 0
+objective = &"investigate"
+location_id = &"loc_demo_street"
+requirements = Array[ExtResource("3_condition")]([SubResource("Condition_open"), SubResource("Condition_not_slice")])
+start_consequence = &"csq_demo_start_broken_seal"
+success_conditions = Array[ExtResource("3_condition")]([SubResource("Condition_completed")])
+failure_conditions = Array[ExtResource("3_condition")]([SubResource("Condition_failed")])
+progress_conditions = Array[ExtResource("3_condition")]([SubResource("Condition_notebook"), SubResource("Condition_page")])
+outcomes = Array[ExtResource("2_outcome")]([SubResource("Outcome_success"), SubResource("Outcome_partial"), SubResource("Outcome_failure")])

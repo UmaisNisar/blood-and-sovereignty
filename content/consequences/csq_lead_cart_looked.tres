@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_74pwk"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_44tnt"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_sug01"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_j263t"]
+
+[sub_resource type="Resource" id="Resource_o3fp8"]
+script = ExtResource("4_j263t")
+type = 6
+subject = &"quest_lead_grey_cart"
+
+[sub_resource type="Resource" id="Resource_ohdjk"]
+script = ExtResource("4_j263t")
+type = 7
+subject = &"quest_lead_grey_cart"
+value = &"obj_lead_cart_look"
+
+[resource]
+script = ExtResource("3_sug01")
+id = &"csq_lead_cart_looked"
+story_effects = Array[ExtResource("4_j263t")]([SubResource("Resource_o3fp8"), SubResource("Resource_ohdjk")])

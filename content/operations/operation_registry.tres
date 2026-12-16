@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="OperationRegistry" format=3]
+
+[ext_resource type="Script" path="res://systems/operations/operation_registry.gd" id="1_registry"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="2_op"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_broken_seal.tres" id="3_broken_seal"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_quiet_guard.tres" id="4_quiet_guard"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_watch_quay.tres" id="5_watch_quay"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_restock_reserve.tres" id="6_restock_reserve"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_copy_ledger.tres" id="7_copy_ledger"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_watch_draven.tres" id="8_watch_draven"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_lieutenant_turn_soldiers.tres" id="9_turn_soldiers"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_lieutenant_blackmail.tres" id="10_blackmail"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_lieutenant_ambush.tres" id="11_ambush"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_frame_morvane.tres" id="12_frame_morvane"]
+[ext_resource type="Resource" path="res://content/operations/op_demo_strike_morvane_head.tres" id="13_strike_head"]
+[ext_resource type="Resource" path="res://content/operations/op_slice_warehouse.tres" id="m13_warehouse"]
+[ext_resource type="Resource" path="res://content/operations/op_slice_factor_squeeze.tres" id="m13_squeeze"]
+[ext_resource type="Resource" path="res://content/operations/op_slice_factor_removal.tres" id="m13_removal"]
+[ext_resource type="Resource" path="res://content/operations/op_city_settle_debts.tres" id="f5_settle_debts"]
+[ext_resource type="Resource" path="res://content/operations/op_city_count_lighters.tres" id="f5_count_lighters"]
+[ext_resource type="Resource" path="res://content/operations/op_city_watchman_talks.tres" id="f5_watchman_talks"]
+[ext_resource type="Resource" path="res://content/operations/op_city_watch_gate.tres" id="f5_watch_gate"]
+
+[resource]
+script = ExtResource("1_registry")
+operations = Array[ExtResource("2_op")]([ExtResource("3_broken_seal"), ExtResource("4_quiet_guard"), ExtResource("m13_warehouse"), ExtResource("f5_settle_debts"), ExtResource("5_watch_quay"), ExtResource("8_watch_draven"), ExtResource("9_turn_soldiers"), ExtResource("f5_watchman_talks"), ExtResource("f5_watch_gate"), ExtResource("6_restock_reserve"), ExtResource("10_blackmail"), ExtResource("11_ambush"), ExtResource("12_frame_morvane"), ExtResource("m13_squeeze"), ExtResource("f5_count_lighters"), ExtResource("7_copy_ledger"), ExtResource("13_strike_head"), ExtResource("m13_removal")])

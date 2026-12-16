@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_1sex4"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_w8o7s"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_h414j"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_t5o6k"]
+
+[sub_resource type="Resource" id="Resource_768yo"]
+script = ExtResource("4_t5o6k")
+subject = &"flag_contact_quay_debts_paid"
+
+[resource]
+script = ExtResource("3_h414j")
+id = &"csq_city_contact_quay_debts_paid"
+story_effects = Array[ExtResource("4_t5o6k")]([SubResource("Resource_768yo")])

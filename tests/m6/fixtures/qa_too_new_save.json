@@ -1,0 +1,9 @@
+{
+	"save_version": 99,
+	"game_version": "9.0.0",
+	"saved_at": "2031-01-01T00:00:00Z",
+	"playtime_seconds": 99,
+	"checkpoint": {"location_id": "loc_demo_study", "spawn_id": "rest", "chapter": "act_3"},
+	"game_state": {"flags": ["flag_demo_read_letter"], "night": 40},
+	"factions": {"families": {}}
+}

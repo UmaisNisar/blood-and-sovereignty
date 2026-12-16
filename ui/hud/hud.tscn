@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_hud"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Box" type="Control" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 102.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="HealthIcon" type="TextureRect" parent="Box"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="HealthTrack" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 92.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.043137256, 0.05490196, 0.101960786, 1)
+
+[node name="Fill" type="ColorRect" parent="Box/HealthTrack"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 5.0
+mouse_filter = 2
+
+[node name="NightIcon" type="TextureRect" parent="Box"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 12.0
+offset_right = 8.0
+offset_bottom = 20.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="NightLabel" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 92.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="NightTrack" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 22.0
+offset_right = 76.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.043137256, 0.05490196, 0.101960786, 1)
+
+[node name="Fill" type="ColorRect" parent="Box/NightTrack"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 65.0
+offset_bottom = 3.0
+mouse_filter = 2

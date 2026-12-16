@@ -1,5 +1,9 @@
 # Blood & Sovereignty: Narrative Bible
 
+Authority: story canon (the `[ESTABLISHED]` statements and the §10 facts; see
+[AUTHORITY.md](governance/AUTHORITY.md)). Status: current. Last reviewed: 2026-11-11 (decision status reconciled
+against the [decision register](decisions/README.md)).
+
 > **This document is the single source of truth for story canon.** Other documents summarise it and
 > link here. If a summary elsewhere disagrees with this file, this file wins and the summary is fixed.
 
@@ -81,6 +85,31 @@ perspective**.
   Scope note: every district is a lot of art. The vertical slice should use **one** district (see
   [ROADMAP.md](ROADMAP.md)).
 
+- `[PROPOSED]` **The map of Gravenholm (M14; `content/world/gravenholm_map.tres`; GDD §12.4.8).** The in-game map
+  follows the table above: Old Town is Veyr's contested ground, the Heights Veyr's, the Garrison Quarter Draven's,
+  Scholars' Hill Morvane's and the Lowtown Docks Sable's. The player only ever sees these as Adrian knows them
+  (confirmed, rumoured or unknown). Details the map adds, all proposed:
+  - **Old Town:** "inside the old moat"; the cathedral (its bells carry to the harbour), the market square round an old
+    well, and the newspaper office, "the paper Adrian wrote for" (Veyr owning it stays the §3 proposal).
+  - **The Heights:** mansions, the council, the bank and the opera house (a dome over a colonnade).
+  - **The Garrison Quarter:** the town watch's headquarters, the barracks round a parade ground, and **a fort on the
+    headland**. The map doesn't show the fighting pits.
+  - **Scholars' Hill:** the university, the observatory and the asylum, "up above the smoke".
+  - **The Lowtown Docks:** canals, warehouses, taverns and slums, "people go missing here more than anywhere"; Adrian's
+    rooms above the chandler's, the quay, the Sable warehouse and Draven's watch box.
+  - The Vale family home is not on the map.
+- `[PROPOSED]` **A town, not a stage** (owner's vision, M14 addendum 4, H9). Gravenholm is a larger, lived-in 1890s
+  northern European town: shops, cafés and markets, residential streets, a church and civic buildings, a university
+  and a hospital, the harbour and docks, taverns. The families work inside it, never instead of it. Lowtown is one
+  district among them.
+  - **The central square** is the town's heart and a major future place: the market round the old well (now under a fountain, M14 §4F) in Old
+    Town, under the cathedral's bells, where every district's people cross. Market stalls by day; by night, lamps,
+    a closing café, a late seller of hot chestnuts, gossip that travels faster than the watch. Its feel is warm and
+    communal, a place to return to (GDD §1A.3a); the darkness is underneath, not on show. Not built before Act I.
+  - Each district has its own sound and manners: Old Town's bells and market cries, the Heights' quiet carriages,
+    the Garrison Quarter's drums and boots, Scholars' Hill's arguments over coffee, Lowtown's rigging, gulls and
+    tavern songs.
+
 ---
 
 ## 2. Vampire society
@@ -105,23 +134,31 @@ perspective**.
   Adrian's lasting victories come from shaping who replaces the dead, not from the deaths.
 - `[ESTABLISHED]` **Not every vampire is evil.** Some protect humans, oppose the establishment, or can
   become allies.
+- `[ESTABLISHED]` **Vampire rules** (Q-09, owner, 2026-11-02; F-48 to F-51):
+  - **Sunlight:** lethal over minutes, not seconds. Vampires sleep through the day.
+  - **Feeding:** vampires require human blood. Animal blood can sustain them but leaves them weak.
+  - **Turning:** a candidate is drained close to death and given vampire blood. Turning is not
+    guaranteed to succeed.
+  - **A failed turning:** the candidate survives as a human. The turning fails permanently for that
+    person, and they cannot be turned again. A failed turning never causes death.
+  - **Transition:** newly turned vampires need several nights to stabilise.
+  - Informed consent stays mandatory (Q-10, Q-53; §6): candidates must understand the risks before they
+    agree, and intimidation, deception or generic dialogue consequences can never establish consent.
+  - Death, ageing and folklore are not decided (the table below).
 
 ### Open
-- `[OPEN Q-09]` **Vampire rules.** The table below holds proposed defaults so prototyping can start. None
-  of it is canon.
 - `[OPEN Q-12]` The name and form of the arrangement that binds the four families.
 
-### Proposed: vampire rules (defaults for prototyping)
+### Proposed: the remaining vampire rules (defaults for prototyping)
+None of this table is canon. Q-09 established the other four rules (above).
 
 | Rule | Proposed default | Why |
 |---|---|---|
-| Sunlight | Lethal over minutes, not seconds. Vampires sleep through the day. | Gives every night a hard end ("be home by dawn") without instant-death gameplay. |
-| Feeding | Vampires need human blood. Animal blood keeps them alive but weak. | Turns feeding into a moral choice rather than a chore (§8, themes). |
-| Turning | Requires draining someone close to death and giving them vampire blood. Not everyone survives it. | Makes turning a recruit a real risk and a real decision. |
-| Transition | A newly turned vampire needs several nights to stabilise. | Explains Adrian's absence after he is turned (see Q-02) and gives recruitment a cost. |
-| Death | Vampires die to fire, sunlight, beheading and severe blood loss. | Clear and readable; avoids stake folklore debates. |
+| Death | Vampires die to fire, sunlight, beheading and severe blood loss. (That sunlight is lethal is established above; the rest of this row is proposed.) | Clear and readable; avoids stake folklore debates. |
 | Ageing | Vampires do not age. Older vampires are stronger, but only gradually. | Supports "ancient families" without a rigid power ladder. |
 | Folklore (mirrors, invitations, garlic) | **Not true.** Humans believe some of it. | Fewer special-case rules; the false beliefs can be used for character moments. |
+| Heartbeat (M14) | A vampire has **no heartbeat**; Adrian's Enhanced Senses hear a human's pulse and fear. Implied by the slice's Senses lines ("No heartbeat. Only the scratch of his pen." on the Factor; "Seven heartbeats" in the hold) | Gives the Senses something to perceive without a new mechanic; tells vampires from humans at a glance |
+| Adrian's powers (M14) | **Blood Veil:** he dissolves into crimson-black mist and reforms. **Predatory Grasp:** crimson-black tendrils, "the shadows", drag someone to him. **Blood Frenzy:** "the hunger off its leash" for a few breaths. Their look and wording follow the owner's ability direction of 2026-11-07 (GDD §9); when Adrian gains them stays open `[SUPERSEDED 2026-11-08 in part, by the owner's M14 addendum 3 and Blood decision: Predatory Grasp and Blood Frenzy were removed from the playable ability system; Blood Veil's look stands. ADR-0020]` | The owner approved the set as direction, not as canon about his progression |
 
 ### Proposed: the establishment
 - `[PROPOSED]` The four families keep a formal truce, working name **"the Compact"**. It is a treaty, not
@@ -144,6 +181,15 @@ names:
 
 Plain English ("turn", "sire", "hunger", "family", "the truce") is fine. When in doubt, invent a
 Gravenholm-specific term and record it in the glossary (§9).
+
+`[OPEN Q-62]` **"Blood Frenzy"**, the name of an ability in the owner's ability direction of 2026-11-07 (GDD §9, built
+in M14), meets "Frenzy (as a mechanic)" in the list above. Whether it stands as the owner's exception or is renamed is
+the owner's decision (GDD §17). Until then the game keeps the name as built.
+
+> **Superseded (2026-11-08, by the owner's M14 addendum 3):** Q-62 is moot. Blood Frenzy was removed from the
+> playable ability system, so no ability carries the name and the guardrail above applies unchanged. Q-62 reopens
+> only if the ability returns. Current: [GDD §17](GAME_DESIGN_DOCUMENT.md#17-open-questions); [decision
+> register](decisions/README.md) (Q-62: Superseded, moot).
 
 ---
 
@@ -175,7 +221,8 @@ Each entry separates the owner's brief from proposals. Family accent colours are
 - `[PROPOSED]` **What they want:** to be recognised as the real power, since they do the dirty work for
   the others.
 - `[PROPOSED]` **Internal conflict:** soldiers with a code of honour against soldiers who enjoy cruelty.
-  This is the most likely source of defectors.
+  This is the most likely source of defectors. Only defectors can betray Adrian through the recruitment
+  system (F-52).
 - `[PROPOSED]` **Leverage:** atrocities the other families would rather not be tied to; resentment of Veyr.
 - `[PROPOSED]` **When threatened:** force in the open. Raids, public intimidation, and making examples
   of anyone who helped.
@@ -207,6 +254,94 @@ Each entry separates the owner's brief from proposals. Family accent colours are
   to offer him a deal, and the first to sell him out.
 - `[ESTABLISHED]` **Key figures:** an economic operator and an internal dissident (identities open, Q-50).
   The economic operator is developed first, for the vertical slice.
+- `[PROPOSED]` **The vertical slice (M13; owner, 2026-11-04, Q-50 option A: drafted by the lead, reviewed by the
+  owner at M14).** Full text in `docs/quests/quest_slice_factors_books.md` and `dlg_slice_factor.md`:
+  - **The economic operator is "the Factor", Anselm Wyck**: a Sable vampire merchant of about fifty in looks, who
+    runs the captive trade through a Lowtown warehouse; courteous, calculating, and unable to destroy a record
+    (his vulnerability: his true ledger, and he would sooner be bought than ruined).
+  - Sable keeps neat **fair-copy ledgers** for show and one **true book**; it employs **human hirelings** (quay
+    guards, hold keepers) who know what they guard.
+  - **Ida Kessel**, a former Sable tally clerk locked in with the captives, becomes a recruit candidate (human;
+    never turned in the slice). **Hanne and Bram Toller**, a netmender and her lighterman brother, are quay people.
+  - **A House Draven town-watch box** stands on the Lowtown quay (Draven holds the watch, §3).
+  - **The HQ** is a rented upper room above a chandler's in Lowtown.
+  - **A page of Clara's casebook** (Q-04: her death is permanent) is pinned inside the true ledger: Sable bought it
+    through its informant trade because it names the warehouse. It names no killer, no date and no vampire, so
+    Q-01, Q-02, Q-03, Q-08, Q-14 and Q-32 stay open.
+  - **M14 rewrite** (every slice line rewritten for natural speech; choices, conditions and consequences unchanged).
+    It keeps the facts above and adds two small ones, both proposed: the slice is set in **winter** (Ida: "There'll be a
+    new Factor by the thaw. Same books. Different hand.", so Sable fills the post within a season; Q-18 is untouched:
+    no dates or calendar), and **Bram has never been past the harbour wall**. The heartbeat and Adrian's powers are in
+    §2's proposed table. The Senses lines say nothing Adrian hasn't learned.
+
+### 3A. The people of the slice (M14 addendum 4, H2; all `[PROPOSED]`)
+Each is drawn broad and memorable, recognisable without a name on screen: one strong habit, one way of talking, one
+gesture (the gesture is the art's `gesture_<facing>`; the line's face is `[#face=…]`). The inspiration is a broad
+philosophy of bold, slightly heightened characters; no character is modelled on anyone else's.
+
+| Who | Personality | Speech pattern | Mannerisms | Signature gesture |
+|---|---|---|---|---|
+| **Hanne Toller**, netmender | Warm, stubborn, practical; fear turned into work | Short sentences; nets and mending ("A hole's only a hole till you mend it"); calls Adrian "Mr Vale" once she knows him | Never stops mending while she talks; won't take no for supper | Draws the net needle through and pulls the knot tight on her last word |
+| **Bram Toller**, lighterman | Steady, quiet, protective; a counter of loads | Few words; counts people like cargo ("Six, every time") | Counts heads again and again; won't look at the water after a fright | Turns his cap round in his hands instead of answering |
+| **Ida Kessel**, former tally clerk | Exact, dry, guarded; a temper she keeps on a short leash | Ledger words: "Entered", "Noted", debits and balances; says a hard thing plainly | Corrects other people's figures; remembers every promise as an entry | Rubs at the ink worn into her fingers |
+| **The Factor (Anselm Wyck)**, Sable's economic operator | Courteous, unhurried, mercenary; afraid only of being short | Prices everything; never raises his voice; finishes his sum before he looks up ("One moment. I am carrying a seven.") | Weighs, counts, keeps his chair "clean"; bargains even at the edge of his death | Lifts his half-moon spectacles (which he doesn't need) and sets them down on the page |
+| **The quay contact** | Frightened, needy, sly | A hurried, barely schooled hand: fragments, "my lad seen it", "neither" | Never named; wants paying and forgetting | Signs with a drawn fish |
+| **Matthias Pell**, lamplighter | Dry, put-upon, secretly sentimental | Grumbles in lists ("Forty lamps") [SUPERSEDED 2026-11-11: grumbles in lamp counts, not lists; see "As built (M14 §4G, F2): voice profiles"]; talks to his lamps | Names his lamps (Margit gutters if looked at; old Wenzel by the crane never behaves) | Taps the lamp post twice with his pole, like knocking on a door |
+| **Marta Brink**, fishwife | Brisk, kind, a born gossip | "Love"; news first, fish second ("I hear it first, and I sell it second") | Feeds the quay's cats; has seen worse at a wedding | Wipes her hands on her apron before every piece of news |
+| **The dockhands** (a pair) | One bone-tired, one a wind-reader | The first wants his bed; the second reads the wind like scripture ("North, by a hair") | They finish each other's complaints | The second wets a finger and holds it up to the wind |
+
+- **Memory (H3):** each remembers whether they have met Adrian, what he promised and what happened (the talk count
+  `talks_<id>`, flags and the quest's state); repeated questions shorten their patience, in character. Nothing is
+  random.
+- **What they know (H4):** only what they saw (`flag_seen_fight_<id>`, `flag_seen_body_<id>`) or could have heard
+  (the loud gate, the captives home, the next night's rumours, as the rumour texts say them). Nobody on the quay knows
+  what Adrian is.
+
+#### As built (M14 §4G, F2): voice profiles
+All `[PROPOSED]`, for the owner's review. These profiles guide every slice line (`slice_docks`, `slice_hq`,
+`slice_warehouse` and the slice's inspect and Senses texts). Each says how the person talks, how long their sentences
+run, what they never say, and their verbal habit. The table above still holds; this block is the writing rule.
+- **Adrian:** a reporter's register. He says what he sees, then what it means ("Lamp lit, stool empty. The watch is at
+  the Anchor."). Mid-length sentences, dry, the odd sarcastic choice. He never speechifies, and his lines get plainer the
+  closer they come to Clara.
+- **The Factor:** formal and unhurried. He speaks in finished sentences and never uses a contraction ("I shall", "you
+  are"). He prices everything and never raises his voice or names a feeling. He is the only speaker in the slice
+  allowed a polished closing line, and before each irreversible choice he states its cost back as terms.
+- **Ida Kessel:** a clerk's register. Short and exact, built on ledger words: entered, noted, the column, carried
+  forward. She says the hard thing once and plainly, and never says how she feels about it. Every promise becomes an
+  entry, kept ("In ink") or broken ("I don't rub things out").
+- **Hanne Toller:** short, practical sentences, often orders ("Mind my nets.", "Go on."). She says "Mr Vale" once
+  she knows him. She talks about what her hands are doing, never about what she feels. Her one saying is "A hole's
+  only a hole till you mend it", used once.
+- **Bram Toller:** the fewest words of anyone. He counts heads instead of describing ("Two keepers. Then none.") and
+  never talks about the hold.
+- **The quay contact:** written, not spoken. A hurried, barely schooled hand: fragments and dialect grammar ("man as
+  runs it", "what pays", "seen it", "nothing", "neither"). He never writes a balanced sentence or gives his name.
+- **Clara (her casebook page):** quick and earnest. Notes to herself that run on, with her own opinions and a dig at
+  her brother ("A. would say I write too much and prove too little"). She ends on an order to herself ("Find the book,
+  Clara.").
+- **Matthias Pell:** a grumbler who counts lamps done and lamps to go. He talks to his lamps by name and wants to be
+  left to his round, and he says so.
+- **Marta Brink:** the one long talker on the quay. Her news runs on with "and", she calls everyone "love", and she
+  never finishes on a neat line.
+- **The dockhands:** plain words, no jokes made on purpose. The tired one blames the other; the wind-reader blames
+  nobody and believes the wind.
+
+**Shared rules** (the owner's brief, OB-2026-11-11 gameplay fun §4):
+- No dash or ellipsis pauses, and no "Something about…" openers.
+- No rule-of-three lists, and no stacked metaphors or sayings. Each person gets at most one saying.
+- Nobody explains their own feelings.
+- No two speakers share a reaction line.
+- Repeat visits shorten.
+
+**Head count:** the hold held six captives and Ida, which agrees with the tally slip ("Cargo, six"), "All six of us got
+home" and the Senses note "Seven heartbeats". Bram's line at the grate used to say "Six of us… Five will go with you."
+
+**New minor details** (`[PROPOSED]`, kept minimal):
+- The Factor recovers a blackmail loss from the quay. He says so before Adrian commits, and the dawn's squeeze event
+  already shows it.
+- He had paid his keepers in advance.
+- Hanne lights a candle at the seamen's mission after the Factor's death.
 
 ### Relationships between families
 - `[ESTABLISHED]` Rivalries exist, and all four benefit from the system.
@@ -284,6 +419,8 @@ Each entry separates the owner's brief from proposals. Family accent colours are
 - `[ESTABLISHED]` Adrian's **younger sister**. He essentially raised her after their parents died.
 - `[ESTABLISHED]` After Adrian disappears she **investigates his disappearance**, gets too close to the
   vampire underworld, and is **abducted and killed by vampires**.
+- `[ESTABLISHED]` **Her death is permanent** (owner, 2026-11-04, Q-04). A twist may complicate her death (what
+  she knew, who betrayed her), never reverse it.
 - `[ESTABLISHED]` Her death is the **emotional foundation** of Adrian's hatred of the families.
 - `[ESTABLISHED]` She must **stay emotionally relevant throughout the story**, and her death must have
   **lasting consequences**.
@@ -292,7 +429,6 @@ Each entry separates the owner's brief from proposals. Family accent colours are
 - `[OPEN Q-02]` **Timeline.** Adrian is turned, then Clara searches for him. Where is he during that
   time, and does the player play while she is alive?
 - `[OPEN Q-03]` **Who killed her**, and whether, when and how Adrian finds out.
-- `[OPEN Q-04]` **Is her death permanent?** (Strong recommendation below.)
 - `[OPEN Q-13]` Her age and what she did for a living.
 
 ### Design risk: the "sister who dies to motivate the hero" trope
@@ -317,7 +453,7 @@ Proposals:
 - `[PROPOSED]` **Q-03, who killed her:** do not settle it early. Make the answer a political dilemma:
   the person responsible belongs to a family whose alliance Adrian needs. Does he take revenge or take
   the alliance?
-- **Recommendation on Q-04:** her death should be **permanent**. Bringing her back (for example as a
+- **Recommendation on Q-04 (adopted by the owner on 2026-11-04):** her death should be **permanent**. Bringing her back (for example as a
   vampire) would undo the "lasting consequences" requirement and the emotional core of the game. If
   the owner wants a twist involving Clara, it should complicate her death (what she knew, who betrayed
   her) rather than reverse it.
@@ -361,7 +497,7 @@ Identity decided 2026-11-01; the name is provisional. Gameplay structure is in
 | Q-31 Romance | `[ESTABLISHED]` The romance is a **central part of Adrian's intended story**. The player decides **how it turns out** through important decisions. Strain, reconciliation and separation must all be real possibilities. |
 | Q-32 Clara | **Still open.** One possible direction is documented below. `[ESTABLISHED]` constraint: **Seraphina is not responsible for Clara's death.** |
 | Q-33 Death | `[ESTABLISHED]` **She cannot die, including in the final war. Her survival is guaranteed.** Failed operations can cost her injury, lost contacts, withdrawal or departure from Gravenholm. Separation stays possible. Whether she is present in the finale, and what she does there, depends on the relationship. |
-| Q-34 Intimacy | `[ESTABLISHED]` **Fade to black.** The romance is emotionally mature, not explicit. (The game's overall content rating is still open: Q-37.) |
+| Q-34 Intimacy | `[ESTABLISHED]` **Fade to black.** The romance is emotionally mature, not explicit. (The game's overall content rating is still open: Q-37.) `[SUPERSEDED 2026-11-04: Q-37 is decided, mature but restrained (owner, option A; GDD §17)]` |
 | Q-35 Membership | `[ESTABLISHED]` **An independent ally, never a member or subordinate of Adrian's faction.** She keeps her own agency, contacts and ambitions, and her ability to disagree with Adrian. Her part in the final war comes from her own decisions and her relationship with Adrian. |
 | Q-36 Romance begins | `[ESTABLISHED]` **Yes.** Her relationship with Adrian is a central part of the main story and develops into a romance during Act III. **She is not an optional companion**, and her central role cannot be skipped. The player shapes how the relationship develops and ends: it can become strained, rupture, recover, or end permanently. A happy romantic ending is not guaranteed. |
 
@@ -673,6 +809,24 @@ Cite these by number in reviews and design discussions.
 | F-45 | Blood & Sovereignty is a gothic dark-fantasy action-adventure RPG with a central romance narrative (layers: Action, Adventure, Fantasy, Romance, Political intrigue). Its political conflict is experienced through Adrian's perspective; it is not primarily a strategy or management game. |
 | F-46 | The player never sees numerical family attributes or relationship scores. They learn the families' state through qualitative intelligence from Adrian's perspective, more precise the better his intelligence is. The numbers exist only inside the simulation. |
 | F-47 | The game is set in the 1890s. Gravenholm is a fictional northern European port city with period-inspired gothic architecture, not a strict historical reconstruction (Q-05, Q-26) |
+| F-48 | Sunlight is lethal to vampires over minutes, not seconds. Vampires sleep through the day (Q-09). |
+| F-49 | Vampires require human blood. Animal blood can sustain them but leaves them weak (Q-09). |
+| F-50 | Turning: a candidate is drained close to death and given vampire blood, and it is not guaranteed to succeed (Q-09). A failed turning leaves the candidate alive as a human; it fails permanently, so they cannot be turned again, and it never causes death. Informed consent stays mandatory (F-41). |
+| F-51 | Newly turned vampires need several nights to stabilise (Q-09). |
+| F-53 | Clara's death is permanent (Q-04). |
+| F-52 | Only defectors can betray Adrian through the recruitment system (Q-60). Turned recruits and human allies may refuse or leave, never betray. Betrayal comes only from authored conditions, never from chance or low loyalty alone, and the player always sees warning signs first. It never kills a recruit (Q-16). A betrayer returns only through an authored storyline. |
+
+**Owner decisions with story effect but no F-row (pointers, 2026-11-11; not new facts).** These are decided and
+recorded in [GDD §17](GAME_DESIGN_DOCUMENT.md#resolved-questions); they get an F-number only if the owner wants
+them in this list:
+- **Q-16** (2026-11-02, deaths half): recruits may die only in explicitly story-flagged missions and the finale;
+  ordinary gameplay, a failed turning and routine simulation never kill them. F-50 and F-52 already cover the
+  failed-turning and betrayal parts.
+- **Q-37** (2026-11-04): the content rating is mature but restrained (about PEGI 16 / ESRB M); no gratuitous gore;
+  feeding as a close embrace with a brief blood flash; kidnapping shown through its aftermath. F-25 (fade to black)
+  is consistent with it.
+- **Q-59** (2026-11-04): feeding on a hostile human records no moral choice tag; feeding on innocents stays the
+  moral concern.
 
 ---
 
@@ -686,17 +840,15 @@ These are the story-side open questions. The full list, including design and pro
 | Q-01 | Who turned Adrian, and why? (A separate character from Seraphina; profile proposal below) | Act II–III writing |
 | Q-02 | What happens between Adrian's turning and Clara's death; is she playable-alive? | Prologue writing |
 | Q-03 | Who killed Clara; when and how does Adrian learn it? | Act II writing |
-| Q-04 | Is Clara's death permanent? (Recommendation: yes.) | All story writing (needed before story content, M12 at the latest); not the M3 art test |
 | Q-06 | Why "former" journalist? | Prologue |
 | Q-07 | Endings | Finale |
 | Q-08 | What humans know; do human hunters exist? | World-building, factions |
-| Q-09 | Vampire rules | Combat, feeding, recruitment |
+| Q-11 | The player faction's name and symbol; fixed or player-named? (GDD proposal, not canon: a fixed name chosen in the story) | Act II (GDD §17) |
 | Q-12 | Name and form of the families' arrangement | Dialogue |
 | Q-13 | Clara's age and occupation | Prologue |
 | Q-14 | Family leaders | Act I onward |
 | Q-30 | Seraphina's final name (working name is provisional until the wider cast is settled) | Act II writing |
 | Q-32 | Is Seraphina connected to Clara? (a direction is documented in §5A; she is not responsible for Clara's death) | Act II writing |
-| Q-37 | The game's overall content rating | Vertical slice |
 | Q-38 | Which family Seraphina escaped, her role there, and why and how she left | Act II writing |
 | Q-39 | Seraphina's sire, and how long she has been a vampire | Act II writing |
 | Q-40 | What Seraphina's personal quest is about | Act II writing |
@@ -704,7 +856,18 @@ These are the story-side open questions. The full list, including design and pro
 
 Decided on 2026-11-01 and moved to §5A: Q-28, Q-29, Q-31, Q-33, Q-34 (intimacy only) and Q-35. Also
 decided that day: Q-41 to Q-48 (see §2, §3, §5A, §6 and GDD §12.0), Q-10 (§6), Q-49 and Q-36 (§5A),
-and Q-17 (F-43; GDD §12.7), Q-05 and Q-26 (§1, F-47).
+and Q-17 (F-43; GDD §12.7), Q-05 and Q-26 (§1, F-47). Decided on 2026-11-02: Q-09, the vampire rules
+for sunlight, feeding, turning (with the failed-turning outcome) and transition (§2, F-48 to F-51); death,
+ageing and folklore stay proposed. Also decided on 2026-11-02: Q-60, recruit betrayal (F-52).
+
+Added 2026-11-11 (reconciliation; Q-11 was missing from this table and the decided summary stopped at Q-60):
+- Q-16 (deaths half) was decided on 2026-11-02: recruits die only in story-flagged missions and the finale (GDD §17;
+  pointer in §10).
+- Decided on 2026-11-04: Q-04, Clara's death is permanent (F-53); Q-37, the content rating (pointer in §10); Q-59, no
+  moral tag for feeding on a hostile human (pointer in §10). Q-50 is partly decided: Sable's economic operator is
+  drafted `[PROPOSED]` for the owner's M14 review.
+- Q-62 ("Blood Frenzy" and the guardrail, §2) is moot since 2026-11-08.
+- Every Q-id's status: [decision register](decisions/README.md).
 
 ### Adrian's sire (Q-01)
 `[ESTABLISHED]` (2026-11-01)
@@ -766,3 +929,11 @@ Open details to settle with Q-01:
 | 2026-11-01 | Owner decisions on Q-28 to Q-35: Seraphina (working name), female independent vampire survivor, independent ally, no scripted death, fade to black, not responsible for Clara's death; romance central, outcome decided by the player. Clara/Seraphina role contrast added. F-19 to F-26 added; Q-32 stays open; Q-36 to Q-40 opened. | Owner decisions, recorded by Claude |
 | 2026-11-01 | Q-26 proposal added to §1: a fictional northern European port city (pending owner approval, with Q-05's 1890s proposal) | Claude, from owner direction |
 | 2026-11-01 | Q-05 and Q-26 decided: the 1890s; a fictional northern European port city with period-inspired gothic architecture. Moved to Established in §1; added F-47; removed from §11 | Claude, from owner decision |
+| 2026-11-02 | Q-09 (vampire rules) stays open: M8 is built without depending on any vampire rule; it is now needed by M9 (sunlight, the dawn deadline) and M10 (turning) (GDD §17). The §2 defaults stay `[PROPOSED]`; no canon changed. | Owner decision, recorded by Claude |
+| 2026-11-02 | Q-09 decided (option B): four vampire rules established in §2 (sunlight, feeding, turning, transition) with the failed-turning outcome (the candidate survives as a human, can never be turned again, and a failed turning never causes death). Informed consent stays mandatory (Q-10, Q-53). Added F-48 to F-51; removed Q-09 from §11. Death, ageing and folklore stay `[PROPOSED]`. | Owner decision, recorded by Claude |
+| 2026-11-02 | Q-60 decided (option A, defectors only, with return rule (ii)): only defectors can betray through the recruitment system, only through authored conditions with warning signs first; betrayal never kills; a betrayer returns only through an authored storyline. Added F-52 and a pointer in §3 (House Draven). No betrayal scene or character added. | Owner decision, recorded by Claude |
+| 2026-11-04 | Q-04 decided (permanent; F-53 added). Q-37 decided (mature but restrained: no gratuitous gore; feeding as a close embrace and a brief blood flash; kidnapping through its aftermath). Q-50: Sable's economic operator is drafted `[PROPOSED]` in M13's quest note for the owner's review at M14. Q-59 decided (no moral tag for feeding on hostile humans). | Owner decisions, recorded by Claude |
+| 2026-11-07 | M14 as built: §1 records the map of Gravenholm's district holders, descriptions and places as `[PROPOSED]`; §2's proposed table gains the heartbeat and Adrian's powers' look (Blood Veil, Predatory Grasp, Blood Frenzy; the owner's ability direction, not canon about when he gains them); §2 notes `[OPEN Q-62]` ("Blood Frenzy" against the terminology guardrail); §3 records two proposed details from the slice's rewrite (winter, "by the thaw"; Bram and the harbour wall). No established fact changed | Claude (documentation pass), for the owner's M14 review |
+| 2026-11-08 | M14 addendum 3 (slice content, all `[PROPOSED]`, nothing established): the quay contact's letter reaches Adrian through Hanne Toller, who waits at his HQ at dusk and knows him by name; Adrian pays quay informants for news of the missing; his editor spiked his story about them, and he kept asking; the contact counts "five or six" held (the tally slip's six stays the true count), Hanne's brother Bram among them; the letter may be Sable's bait, raised and never settled; the warehouse crew (a tallyman and a loader) are Sable's hirelings and know what the hold is for; ambient quay townsfolk (a lamplighter, a fishwife, two dockhands) are named roles only. Feeding stays narrative, with no Blood meter (owner, 2026-11-08); the vampire rules (§2) are unchanged. Blood Bolt, Predatory Grasp and Blood Frenzy are removed from play, so Q-62 is moot for the slice. | Claude (lead), owner's addendum 3 |
+| 2026-11-11 | M14 addendum 4 (all `[PROPOSED]`, nothing established): §3A profiles the slice's people (personality, speech, mannerisms, signature gesture), names two quay townsfolk (Matthias Pell, lamplighter, who names his lamps; Marta Brink, fishwife) and records what they can know (memory by talk count and flags; reactions only to what they saw or heard). §1 adds the owner's town vision: Gravenholm as a lived-in 1890s town, the central square (Old Town's market round the well) as a major future place, and a sound and manner per district. The Factor finishes his sum before he looks up. | Claude (agent N), owner's addendum 4 |
+| 2026-11-11 | Decision-status reconciliation (knowledge-base framework): header in the Authority/Status/Last reviewed form; Q-37 marked decided in §5A (Q-34 row); Q-62 marked moot in §2; Adrian's powers row marks Predatory Grasp and Blood Frenzy as removed; §10 gains pointers (not F-rows) for Q-16, Q-37 and Q-59; §11 gains the missing Q-11 row and a note on the decisions since Q-60. No `[ESTABLISHED]` text changed and no canon added. | Claude (agent D1), from recorded owner decisions |

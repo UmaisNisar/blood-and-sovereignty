@@ -1,0 +1,316 @@
+# M13 vertical slice: the Sable warehouse (docs/quests/quest_slice_factors_books.md; notes
+# dlg_slice_hold_and_ida.md `hold`, `ida`, dlg_slice_quay_and_hq.md `pay_desk` and dlg_slice_factor.md `factor`,
+# `factor_after`). Every line is [PROPOSED] draft writing for the owner's review; rewritten by hand in M14 (plan E6).
+# Speakers are character ids (content/characters/character_registry.tres). State is reached only through `story`,
+# the StoryBridge; the only mutation is do story.apply("csq_…"). Every response carries [#approach=...]. Run --import
+# and the dialogue lint (tests/m5/dialogue_lint_test.gd) after editing.
+# M14 addendum 4 (H2, H3, H4, H7; agent N): voices sharpened, memory through story.talks_with/talked_recently, what the
+# hold saw through flag_seen_fight_<id>, [#face=<name>] expressions, and the Factor's entrance (`factor_entrance`).
+# A consequence that makes the speaker leave (presence by flag or recruit state) is applied after their last line,
+# so they leave when the box closes. Since M14 the Factor's exit is shown, never a silent vanish: see
+# docs/quests/slice_world_hooks.md "The Factor after his conversation" (agent W wires the walk-out and the fade).
+# M14 §4G (F2, dialogue quality pass): the Factor never uses a contraction and is the only speaker who talks in
+# finished, priced sentences; Bram counts instead of describing; Ida keeps entries. Bram's head count now agrees with
+# the tally slip and the reunion (six captives and Ida). The Factor states what blackmail will cost the quay and what a
+# loud killing will cost Adrian before either is chosen. Titles, conditions, consequences, responses' opening words
+# and face tags are unchanged; added lines read existing state only.
+
+# Bram at the grate (the grate's NpcHook, verb "Open", once both keepers are down). The Level 2 approach is recorded
+# first: fight if a quay guard died in combat, else sneak (D4). Every path frees the captives.
+# Voice: the fewest words in the building. Counts heads; describes nothing; protective of the others.
+~ hold
+if story.has_flag("flag_slice_quay_fight"):
+	do story.apply("csq_slice_record_fight")
+else:
+	do story.apply("csq_slice_record_sneak")
+char_slice_bram: Keepers are down, then. The bolt's on your side.
+if story.has_flag("flag_seen_fight_char_slice_bram"):
+	char_slice_bram: We watched through the slats. Two keepers. Then none. [#face=startled]
+else:
+	char_slice_bram: Couldn't see from in here. They were there, and then they weren't. [#face=startled]
+if story.has_flag("flag_slice_quay_fight"):
+	char_slice_bram: We heard the fighting at the gate. The whole quay will have.
+if story.has_flag("flag_slice_heard_hanne"):
+	char_adrian: Your sister's waiting at her lamp on the quay.
+	char_slice_bram: Hanne. She'll have mended every net on the quay by now. [#face=warm]
+char_slice_bram: Six of us in here, and the clerk in the corner. They won't walk out with her. [#face=grim]
+- Go out by the canal hatch. Quietly. Your people are waiting on the quay. [#approach=empathetic]
+	=> hold_freed
+- Who comes down here? And what does he carry? [#approach=investigative]
+	char_slice_bram: The Factor. Every night, with his good book under his arm. Counts us like sacks of meal. [#face=angry]
+	=> hold_asked
+- Nobody hears about tonight. Talk, and you'll answer to me. Understood? [#approach=intimidating]
+	=> hold_threat
+=> END
+
+# The same choice once Bram has answered the question.
+~ hold_asked
+- Go out by the canal hatch. Quietly. Your people are waiting on the quay. [#approach=empathetic]
+	=> hold_freed
+- Nobody hears about tonight. Talk, and you'll answer to me. Understood? [#approach=intimidating]
+	=> hold_threat
+=> END
+
+# M14 (G11): the threat is the hold's lasting choice (threatened_innocent: Bram's face on the quay, Ida's answer), so
+# Bram names it first and Adrian either means it or takes it back. Taking it back frees them with no tag.
+~ hold_threat
+char_slice_bram: That's a threat. From the man who just drew the bolt for us. [#face=angry]
+- No. Sable will come asking. Keep quiet for your own sakes. [#approach=empathetic]
+	char_slice_bram: We'd worked that out. Nobody hears it from us.
+	=> hold_freed
+- It is. Not a word. Not to anyone. [#approach=intimidating]
+	=> hold_freed_afraid
+=> END
+
+~ hold_freed
+char_slice_bram: The hatch, then. One at a time, and no noise. We've had the practice. [#face=warm]
+do story.apply("csq_slice_captives_freed")
+=> END
+
+# A threat is strain, not harm (Q-57): the threatened_innocent tag, never anyone's family.
+~ hold_freed_afraid
+do story.apply("csq_slice_threatened_captives")
+char_slice_bram: Understood. We'll go by the hatch.
+do story.apply("csq_slice_captives_freed")
+=> END
+
+# Ida, the clerk, in the hold (present while unknown or met and not turned away). She speaks once the others are
+# out. The first talk meets her (suspicious). If Adrian threatened the captives she refuses him. Nothing here
+# recruits her: joining makes her a candidate, and the roster desk asks her properly (RecruitmentFlow).
+# Voice: a clerk. Short and exact; ledger words; says the hard thing plainly; neither grovels nor excuses herself, and
+# never says how she feels.
+~ ida
+if not story.has_flag("flag_slice_captives_freed"):
+	char_slice_ida: Get the others out first. They won't want me near them, and I can't blame them.
+	=> END
+if story.recruit_state_is("recruit_slice_ida", "unknown"):
+	do story.apply("csq_slice_ida_met")
+	char_slice_ida: Gone? Good. They'd not have walked out with me, and I'd not have asked.
+	char_slice_ida: Ida Kessel. I kept the Factor's books two winters. Then I stopped writing people down. Hence the straw. [#face=grim]
+	if story.has_flag("flag_seen_fight_char_slice_ida"):
+		char_slice_ida: And I watched you put two keepers on the floor. Entered. I'll choose my words. [#face=afraid]
+elif story.talked_recently("char_slice_ida"):
+	char_slice_ida: You were here a breath ago. I've had no new thoughts since. Ask what you came to ask. [#face=sly]
+else:
+	char_slice_ida: Still here. Nobody from Sable yet. I've been counting footsteps.
+if story.has_choice("threatened_innocent"):
+	char_slice_ida: You frighten people for a living. I've worked for one of those before. [#face=angry]
+=> ida_choice
+
+~ ida_choice
+- The other book. The real one. Where does he keep it? [if not story.has_flag("flag_slice_ida_told") /] [#approach=investigative]
+	char_slice_ida: The pay desk in the counting-room. Left-hand drawer. Lift the bottom out.
+	char_slice_ida: He'd sooner burn himself than that book. He can't throw a figure away. [#face=sly]
+	do story.apply("csq_slice_ida_told")
+	=> ida_choice
+- I keep a room where the lock's on the inside. Work for me. [#approach=diplomatic]
+	if story.has_choice("threatened_innocent"):
+		char_slice_ida: No. One master who frightened people was enough. I'll find my own boat.
+		do story.apply("csq_slice_ida_refused")
+	else:
+		char_slice_ida: On one condition. That book never goes back to Sable. Swear it.
+		=> ida_promise
+- You wrote them down as cargo. I owe you nothing. [#approach=sarcastic]
+	=> ida_dismiss
+=> END
+
+# M14 (G11): turning her away is final for the slice (she leaves alone), so Ida says what the dismissal means for her
+# and Adrian either lets her go or takes it back (back to the choice, nothing recorded).
+~ ida_dismiss
+char_slice_ida: No. You don't. So I'll not sit here waiting for Sable. I'll find a boat tonight, and you'll not see me again.
+- Wait. I didn't say I'd leave you to Sable. [#approach=diplomatic]
+	char_slice_ida: Then say what you do mean. I've no patience left for riddles.
+	=> ida_choice
+- Go, then. Find your boat. [#approach=sarcastic]
+	char_slice_ida: I will. Before Sable comes looking.
+	do story.apply("csq_slice_ida_left")
+=> END
+
+# The promise: a commitment Ida will hold him to (kept or broken by the method; the watch box says so before the frame).
+~ ida_promise
+- You have my word. Sable never gets that book back. [#approach=diplomatic]
+	char_slice_ida: Entered. I'll find you. Don't wait up, I know the back ways.
+	do story.apply("csq_slice_promised")
+	do story.apply("csq_slice_ida_candidate")
+- I won't swear. I may have to let that book go to get what I need. [#approach=investigative]
+	char_slice_ida: Honest. I'll put that in your favour. I'll find you.
+	do story.apply("csq_slice_ida_candidate")
+=> END
+
+# The pay desk (two NpcHooks, verb "Search": one under SensesReveal, one present once Ida told). The ledger and
+# Clara's page are found together. Once the page is held, the drawer is empty (the ledger may since have been
+# planted in Draven's box). Clara's words: no killer, no date, no detail of her death (Q-02, Q-03, Q-08 open).
+# Voice (Clara): young, quick and earnest; notes to herself that run on, her own opinions, a dig at her brother.
+# Voice (Adrian): a reporter; what he sees first, then what it means; dry, and plainer the closer it gets to Clara.
+~ pay_desk
+if story.has_item("item_slice_ledger"):
+	char_adrian: Empty. The book's in my coat.
+	=> END
+if story.has_item("item_slice_casebook_page"):
+	char_adrian: Nothing left in the drawer.
+	=> END
+char_adrian: The bottom lifts out. Under it, the real book: every sale and every buyer, in one careful hand.
+char_adrian: There's a page pinned inside the back cover. Torn from somebody's notebook.
+char_adrian: I know this hand. I taught it to join its letters.
+char_clara: Grain sheds again. That's the third time for the grey cart. It only ever comes once the lamps are lit.
+char_clara: Nobody here says taken. They say gone to sea. Half of them couldn't tell you which way the sea is.
+char_clara: A. would say I write too much and prove too little. Well, A. isn't here. So I'm writing all of it.
+char_clara: People who sell people keep books. They can't help themselves. Find the book, Clara.
+- You found it first. Of course you did. [#approach=empathetic]
+	char_adrian: I'll finish it for you. Every name, written down.
+- Still telling me off, Clara. [#approach=sarcastic]
+	char_adrian: You were right, though. You usually were.
+do story.apply("csq_slice_ledger_found")
+if not story.has_flag("flag_slice_factor_dead") and not story.has_flag("flag_slice_factor_deceived"):
+	char_adrian: Now the Factor. His office is just through there.
+=> END
+
+# The Factor in his office (the Level 3 decision). Absent once dead or deceived; since M14 he is seen to leave (the
+# frame lie: he takes his coat and goes down the back stair) or the scene fades to his aftermath (eliminate). He
+# stays at his desk when blackmailed or when Adrian walks away. Without the ledger only "No figure" and the way out
+# show at the decision. Nothing graphic: the kill is a cut and an aftermath (Q-37).
+# Voice: precise, courteous and unhurried; never a contraction, never a raised voice; prices everything and doesn't
+# notice he does. The only speaker in the slice who talks in finished sentences.
+~ factor
+if story.quest_outcome_is("quest_slice_factors_books", "blackmail"):
+	=> factor_after
+if story.quest_outcome_is("quest_slice_factors_books", "frame"):
+	char_slice_factor: Something of mine left this building tonight. By morning I shall know where it went.
+	=> END
+if not story.has_flag("flag_slice_factor_met"):
+	=> factor_entrance
+if story.talked_recently("char_slice_factor"):
+	char_slice_factor: Back so soon? The chair has not had time to cool. Have you found a figure? [#face=sly]
+elif story.talks_with("char_slice_factor") > 1:
+	char_slice_factor: Again. You sit in that chair and you buy nothing. My evening is not free. [#face=grim]
+else:
+	char_slice_factor: You again. I kept your chair. It cost me nothing, which is the only kind of favour I do. [#face=sly]
+if story.has_item("item_slice_ledger"):
+	char_slice_factor: And my book is under your arm, I see. The price has moved since we spoke.
+=> factor_offer
+
+# M14 addendum 4 (H7): the Factor's entrance. Agent L's trigger plays it once when Adrian first enters the office (and
+# the manual talk does if it hasn't run); `csq_slice_factor_met` records it, so it never replays, after a load too. He
+# notices the intrusion and reacts in character to what Adrian has done (the hold, the gate, the book), then the talk
+# flows into the offer below. Control returns at the offer's choice.
+~ factor_entrance
+# Review: an outcome already settled (blackmail; the frame, from an older save) is answered as `factor` answers it,
+# never with the offer again.
+if story.quest_outcome_is("quest_slice_factors_books", "blackmail"):
+	=> factor_after
+if story.quest_outcome_is("quest_slice_factors_books", "frame"):
+	char_slice_factor: Something of mine left this building tonight. By morning I shall know where it went.
+	=> END
+do story.apply("csq_slice_factor_met")
+char_slice_factor: One moment. I am carrying a seven. [#face=neutral]
+char_slice_factor: There. You will forgive me. A sum left open goes sour. [#face=sly]
+if story.has_flag("flag_slice_captives_freed"):
+	char_slice_factor: You have emptied my hold and cost me two keepers, paid in advance. Sit, if you like. The chair is clean.
+else:
+	char_slice_factor: You walked past my hold to reach me. Most visitors want the stock first. Curious. [#face=grim]
+if story.has_flag("flag_slice_quay_fight"):
+	char_slice_factor: You came through my gate like one of Draven's dogs. Noise is expensive. For both of us. [#face=grim]
+else:
+	char_slice_factor: And not one shout from my gate. My guards will be docked a week. Remarkable.
+char_slice_factor: No one comes to my door without wanting something. Let us see what yours costs.
+if story.has_item("item_slice_ledger"):
+	char_slice_factor: And you have my book. Then we are negotiating, not robbing. Better. [#face=sly]
+=> factor_offer
+
+# The offer, shared by the entrance and a later talk (said once per talk, never twice).
+~ factor_offer
+char_slice_factor: Name your figure. I pay better than revenge does, and sooner.
+- You can't afford me. Your stock just walked out. [#approach=sarcastic]
+	char_slice_factor: Stock is replaced in a week. I did not ask what I can afford. I asked what you cost.
+	=> factor_decision
+- 'Cargo, six. Kept dry.' Like a crate of tea. [if story.has_item("item_slice_tally_slip") /] [#approach=investigative]
+	char_slice_factor: Tea does not haggle. Everyone else does, eventually. [#face=sly]
+	=> factor_decision
+- Count your losses. I'm going, and I'll be back for the rest. [#approach=diplomatic]
+	=> factor_leave
+=> END
+
+# The decision. Each line says what Adrian means: terms over the ledger (blackmail), a lie that names Draven (the frame),
+# a killing, or leaving. M14 (G11): the three that can't be undone go through a clarification beat first: the Factor,
+# a merchant to the end, states the terms back, and Adrian commits or steps back to this choice.
+~ factor_decision
+- Every buyer's name is in this book. Shut the hold and answer to me. [if story.has_item("item_slice_ledger") /] [#approach=diplomatic]
+	=> factor_terms
+- Draven sent me for this book. It goes to their watch box tonight. [if story.has_item("item_slice_ledger") /] [#approach=deceptive]
+	=> factor_draven
+- No figure, Factor. I came here to end you. [#approach=intimidating]
+	=> factor_end
+- Not tonight. I'm leaving you to your books. [#approach=diplomatic]
+	=> factor_leave
+=> END
+
+# Blackmail: he owns the terms out loud before Adrian holds him to them. M14 §4G: he also says where he will recover
+# the loss (the quay), which the dawn's fe_slice_sable_squeezes_quay and Hanne's next-night line then show.
+~ factor_terms
+char_slice_factor: And you know I will never burn it. That is what you are counting on.
+char_slice_factor: So. My hold shut, and my door open whenever you knock. You would own me. [#face=grim]
+char_slice_factor: Understand that I recover my losses. The quay will feel this one before you do.
+- Not yet. I haven't decided what you're worth to me. [#approach=investigative]
+	char_slice_factor: Take your time. I am not going anywhere.
+	=> factor_decision
+- Those are my terms. When I send word, you answer it. [#approach=diplomatic]
+	char_slice_factor: Steep. I have paid worse. You have a merchant's word, for what that weighs.
+	do story.apply("csq_slice_blackmail")
+	if story.has_flag("flag_slice_promised_ledger"):
+		do story.apply("csq_slice_promise_kept")
+	char_adrian: Let him count what that cost him. Home before first light.
+=> END
+
+# The frame lie: he believes it, and says what it will cost the quay before Adrian lets it stand.
+~ factor_draven
+char_slice_factor: Draven. Of course. They never could read a column.
+char_slice_factor: Then my house answers Draven in kind, and the quay pays for it. Is that the message you are carrying?
+- Forget Draven. Hear my own terms. [#approach=diplomatic]
+	char_slice_factor: Not Draven, then. You lie quickly. I shall remember that.
+	=> factor_decision
+- That's the message. Draven sent me. [#approach=deceptive]
+	char_slice_factor: Then your captain will be paid in kind. Excuse me. I have a house to warn.
+	char_adrian: The ledger goes in Draven's watch box on the quay. Then home before first light.
+	do story.apply("csq_slice_factor_deceived")
+=> END
+
+# Eliminate: he names it, and its price (his house will hunt; his chair will be filled), before Adrian commits. M14 §4G:
+# after a loud gate he adds that his house won't have far to look (the loud outcome is attributed to Adrian).
+~ factor_end
+char_slice_factor: Ah. Not a buyer, then. My house will want your name. And they will write a new one in my chair. [#face=afraid]
+if story.has_flag("flag_slice_quay_fight"):
+	char_slice_factor: After the noise at my gate tonight, they will not have to look far for yours.
+- No. Not like this. [#approach=diplomatic]
+	char_slice_factor: Wise. Sit, then. We were discussing figures.
+	=> factor_decision
+- I know. Tonight I'm closing your books. [#approach=intimidating]
+	char_slice_factor: Then I have misjudged the price. How unlike me.
+	do story.apply("csq_slice_eliminate")
+	if story.has_flag("flag_slice_quay_fight"):
+		do story.apply("csq_slice_eliminate_loud")
+	else:
+		do story.apply("csq_slice_eliminate_quiet")
+	if story.has_flag("flag_slice_promised_ledger"):
+		do story.apply("csq_slice_promise_kept")
+=> END
+
+# Walking away: the decision waits, and the Factor stays at his desk (R10).
+~ factor_leave
+char_slice_factor: As you like. I shall be here. I always am.
+char_adrian: He'll keep. Home before first light.
+=> END
+
+# Eliminate, after the fade (agent W plays this title once the screen has faded and the aftermath props show).
+# Restrained (Q-37): no wound, no body, no method.
+~ factor_aftermath
+char_adrian: It's done. He never once raised his voice.
+char_adrian: Sable will come looking by morning. Home now. First light won't wait.
+=> END
+
+# Blackmailed, and talked to again: he keeps to the terms, and keeps count of the visits.
+~ factor_after
+if story.talked_recently("char_slice_factor"):
+	char_slice_factor: Twice in one night. I shall start charging for the chair. [#face=grim]
+	=> END
+char_slice_factor: The hold is empty, as agreed. Do try not to make a habit of my door. [#face=afraid]
+=> END

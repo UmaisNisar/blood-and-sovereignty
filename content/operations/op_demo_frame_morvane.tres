@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_nyvnc"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_hyxke"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_166ti"]
+
+[sub_resource type="Resource" id="Resource_3p0xq"]
+script = ExtResource("2_hyxke")
+report_text = "A House Draven supply cellar was spoiled in the night, and everything left behind points to House Morvane."
+consequence = &"csq_demo_frame_morvane"
+
+[sub_resource type="Resource" id="Resource_fskxc"]
+script = ExtResource("2_hyxke")
+result = &"partial"
+report_text = "{who} spoiled the cellar but left the false marks in a hurry. House Draven may not believe them for long."
+consequence = &"csq_demo_frame_morvane_sloppy"
+
+[sub_resource type="Resource" id="Resource_xchi3"]
+script = ExtResource("2_hyxke")
+result = &"failure"
+report_text = "{who} was disturbed in the cellar and left with nothing done."
+notoriety = 5
+
+[sub_resource type="Resource" id="Resource_5axey"]
+script = ExtResource("1_nyvnc")
+subject = &"flag_slice_active"
+negate = true
+
+[resource]
+script = ExtResource("3_166ti")
+id = &"op_demo_frame_morvane"
+title = "Frame House Morvane (greybox)"
+briefing = "Whoever goes spoils a House Draven supply cellar and leaves House Morvane's marks behind, so that Draven blames Morvane."
+template = 4
+objective = &"plant"
+requirements = Array[ExtResource("1_nyvnc")]([SubResource("Resource_5axey")])
+difficulty = 3
+outcomes = Array[ExtResource("2_hyxke")]([SubResource("Resource_3p0xq"), SubResource("Resource_fskxc"), SubResource("Resource_xchi3")])

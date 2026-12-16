@@ -1,0 +1,1136 @@
+[gd_resource type="Resource" script_class="PoliticsContent" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/family_event_data.gd" id="1_i7ick"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_nqhmb"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="3_rctmm"]
+[ext_resource type="Script" path="res://systems/factions/political_condition_data.gd" id="4_yq005"]
+[ext_resource type="Script" path="res://systems/factions/family_data.gd" id="5_lknq0"]
+[ext_resource type="Script" path="res://systems/factions/key_figure_data.gd" id="6_u2a2p"]
+[ext_resource type="Script" path="res://systems/factions/assessment_phrase_data.gd" id="7_sdyhj"]
+[ext_resource type="Script" path="res://systems/factions/rumour_data.gd" id="8_hoiyi"]
+[ext_resource type="Script" path="res://systems/factions/politics_content.gd" id="9_uxahq"]
+
+[sub_resource type="Resource" id="Resource_0r4rh"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_e8fwp"]
+script = ExtResource("3_rctmm")
+type = 1
+family = &"family_draven"
+subject = &"military"
+amount = 1
+nights = 1
+
+[sub_resource type="Resource" id="Resource_l4h1l"]
+script = ExtResource("4_yq005")
+type = 10
+family = &"family_draven"
+
+[sub_resource type="Resource" id="Resource_gucog"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_draven_investigates"
+family = &"family_draven"
+category = &"investigate"
+priority = 2
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_0r4rh")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_l4h1l")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_e8fwp")])
+cooldown_nights = 3
+report_text = "House Draven pulls soldiers off their posts to hunt for whoever attacked it."
+
+[sub_resource type="Resource" id="Resource_ljnji"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_p13mu"]
+script = ExtResource("3_rctmm")
+type = 1
+family = &"family_morvane"
+subject = &"military"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_ovlpa"]
+script = ExtResource("4_yq005")
+type = 1
+family = &"family_draven"
+other = &"family_morvane"
+values = Array[StringName]([&"hostile"])
+
+[sub_resource type="Resource" id="Resource_bhkv2"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_draven_retaliates"
+family = &"family_draven"
+category = &"retaliate"
+priority = 3
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_ljnji")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_ovlpa")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_p13mu")])
+cooldown_nights = 3
+report_text = "House Draven's soldiers strike at House Morvane in the night. The two houses are close to open war."
+
+[sub_resource type="Resource" id="Resource_qhlw1"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_ia2t2"]
+script = ExtResource("3_rctmm")
+type = 2
+family = &"family_veyr"
+other = &"family_sable"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_tnefq"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"butcher"
+values = Array[StringName]([&"whispered", &"known"])
+
+[sub_resource type="Resource" id="Resource_at25n"]
+script = ExtResource("4_yq005")
+type = 1
+family = &"family_veyr"
+other = &"family_sable"
+values = Array[StringName]([&"neutral", &"distrustful", &"hostile"])
+
+[sub_resource type="Resource" id="Resource_ykwei"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_veyr_sable_close_ranks"
+category = &"negotiate"
+priority = 1
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_qhlw1")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_tnefq"), SubResource("Resource_at25n")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_ia2t2")])
+cooldown_nights = 5
+report_text = "With talk of a killer loose in the city, House Veyr and House Sable quietly agree to look out for each other."
+
+[sub_resource type="Resource" id="Resource_2btpg"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_yjanw"]
+script = ExtResource("3_rctmm")
+type = 1
+family = &"family_morvane"
+subject = &"intelligence"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_bq3w2"]
+script = ExtResource("4_yq005")
+type = 8
+family = &"family_morvane"
+values = Array[StringName]([&"succession"])
+
+[sub_resource type="Resource" id="Resource_amanl"]
+script = ExtResource("4_yq005")
+family = &"family_morvane"
+subject = &"stability"
+amount = 2
+negate = true
+
+[sub_resource type="Resource" id="Resource_wixlu"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_morvane_contenders"
+family = &"family_morvane"
+category = &"internal_dispute"
+priority = 3
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_2btpg")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_bq3w2"), SubResource("Resource_amanl")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_yjanw")])
+cooldown_nights = 2
+during_succession = true
+report_text = "Contenders for the head of House Morvane quarrel openly, and the house's watchers take sides instead of keeping watch."
+
+[sub_resource type="Resource" id="Resource_37rs7"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_tk2l5"]
+script = ExtResource("3_rctmm")
+family = &"family_draven"
+subject = &"stability"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_x1bme"]
+script = ExtResource("4_yq005")
+family = &"family_draven"
+subject = &"resources"
+amount = 3
+
+[sub_resource type="Resource" id="Resource_plfja"]
+script = ExtResource("4_yq005")
+family = &"family_draven"
+subject = &"stability"
+amount = 2
+negate = true
+
+[sub_resource type="Resource" id="Resource_trfif"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_draven_recovers"
+family = &"family_draven"
+category = &"recover"
+priority = 1
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_37rs7")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_x1bme"), SubResource("Resource_plfja")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_tk2l5")])
+cooldown_nights = 4
+report_text = "House Draven spends freely to buy back its soldiers' loyalty."
+
+[sub_resource type="Resource" id="Resource_1gsid"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_caehw"]
+script = ExtResource("3_rctmm")
+type = 3
+family = &"family_sable"
+value = &"watchful"
+
+[sub_resource type="Resource" id="Resource_x3dwb"]
+script = ExtResource("4_yq005")
+type = 9
+amount = 20
+
+[sub_resource type="Resource" id="Resource_iikep"]
+script = ExtResource("4_yq005")
+type = 2
+family = &"family_sable"
+values = Array[StringName]([&"unaware"])
+
+[sub_resource type="Resource" id="Resource_37uvp"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_sable_takes_notice"
+family = &"family_sable"
+category = &"react"
+priority = 2
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_1gsid")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_x3dwb"), SubResource("Resource_iikep")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_caehw")])
+cooldown_nights = 5
+report_text = "House Sable's informants start asking around the docks about whoever keeps the houses awake at night."
+
+[sub_resource type="Resource" id="Resource_m8tx6"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_demo_lieutenant_dead"
+
+[sub_resource type="Resource" id="Resource_t35cp"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_8dygv"]
+script = ExtResource("4_yq005")
+type = 6
+subject = &"kf_demo_lieutenant"
+values = Array[StringName]([&"present"])
+
+[sub_resource type="Resource" id="Resource_si0ef"]
+script = ExtResource("1_i7ick")
+id = &"fe_demo_draven_names_lieutenant"
+family = &"family_draven"
+category = &"recover"
+priority = 4
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_m8tx6"), SubResource("Resource_t35cp")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_8dygv")])
+consequence = &"csq_demo_lieutenant_replaced"
+cooldown_nights = 1
+report_text = "House Draven names a new lieutenant to the post left empty, and the soldiers have someone to fear again."
+
+[sub_resource type="Resource" id="Resource_qbnfm"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_idfma"]
+script = ExtResource("4_yq005")
+type = 6
+subject = &"kf_slice_factor"
+values = Array[StringName]([&"compromised"])
+
+[sub_resource type="Resource" id="Resource_570g6"]
+script = ExtResource("1_i7ick")
+id = &"fe_slice_sable_squeezes_quay"
+family = &"family_sable"
+category = &"recover"
+priority = 10
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_qbnfm")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_idfma")])
+consequence = &"csq_slice_dawn_marker"
+report_text = "Sable's counting-house called in every small debt on the quay before breakfast. The Factor's losses come out of someone."
+
+[sub_resource type="Resource" id="Resource_0cikq"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_h1u0s"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_frame_seen"
+negate = true
+
+[sub_resource type="Resource" id="Resource_djli0"]
+script = ExtResource("3_rctmm")
+type = 1
+family = &"family_draven"
+subject = &"military"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_kpbwe"]
+script = ExtResource("1_i7ick")
+id = &"fe_slice_sable_strikes_draven"
+family = &"family_sable"
+category = &"retaliate"
+priority = 10
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_0cikq"), SubResource("Resource_h1u0s")])
+effects = Array[ExtResource("3_rctmm")]([SubResource("Resource_djli0")])
+consequence = &"csq_slice_dawn_marker"
+report_text = "Sable's men burned Draven's watch box on the quay before first light. Nobody was inside. This time."
+
+[sub_resource type="Resource" id="Resource_snqt4"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_jpw2s"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_frame_seen"
+
+[sub_resource type="Resource" id="Resource_1lg27"]
+script = ExtResource("1_i7ick")
+id = &"fe_slice_sable_doubts_frame"
+family = &"family_sable"
+category = &"investigate"
+priority = 10
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_snqt4"), SubResource("Resource_jpw2s")])
+consequence = &"csq_slice_dawn_marker"
+report_text = "Sable has its ledger back from a Draven box. Its watchers are asking why Draven would leave it lying about."
+
+[sub_resource type="Resource" id="Resource_t0tg5"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_2ql20"]
+script = ExtResource("4_yq005")
+type = 6
+subject = &"kf_slice_factor"
+values = Array[StringName]([&"vacant"])
+
+[sub_resource type="Resource" id="Resource_xy542"]
+script = ExtResource("1_i7ick")
+id = &"fe_slice_sable_prices_killer"
+family = &"family_sable"
+category = &"react"
+priority = 10
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_t0tg5")])
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_2ql20")])
+consequence = &"csq_slice_dawn_marker"
+report_text = "House Sable has put a price on its Factor's killer. Every informant in Lowtown is counting strangers."
+
+[sub_resource type="Resource" id="Resource_rvknb"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_uh1gc"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_dawn_passed"
+negate = true
+
+[sub_resource type="Resource" id="Resource_3g3a8"]
+script = ExtResource("1_i7ick")
+id = &"fe_slice_quiet_morning"
+category = &"recover"
+priority = 1
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_rvknb"), SubResource("Resource_uh1gc")])
+consequence = &"csq_slice_dawn_marker"
+report_text = "A grey morning over Lowtown. The quay goes back to its ropes and nets."
+
+[sub_resource type="Resource" id="Resource_x55wr"]
+script = ExtResource("5_lknq0")
+id = &"family_veyr"
+display_name = "House Veyr"
+start_attributes = Dictionary[StringName, int]({
+&"influence": 5,
+&"intelligence": 3,
+&"military": 2,
+&"resources": 4,
+&"stability": 3
+})
+
+[sub_resource type="Resource" id="Resource_824no"]
+script = ExtResource("5_lknq0")
+id = &"family_draven"
+display_name = "House Draven"
+start_attributes = Dictionary[StringName, int]({
+&"influence": 2,
+&"intelligence": 2,
+&"military": 5,
+&"resources": 3,
+&"stability": 3
+})
+
+[sub_resource type="Resource" id="Resource_vsmfs"]
+script = ExtResource("5_lknq0")
+id = &"family_morvane"
+display_name = "House Morvane"
+start_attributes = Dictionary[StringName, int]({
+&"influence": 3,
+&"intelligence": 3,
+&"military": 3,
+&"resources": 3,
+&"stability": 2
+})
+
+[sub_resource type="Resource" id="Resource_r1ps0"]
+script = ExtResource("5_lknq0")
+id = &"family_sable"
+display_name = "House Sable"
+start_attributes = Dictionary[StringName, int]({
+&"influence": 2,
+&"intelligence": 5,
+&"military": 3,
+&"resources": 4,
+&"stability": 2
+})
+
+[sub_resource type="Resource" id="Resource_waph7"]
+script = ExtResource("6_u2a2p")
+id = &"kf_demo_lieutenant"
+family = &"family_draven"
+title = "the test lieutenant (greybox)"
+supports = Dictionary[StringName, int]({
+&"military": 1,
+&"stability": 1
+})
+vulnerability_text = "Rules the soldiers below by fear and has grown careless. Few of them would mourn the loss, and some would say so if asked. (greybox)"
+approaches = Array[StringName]([&"op_demo_lieutenant_blackmail", &"op_demo_lieutenant_ambush", &"op_demo_lieutenant_turn_soldiers"])
+
+[sub_resource type="Resource" id="Resource_3kmuk"]
+script = ExtResource("6_u2a2p")
+id = &"kf_slice_factor"
+family = &"family_sable"
+title = "the Factor of House Sable"
+supports = Dictionary[StringName, int]({
+&"resources": 2
+})
+replacement_delay_nights = 4
+vulnerability_text = "He can't bring himself to burn a record. He would rather be bought than ruined."
+approaches = Array[StringName]([&"op_slice_warehouse", &"op_slice_factor_squeeze", &"op_slice_factor_removal"])
+
+[sub_resource type="Resource" id="Resource_13e27"]
+script = ExtResource("7_sdyhj")
+key = &"military"
+specific = "{family} has almost no fighters left."
+vague = "{family} seems weakened."
+
+[sub_resource type="Resource" id="Resource_b0in1"]
+script = ExtResource("7_sdyhj")
+key = &"military"
+value = 1
+specific = "{family}'s garrison is severely weakened."
+vague = "{family} seems weakened."
+
+[sub_resource type="Resource" id="Resource_4qdxc"]
+script = ExtResource("7_sdyhj")
+key = &"military"
+value = 2
+specific = "{family}'s forces are stretched thin."
+vague = "No clear word on {family}'s strength."
+
+[sub_resource type="Resource" id="Resource_k6niy"]
+script = ExtResource("7_sdyhj")
+key = &"military"
+value = 3
+specific = "{family}'s garrison is holding steady."
+vague = "No clear word on {family}'s strength."
+
+[sub_resource type="Resource" id="Resource_cg7gm"]
+script = ExtResource("7_sdyhj")
+key = &"military"
+value = 4
+specific = "{family}'s forces are strong."
+vague = "{family} seems strong."
+
+[sub_resource type="Resource" id="Resource_7oqsb"]
+script = ExtResource("7_sdyhj")
+key = &"military"
+value = 5
+specific = "{family}'s army is at full strength and spoiling for a fight."
+vague = "{family} seems strong."
+
+[sub_resource type="Resource" id="Resource_bwi8o"]
+script = ExtResource("7_sdyhj")
+key = &"influence"
+specific = "{family} has lost its hold on the city's institutions."
+vague = "{family}'s word seems to count for little."
+
+[sub_resource type="Resource" id="Resource_ns24d"]
+script = ExtResource("7_sdyhj")
+key = &"influence"
+value = 1
+specific = "Few in the council or the watch still answer to {family}."
+vague = "{family}'s word seems to count for little."
+
+[sub_resource type="Resource" id="Resource_vy25u"]
+script = ExtResource("7_sdyhj")
+key = &"influence"
+value = 2
+specific = "{family} has a few friends among the city's officials."
+vague = "No clear word on {family}'s reach."
+
+[sub_resource type="Resource" id="Resource_catjh"]
+script = ExtResource("7_sdyhj")
+key = &"influence"
+value = 3
+specific = "{family} holds a fair share of the city's officials."
+vague = "No clear word on {family}'s reach."
+
+[sub_resource type="Resource" id="Resource_mjgp3"]
+script = ExtResource("7_sdyhj")
+key = &"influence"
+value = 4
+specific = "{family}'s word carries weight in the council and the watch."
+vague = "{family} seems well connected."
+
+[sub_resource type="Resource" id="Resource_b8ff1"]
+script = ExtResource("7_sdyhj")
+key = &"influence"
+value = 5
+specific = "{family} still dominates the city council."
+vague = "{family} seems well connected."
+
+[sub_resource type="Resource" id="Resource_odesr"]
+script = ExtResource("7_sdyhj")
+key = &"intelligence"
+specific = "{family} has no eyes left in the city."
+vague = "{family} seems to know little of what happens."
+
+[sub_resource type="Resource" id="Resource_gohtq"]
+script = ExtResource("7_sdyhj")
+key = &"intelligence"
+value = 1
+specific = "{family}'s informants are few and poorly placed."
+vague = "{family} seems to know little of what happens."
+
+[sub_resource type="Resource" id="Resource_amji6"]
+script = ExtResource("7_sdyhj")
+key = &"intelligence"
+value = 2
+specific = "{family} hears some of what is said in the city."
+
+[sub_resource type="Resource" id="Resource_jacpp"]
+script = ExtResource("7_sdyhj")
+key = &"intelligence"
+value = 3
+specific = "{family} has a steady net of informants."
+
+[sub_resource type="Resource" id="Resource_sve83"]
+script = ExtResource("7_sdyhj")
+key = &"intelligence"
+value = 4
+specific = "{family} has several informants across the city."
+vague = "{family} seems to hear a great deal."
+
+[sub_resource type="Resource" id="Resource_feo8i"]
+script = ExtResource("7_sdyhj")
+key = &"intelligence"
+value = 5
+specific = "Little happens in the city that {family} does not hear of."
+vague = "{family} seems to hear a great deal."
+
+[sub_resource type="Resource" id="Resource_o5rhl"]
+script = ExtResource("7_sdyhj")
+key = &"resources"
+specific = "{family}'s coffers and stores are empty."
+vague = "{family} seems short of everything."
+
+[sub_resource type="Resource" id="Resource_piibk"]
+script = ExtResource("7_sdyhj")
+key = &"resources"
+value = 1
+specific = "{family} is struggling to pay its people."
+vague = "{family} seems short of everything."
+
+[sub_resource type="Resource" id="Resource_wg4a1"]
+script = ExtResource("7_sdyhj")
+key = &"resources"
+value = 2
+specific = "{family}'s money and stores are running low."
+
+[sub_resource type="Resource" id="Resource_n7hw5"]
+script = ExtResource("7_sdyhj")
+key = &"resources"
+value = 3
+specific = "{family} has enough to get by."
+
+[sub_resource type="Resource" id="Resource_fy5a3"]
+script = ExtResource("7_sdyhj")
+key = &"resources"
+value = 4
+specific = "{family} is wealthy and well stocked."
+vague = "{family} seems to want for nothing."
+
+[sub_resource type="Resource" id="Resource_4i067"]
+script = ExtResource("7_sdyhj")
+key = &"resources"
+value = 5
+specific = "{family} has money and supplies to spare."
+vague = "{family} seems to want for nothing."
+
+[sub_resource type="Resource" id="Resource_v0ejp"]
+script = ExtResource("7_sdyhj")
+key = &"stability"
+specific = "{family}'s leadership is on the verge of fracture."
+vague = "{family} seems divided."
+
+[sub_resource type="Resource" id="Resource_fg2am"]
+script = ExtResource("7_sdyhj")
+key = &"stability"
+value = 1
+specific = "{family}'s people quarrel openly over who to follow."
+vague = "{family} seems divided."
+
+[sub_resource type="Resource" id="Resource_almoy"]
+script = ExtResource("7_sdyhj")
+key = &"stability"
+value = 2
+specific = "{family} is uneasy, and loyalties are being questioned."
+
+[sub_resource type="Resource" id="Resource_bu726"]
+script = ExtResource("7_sdyhj")
+key = &"stability"
+value = 3
+specific = "{family} holds together."
+
+[sub_resource type="Resource" id="Resource_llgjo"]
+script = ExtResource("7_sdyhj")
+key = &"stability"
+value = 4
+specific = "{family} stands firmly behind its head."
+vague = "{family} seems united."
+
+[sub_resource type="Resource" id="Resource_jqovi"]
+script = ExtResource("7_sdyhj")
+key = &"stability"
+value = 5
+specific = "{family} is wholly loyal to its head."
+vague = "{family} seems united."
+
+[sub_resource type="Resource" id="Resource_n34id"]
+script = ExtResource("7_sdyhj")
+kind = 1
+key = &"allied"
+specific = "{family} and {other} stand together as allies."
+vague = "{family} and {other} are said to be close."
+
+[sub_resource type="Resource" id="Resource_88txu"]
+script = ExtResource("7_sdyhj")
+kind = 1
+key = &"cooperative"
+specific = "{family} and {other} work together."
+vague = "{family} and {other} are said to be on good terms."
+
+[sub_resource type="Resource" id="Resource_pmd6x"]
+script = ExtResource("7_sdyhj")
+kind = 1
+key = &"neutral"
+specific = "{family} and {other} keep out of each other's way."
+
+[sub_resource type="Resource" id="Resource_j1w5k"]
+script = ExtResource("7_sdyhj")
+kind = 1
+key = &"distrustful"
+specific = "{family} and {other} distrust each other."
+vague = "There is talk of bad blood between {family} and {other}."
+
+[sub_resource type="Resource" id="Resource_72sdx"]
+script = ExtResource("7_sdyhj")
+kind = 1
+key = &"hostile"
+specific = "{family} and {other} are close to open conflict."
+vague = "There is talk of bad blood between {family} and {other}."
+
+[sub_resource type="Resource" id="Resource_lqula"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"succession"
+specific = "{family} has lost its head, and contenders fight over the seat."
+vague = "{family} seems to be without a leader."
+
+[sub_resource type="Resource" id="Resource_40a4x"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"leadership_overthrown"
+specific = "{family}'s old leadership has been overthrown."
+vague = "Something has changed at the top of {family}."
+
+[sub_resource type="Resource" id="Resource_4hbol"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"civil_war"
+specific = "{family} is at war with itself."
+vague = "{family} seems torn."
+
+[sub_resource type="Resource" id="Resource_2li3e"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"lost_territory"
+specific = "{family} has lost ground in its own district."
+vague = "{family}'s district seems less its own."
+
+[sub_resource type="Resource" id="Resource_ci7np"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"fragmented_military"
+specific = "{family}'s fighters are scattered and cannot hold a full front."
+vague = "{family} seems weakened."
+
+[sub_resource type="Resource" id="Resource_ai12j"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"isolated"
+specific = "{family} has no friends left among the other houses."
+vague = "{family} seems alone."
+
+[sub_resource type="Resource" id="Resource_4eq4i"]
+script = ExtResource("7_sdyhj")
+kind = 2
+key = &"paralysed"
+specific = "{family} is reeling and cannot act for now."
+vague = "{family} seems quiet."
+
+[sub_resource type="Resource" id="Resource_2y7vf"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"unaware"
+specific = "{family} does not know you exist."
+
+[sub_resource type="Resource" id="Resource_6llle"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"watchful"
+specific = "{family} is watching for whoever is working against the houses."
+vague = "{family} seems to have taken notice."
+
+[sub_resource type="Resource" id="Resource_uvauj"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"hostile"
+specific = "{family} wants you found and stopped."
+vague = "{family} seems to be looking for you."
+
+[sub_resource type="Resource" id="Resource_0rgq2"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"at_war"
+specific = "{family} is at war with you."
+vague = "{family} seems to be hunting you."
+
+[sub_resource type="Resource" id="Resource_knd7s"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"courted"
+specific = "{family} is open to an understanding with you."
+vague = "{family} seems willing to talk."
+
+[sub_resource type="Resource" id="Resource_fggs4"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"allied"
+specific = "{family} stands with you, in secret."
+vague = "{family} seems to be on your side."
+
+[sub_resource type="Resource" id="Resource_hncn5"]
+script = ExtResource("7_sdyhj")
+kind = 3
+key = &"coerced"
+specific = "{family} does what you ask, for now, because of what you hold."
+vague = "{family} seems wary of crossing you."
+
+[sub_resource type="Resource" id="Resource_ujuhc"]
+script = ExtResource("7_sdyhj")
+kind = 4
+key = &"investigate"
+specific = "{family} is likely to look into what has been done to it."
+
+[sub_resource type="Resource" id="Resource_lhqij"]
+script = ExtResource("7_sdyhj")
+kind = 4
+key = &"retaliate"
+specific = "{family} is likely to strike back at whoever it blames."
+
+[sub_resource type="Resource" id="Resource_5krwv"]
+script = ExtResource("7_sdyhj")
+kind = 4
+key = &"negotiate"
+specific = "{family} is likely to seek an understanding with another house."
+
+[sub_resource type="Resource" id="Resource_rtgpo"]
+script = ExtResource("7_sdyhj")
+kind = 4
+key = &"internal_dispute"
+specific = "{family} is likely to turn on its own."
+
+[sub_resource type="Resource" id="Resource_npvnh"]
+script = ExtResource("7_sdyhj")
+kind = 4
+key = &"recover"
+specific = "{family} is likely to spend on rebuilding what it has lost."
+
+[sub_resource type="Resource" id="Resource_gets1"]
+script = ExtResource("7_sdyhj")
+kind = 4
+key = &"react"
+specific = "{family} is likely to move against you."
+
+[sub_resource type="Resource" id="Resource_xrlaw"]
+script = ExtResource("7_sdyhj")
+kind = 5
+key = &"present"
+specific = "{family}'s head holds the house."
+
+[sub_resource type="Resource" id="Resource_n1wps"]
+script = ExtResource("7_sdyhj")
+kind = 5
+key = &"succession"
+specific = "{family} has no head, and the seat is contested."
+vague = "{family} seems leaderless."
+
+[sub_resource type="Resource" id="Resource_gkpyq"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_yptdy"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"ghost"
+values = Array[StringName]([&"whispered"])
+
+[sub_resource type="Resource" id="Resource_ngrfs"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_ghost_whispered"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_yptdy")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_gkpyq")])
+priority = 10
+text = "Some on the quay say a stranger comes and goes and no one ever sees a face."
+
+[sub_resource type="Resource" id="Resource_ypgdx"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_bj2bp"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"ghost"
+values = Array[StringName]([&"known"])
+
+[sub_resource type="Resource" id="Resource_tx4ed"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_ghost_known"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_bj2bp")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_ypgdx")])
+priority = 30
+text = "In the docks they say no one sees him come or go."
+
+[sub_resource type="Resource" id="Resource_gjibu"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_1e21k"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"diplomat"
+values = Array[StringName]([&"whispered"])
+
+[sub_resource type="Resource" id="Resource_e7w3f"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_diplomat_whispered"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_1e21k")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_gjibu")])
+priority = 10
+text = "A few say there is someone in the city who keeps their word, even to the houses."
+
+[sub_resource type="Resource" id="Resource_6dlct"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_1ibgc"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"diplomat"
+values = Array[StringName]([&"known"])
+
+[sub_resource type="Resource" id="Resource_dsnkl"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_diplomat_known"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_1ibgc")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_6dlct")])
+priority = 30
+text = "Everyone has heard of the stranger who makes deals with the houses, and keeps them."
+
+[sub_resource type="Resource" id="Resource_0nbwm"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_y5bs6"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"butcher"
+values = Array[StringName]([&"whispered"])
+
+[sub_resource type="Resource" id="Resource_vuo26"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_butcher_whispered"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_y5bs6")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_0nbwm")])
+priority = 10
+text = "There is talk of a killer the houses cannot catch, and of blood left in the street."
+
+[sub_resource type="Resource" id="Resource_kxy3c"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_mwp7v"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"butcher"
+values = Array[StringName]([&"known"])
+
+[sub_resource type="Resource" id="Resource_asqm2"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_butcher_known"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_mwp7v")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_kxy3c")])
+priority = 30
+text = "People bolt their doors at dusk and speak of the Butcher in whispers."
+
+[sub_resource type="Resource" id="Resource_1jm3i"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_x87g4"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"architect"
+values = Array[StringName]([&"whispered"])
+
+[sub_resource type="Resource" id="Resource_r24oh"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_architect_whispered"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_x87g4")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_1jm3i")])
+priority = 10
+text = "Some wonder whether the houses' quarrels are entirely their own."
+
+[sub_resource type="Resource" id="Resource_iy0ab"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_82h1w"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"architect"
+values = Array[StringName]([&"known"])
+
+[sub_resource type="Resource" id="Resource_aj2di"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_architect_known"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_82h1w")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_iy0ab")])
+priority = 30
+text = "They say every feud between the houses has the same hand behind it."
+
+[sub_resource type="Resource" id="Resource_xeoe1"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_d638b"]
+script = ExtResource("4_yq005")
+type = 4
+values = Array[StringName]([&"noticed"])
+
+[sub_resource type="Resource" id="Resource_k65u0"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_harm_noticed"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_d638b")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_xeoe1")])
+priority = 25
+text = "People on the street talk about a bystander who was hurt, and about who was to blame."
+
+[sub_resource type="Resource" id="Resource_6kwrq"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_h1acm"]
+script = ExtResource("4_yq005")
+type = 4
+values = Array[StringName]([&"feared"])
+
+[sub_resource type="Resource" id="Resource_w22ia"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_harm_feared"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_h1acm")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_6kwrq")])
+priority = 40
+text = "Families keep their children in after dark, and strangers are watched with fear."
+
+[sub_resource type="Resource" id="Resource_yoa87"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Resource_i0h8k"]
+script = ExtResource("4_yq005")
+type = 4
+values = Array[StringName]([&"infamous"])
+
+[sub_resource type="Resource" id="Resource_rqid3"]
+script = ExtResource("8_hoiyi")
+id = &"rm_demo_harm_infamous"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_i0h8k")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_yoa87")])
+priority = 50
+text = "The city counts the stranger's victims aloud, and the houses make sure it never stops."
+
+[sub_resource type="Resource" id="Resource_jedyt"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_f0dtu"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"architect"
+values = Array[StringName]([&"whispered", &"known"])
+
+[sub_resource type="Resource" id="Resource_6hx7w"]
+script = ExtResource("8_hoiyi")
+id = &"rm_slice_new_master"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_f0dtu")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_jedyt")])
+priority = 60
+text = "They say on the quay that the Factor answers to someone new. Nobody can say who."
+
+[sub_resource type="Resource" id="Resource_702um"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_2lkn6"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"architect"
+values = Array[StringName]([&"whispered", &"known"])
+
+[sub_resource type="Resource" id="Resource_6tjrt"]
+script = ExtResource("8_hoiyi")
+id = &"rm_slice_handed_knives"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_2lkn6")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_702um")])
+priority = 60
+text = "Draven and Sable are at each other's throats again. A few people wonder who handed out the knives."
+
+[sub_resource type="Resource" id="Resource_hbq2s"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_jatba"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"ghost"
+values = Array[StringName]([&"whispered", &"known"])
+
+[sub_resource type="Resource" id="Resource_rriu7"]
+script = ExtResource("8_hoiyi")
+id = &"rm_slice_locked_door"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_jatba")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_hbq2s")])
+priority = 60
+text = "The dockhands swear nobody got past Sable's guards. The Factor's door was bolted from inside."
+
+[sub_resource type="Resource" id="Resource_nvb1s"]
+script = ExtResource("2_nqhmb")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_10s6o"]
+script = ExtResource("4_yq005")
+type = 3
+subject = &"butcher"
+values = Array[StringName]([&"whispered", &"known"])
+
+[sub_resource type="Resource" id="Resource_srxkf"]
+script = ExtResource("8_hoiyi")
+id = &"rm_slice_through_the_guards"
+political_conditions = Array[ExtResource("4_yq005")]([SubResource("Resource_10s6o")])
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Resource_nvb1s")])
+priority = 60
+text = "People talk of a stranger who went straight through Sable's guards to the Factor's door."
+
+[sub_resource type="Resource" id="Rumour_boat_active"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Rumour_boat_dawned"]
+script = ExtResource("2_nqhmb")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Rumour_boat_not_started"]
+script = ExtResource("2_nqhmb")
+type = 4
+subject = &"quest_lead_nameless_boat"
+values = Array[StringName]([&"active", &"completed", &"failed"])
+negate = true
+
+[sub_resource type="Resource" id="Rumour_nameless_boat"]
+script = ExtResource("8_hoiyi")
+id = &"rm_slice_nameless_boat"
+conditions = Array[ExtResource("2_nqhmb")]([SubResource("Rumour_boat_active"), SubResource("Rumour_boat_dawned"), SubResource("Rumour_boat_not_started")])
+priority = 65
+text = "The boat meant for Sable's next lot is still moored off their gate, and they say she sails any night."
+consequence = &"csq_lead_boat_tip"
+min_night = 2
+
+[resource]
+script = ExtResource("9_uxahq")
+families = Array[ExtResource("5_lknq0")]([SubResource("Resource_x55wr"), SubResource("Resource_824no"), SubResource("Resource_vsmfs"), SubResource("Resource_r1ps0")])
+start_relations = Dictionary[String, StringName]({
+"family_draven|family_morvane": &"distrustful",
+"family_draven|family_sable": &"hostile",
+"family_draven|family_veyr": &"distrustful",
+"family_morvane|family_sable": &"cooperative",
+"family_morvane|family_veyr": &"cooperative",
+"family_sable|family_veyr": &"neutral"
+})
+figures = Array[ExtResource("6_u2a2p")]([SubResource("Resource_waph7"), SubResource("Resource_3kmuk")])
+events = Array[ExtResource("1_i7ick")]([SubResource("Resource_gucog"), SubResource("Resource_bhkv2"), SubResource("Resource_ykwei"), SubResource("Resource_wixlu"), SubResource("Resource_trfif"), SubResource("Resource_37uvp"), SubResource("Resource_si0ef"), SubResource("Resource_570g6"), SubResource("Resource_kpbwe"), SubResource("Resource_1lg27"), SubResource("Resource_xy542"), SubResource("Resource_3g3a8")])
+rumours = Array[ExtResource("8_hoiyi")]([SubResource("Resource_ngrfs"), SubResource("Resource_tx4ed"), SubResource("Resource_e7w3f"), SubResource("Resource_dsnkl"), SubResource("Resource_vuo26"), SubResource("Resource_asqm2"), SubResource("Resource_r24oh"), SubResource("Resource_aj2di"), SubResource("Resource_k65u0"), SubResource("Resource_w22ia"), SubResource("Resource_rqid3"), SubResource("Resource_6hx7w"), SubResource("Resource_6tjrt"), SubResource("Resource_rriu7"), SubResource("Resource_srxkf"), SubResource("Rumour_nameless_boat")])
+phrases = Array[ExtResource("7_sdyhj")]([SubResource("Resource_13e27"), SubResource("Resource_b0in1"), SubResource("Resource_4qdxc"), SubResource("Resource_k6niy"), SubResource("Resource_cg7gm"), SubResource("Resource_7oqsb"), SubResource("Resource_bwi8o"), SubResource("Resource_ns24d"), SubResource("Resource_vy25u"), SubResource("Resource_catjh"), SubResource("Resource_mjgp3"), SubResource("Resource_b8ff1"), SubResource("Resource_odesr"), SubResource("Resource_gohtq"), SubResource("Resource_amji6"), SubResource("Resource_jacpp"), SubResource("Resource_sve83"), SubResource("Resource_feo8i"), SubResource("Resource_o5rhl"), SubResource("Resource_piibk"), SubResource("Resource_wg4a1"), SubResource("Resource_n7hw5"), SubResource("Resource_fy5a3"), SubResource("Resource_4i067"), SubResource("Resource_v0ejp"), SubResource("Resource_fg2am"), SubResource("Resource_almoy"), SubResource("Resource_bu726"), SubResource("Resource_llgjo"), SubResource("Resource_jqovi"), SubResource("Resource_n34id"), SubResource("Resource_88txu"), SubResource("Resource_pmd6x"), SubResource("Resource_j1w5k"), SubResource("Resource_72sdx"), SubResource("Resource_lqula"), SubResource("Resource_40a4x"), SubResource("Resource_4hbol"), SubResource("Resource_2li3e"), SubResource("Resource_ci7np"), SubResource("Resource_ai12j"), SubResource("Resource_4eq4i"), SubResource("Resource_2y7vf"), SubResource("Resource_6llle"), SubResource("Resource_uvauj"), SubResource("Resource_0rgq2"), SubResource("Resource_knd7s"), SubResource("Resource_fggs4"), SubResource("Resource_hncn5"), SubResource("Resource_ujuhc"), SubResource("Resource_lhqij"), SubResource("Resource_5krwv"), SubResource("Resource_rtgpo"), SubResource("Resource_npvnh"), SubResource("Resource_gets1"), SubResource("Resource_xrlaw"), SubResource("Resource_n1wps")])

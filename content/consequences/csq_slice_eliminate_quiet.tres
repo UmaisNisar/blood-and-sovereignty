@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_xs4ja"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_fbimn"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_7guiv"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_w0hah"]
+
+[sub_resource type="Resource" id="Resource_o3osd"]
+script = ExtResource("2_fbimn")
+type = 13
+family = &"family_sable"
+value = &"unknown"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_xt2ef"]
+script = ExtResource("2_fbimn")
+type = 4
+subject = &"ghost"
+amount = 2
+
+[resource]
+script = ExtResource("3_7guiv")
+id = &"csq_slice_eliminate_quiet"
+political_effects = Array[ExtResource("2_fbimn")]([SubResource("Resource_o3osd"), SubResource("Resource_xt2ef")])

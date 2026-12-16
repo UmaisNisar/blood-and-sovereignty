@@ -1,0 +1,20 @@
+# Fixture for tests/m7/integration_dialogue_test.gd, not game content: it names the in-memory item, quest
+# and consequence ids of tests/m7/integration_fixtures.gd, which the test injects. It reads an item and a
+# quest's status, approach and outcome through the bridge, and offers one response only with the letter.
+
+~ start
+if story.quest_status_is("quest_test_case", "active"):
+	char_demo_lamplighter: The case is open.
+else:
+	char_demo_lamplighter: No case is open.
+char_demo_lamplighter: What have you brought me?
+- Show the letter. [if story.has_item("item_test_letter") /] [#approach=investigative]
+	do story.apply("csq_test_show_letter")
+- Nothing yet. [#approach=diplomatic]
+if story.quest_approach_is("quest_test_case", "investigate"):
+	char_demo_lamplighter: So you went looking.
+elif story.quest_outcome_is("quest_test_case", "spared"):
+	char_demo_lamplighter: You let them go.
+else:
+	char_demo_lamplighter: Come back with something.
+=> END

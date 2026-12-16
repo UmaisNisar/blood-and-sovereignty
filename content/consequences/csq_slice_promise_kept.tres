@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_k2q7x"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_6iv6h"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_j7m3q"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_8fkjk"]
+
+[sub_resource type="Resource" id="Resource_37i2d"]
+script = ExtResource("4_8fkjk")
+type = 3
+subject = &"kept_word"
+
+[resource]
+script = ExtResource("3_j7m3q")
+id = &"csq_slice_promise_kept"
+story_effects = Array[ExtResource("4_8fkjk")]([SubResource("Resource_37i2d")])

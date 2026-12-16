@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/map/gravenholm_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://ui/map/map_canvas.gd" id="2_canvas"]
+[ext_resource type="Script" path="res://ui/map/map_legend.gd" id="3_legend"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_info"]
+bg_color = Color(0.043137256, 0.05490196, 0.101960786, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36078432, 0.3764706, 0.41960785, 1)
+anti_aliasing = false
+
+[node name="GravenholmMap" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 576.0
+offset_bottom = 244.0
+mouse_filter = 2
+script = ExtResource("1_map")
+
+[node name="Canvas" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 224.0
+script = ExtResource("2_canvas")
+
+[node name="Legend" type="Control" parent="."]
+layout_mode = 0
+offset_top = 228.0
+offset_right = 400.0
+offset_bottom = 244.0
+mouse_filter = 2
+script = ExtResource("3_legend")
+
+[node name="Info" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 408.0
+offset_right = 576.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_info")
+
+[node name="Scroll" type="ScrollContainer" parent="Info"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 166.0
+offset_bottom = 240.0
+horizontal_scroll_mode = 0
+
+[node name="Lines" type="VBoxContainer" parent="Info/Scroll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3

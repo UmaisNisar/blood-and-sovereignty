@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IdRegistry" format=3]
+
+[ext_resource type="Script" path="res://core/content/id_registry.gd" id="1_bdmus"]
+
+[resource]
+script = ExtResource("1_bdmus")
+ids = Array[StringName]([&"threatened_innocent", &"broke_deal", &"kept_word", &"civilian_harm_rose", &"targeted_innocent"])

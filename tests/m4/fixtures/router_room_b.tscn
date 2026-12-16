@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://world/location/location.gd" id="1_location"]
+[ext_resource type="Script" path="res://world/location/spawn_point.gd" id="2_spawn"]
+
+[node name="RouterRoomB" type="Node2D"]
+script = ExtResource("1_location")
+location_id = &"loc_router_b"
+bounds = Rect2i(0, 0, 480, 270)
+
+[node name="Sorted" type="Node2D" parent="."]
+position = Vector2(8, 4)
+y_sort_enabled = true
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+position = Vector2(16, 0)
+
+[node name="from_a_door" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(200, 120)
+script = ExtResource("2_spawn")
+facing = Vector2i(0, -1)
+
+[node name="from_a_edge" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(24, 100)
+script = ExtResource("2_spawn")
+facing = Vector2i(1, 0)

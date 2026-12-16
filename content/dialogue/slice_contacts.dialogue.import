@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://db8htd57l76rg"
+path="res://.godot/imported/slice_contacts.dialogue-193dd35f21a91aa29a1ac9f1edde0f86.tres"
+
+[deps]
+
+source_file="res://content/dialogue/slice_contacts.dialogue"
+dest_files=["res://.godot/imported/slice_contacts.dialogue-193dd35f21a91aa29a1ac9f1edde0f86.tres"]
+
+[params]
+
+defaults=true

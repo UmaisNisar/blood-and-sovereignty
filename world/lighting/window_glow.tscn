@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://world/lighting/light_radial.tres" id="1_4fmon"]
+
+[node name="WindowGlow" type="PointLight2D" unique_id=10340108]
+color = Color(1, 0.6901961, 0.3137255, 1)
+energy = 0.4
+texture = ExtResource("1_4fmon")
+texture_scale = 0.6

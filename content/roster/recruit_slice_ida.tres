@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecruitData" format=3]
+
+[ext_resource type="Script" path="res://systems/roster/recruit_data.gd" id="1_recruit"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_condition"]
+
+[sub_resource type="Resource" id="Recruit_attitude"]
+script = ExtResource("2_condition")
+type = 1
+subject = &"char_slice_ida"
+values = Array[StringName]([&"cooperative", &"trusting"])
+
+[resource]
+script = ExtResource("1_recruit")
+id = &"recruit_slice_ida"
+character = &"char_slice_ida"
+role = &"broker"
+rating = 3
+values = Array[StringName]([&"honesty", &"protects_humans"])
+start_loyalty = 50
+recruit_conditions = Array[ExtResource("2_condition")]([SubResource("Recruit_attitude")])

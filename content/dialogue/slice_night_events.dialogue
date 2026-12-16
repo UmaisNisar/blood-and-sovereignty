@@ -1,0 +1,81 @@
+# M14 §4G (F4): the slice's authored night events (owner brief OB-2026-11-11 gameplay fun §5 "Occasional authored night
+# events"). Nights 2+ are a free-play continuation of the one-night slice; each event belongs to one night (its nodes'
+# NightEventPresence), on the quay, and offers a real choice with a consequence. None repeats: resolving it sets its
+# flags, which hide it. Every line is [PROPOSED] draft writing for the owner's review; the collector, the mission
+# warden and the coal lad are unnamed townsfolk, [PROPOSED]. State only through `story`; the only mutation is
+# do story.apply("csq_…"). Every response carries [#approach=...]. Run --import and the dialogue lint after editing.
+# Q-51: Adrian learns only what is in front of him; no line is a number. Q-18: no dates or weekdays.
+# M14 §4G (F2 voice pass): lines only. Marta keeps her run-on "love" voice; the collector is servile and exact; the warden
+# is churchy and polite; the coal lad talks like a frightened child. Ids, conditions and response openings kept.
+
+# Night 2: a handcart with its lamp unlit on the road by Draven's watch box. Its man is in the Anchor; it has come to collect
+# from a warehouse that no longer has anyone to sell. Reading the order learns who buys (Veyr, by the address); taking
+# the linchpin sends the buyer's man home empty, and costs Sable its word with whoever sent him.
+~ cart_without_lamps
+char_adrian: A handcart left in the road, its lamp unlit and a blanket folded in the bed. Its man is in the Anchor.
+char_adrian: Nobody leaves a cart dark on a lit quay unless they mean to be gone before anyone looks.
+char_adrian: A folded paper under the strap on the handle. An order, by the look of it.
+- Read the order where it lies. [#approach=investigative]
+	do story.apply("csq_event_cart_read")
+	char_adrian: 'Collect from the east quay. One, kept well. Deliver to the house with the blue lamp.' No name to it.
+	char_adrian: A blue lamp in the Heights. Veyr's hill. Somebody up there still thinks the Factor delivers.
+- Pocket the linchpin. Let him go home empty-handed. [#approach=intimidating]
+	do story.apply("csq_event_cart_pinned")
+	char_adrian: He'll walk home with nothing to show, and whoever sent him will wonder what Sable's word is worth.
+- Leave it. [#approach=diplomatic]
+	char_adrian: Not tonight. Whatever he came to collect isn't there any more.
+=> END
+
+# Night 3: Sable's counting-house calls in the quay's small debts, and its collector is at the fishwife's stall.
+# Striking her name protects her (her own flag; the collector goes); reading his book shows how far Sable is squeezing
+# Lowtown (intelligence on Sable), and Marta pays.
+~ debt_collector
+char_slice_collector: Sable's counting-house, madam. The stall's owing and the house is calling everything in tonight.
+char_slice_fishwife: Love, I've sold a handful of herring since dark and the cats had the rest. Count them yourself. [#face=grim]
+char_slice_collector: I count what's written. You're written. [#face=sly]
+- Strike her name out. Her debt is settled. [#approach=intimidating]
+	do story.apply("csq_event_debt_struck")
+	char_slice_collector: Settled. As the gentleman says. I'll tell the house a gentleman settled it. [#face=afraid]
+	char_slice_fishwife: I won't forget that, love, and nor will the cats. [#face=warm]
+- Let me see that book first. [#approach=investigative]
+	do story.apply("csq_event_debt_read")
+	char_adrian: Half the quay is in here. Hanne's net shed. The Anchor's cellar. The chandler under my own floor.
+	char_adrian: Sable is squeezing all of Lowtown to cover what it lost. I hand the book back. Marta pays.
+	char_slice_fishwife: That's my supper gone, then. Go on, love. It's not your debt. [#face=grim]
+- Not my business. [#approach=diplomatic]
+	char_slice_fishwife: No, love, it's mine. It's always mine. [#face=grim]
+=> END
+
+# Night 4: the mission's coal lad is missing. The warden asks at the mission door; the lad hides in the boarded house's
+# doorway (Senses hear his heart). Taking him straight home is a kindness; asking what he saw first frightens him but
+# tells Adrian that Sable's men are watching the boat off their gate (it starts the boat lead).
+~ warden
+if story.has_flag("flag_event_lad_home"):
+	char_slice_warden: He's by the stove with soup, and he'll not fetch coal after dark again. Bless you, sir. [#face=warm]
+	=> END
+if story.has_flag("flag_event_lad_asked"):
+	char_slice_warden: Anything? He's small for his age. He hides when he's frightened. [#face=afraid]
+	=> END
+if story.has_flag("flag_contact_hanne_mission"):
+	char_slice_warden: Mr Vale. Hanne's friend, the one with the back room. I'd not ask, only I've no one else to.
+char_slice_warden: Sir. You haven't seen a lad with a coal scuttle? He went for the mission's coal at dark and he's not back.
+char_slice_warden: Men on the quay stop every lad and ask about strangers. He came back white last time. [#face=afraid]
+- I'll look for him. [#approach=empathetic]
+	do story.apply("csq_event_lad_asked")
+	char_adrian: Somewhere close and dark, where he can still see the mission's lamp.
+- Not now. [#approach=diplomatic]
+	char_slice_warden: No. No, of course. I'll keep the lamp in the window.
+=> END
+
+~ coal_lad
+char_slice_coal_lad: Don't! Oh. You're not one of them. [#face=afraid]
+char_slice_coal_lad: Two of Sable's men had me by the scuttle. 'Seen anyone new by the warehouse?' I said no and ran.
+- Come on. The warden's keeping a lamp lit for you. [#approach=empathetic]
+	do story.apply("csq_event_lad_home")
+	char_slice_coal_lad: You'll walk me? Right to the door? [#face=afraid]
+	char_adrian: Right to the door. Leave the scuttle. Nobody's counting coal tonight.
+- What else did they ask you? [#approach=investigative]
+	do story.apply("csq_event_lad_heard")
+	char_slice_coal_lad: If I'd seen anybody go near the boat. The dark one off their gate. They watch it all night. [#face=afraid]
+	char_adrian: All night, for a boat that never sails. Come on. I'll walk you to the door.
+=> END

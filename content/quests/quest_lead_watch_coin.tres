@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quests/approach_data.gd" id="1_2rfmh"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_o54ae"]
+[ext_resource type="Script" path="res://systems/quests/objective_data.gd" id="3_rmkcf"]
+[ext_resource type="Script" path="res://systems/quests/quest_data.gd" id="4_0bork"]
+
+[sub_resource type="Resource" id="Resource_lvecm"]
+script = ExtResource("3_rmkcf")
+id = &"obj_lead_coin_listen"
+description = "Listen at the Anchor's lit window, east of its door."
+map_place = &"place_anchor"
+
+[sub_resource type="Resource" id="Resource_60ibf"]
+script = ExtResource("3_rmkcf")
+id = &"obj_lead_coin_proof"
+description = "Find what Sable pays the watch with. Draven's box stands empty while he drinks."
+map_place = &"place_watch_box"
+
+[sub_resource type="Resource" id="Resource_2rfmh"]
+script = ExtResource("3_rmkcf")
+id = &"obj_lead_coin_roll"
+description = "See whether Sable's own books pay the watch. The counting room keeps the wages."
+map_place = &"place_warehouse"
+
+[sub_resource type="Resource" id="Resource_je3d4"]
+script = ExtResource("3_rmkcf")
+id = &"obj_lead_coin_decide"
+description = "Decide what the proof is for: hold it over him, or let his sergeant find it."
+map_place = &"place_watch_box"
+
+[sub_resource type="Resource" id="Resource_gants"]
+script = ExtResource("2_o54ae")
+subject = &"flag_slice_active"
+
+[resource]
+script = ExtResource("4_0bork")
+id = &"quest_lead_watch_coin"
+title = "The watchman's coin"
+summary = "Whether Sable pays Draven's watch on the quay."
+kind = &"lead"
+lead_heard = "Through the Anchor's window: Draven's watchman and one of Sable's men, settling up like old friends."
+lead_why = "If Sable pays the watch, the watch sees nothing Sable doesn't want seen. Proof of it is worth holding."
+lead_where = "Draven's watch box stands empty while he drinks. Whatever Sable pays him with may be there. Sable's own books would show it too."
+outcome_words = Dictionary[StringName, String]({
+&"exposed": "Proven and passed on: the tag hangs in Draven's box for his sergeant. Sable has lost its ear in the watch.",
+&"leverage": "Proven: Sable pays Draven's watchman. I keep the proof, and he knows I have it."
+})
+main_story = false
+start_conditions = Array[ExtResource("2_o54ae")]([SubResource("Resource_gants")])
+objectives = Array[ExtResource("3_rmkcf")]([SubResource("Resource_lvecm"), SubResource("Resource_60ibf"), SubResource("Resource_2rfmh"), SubResource("Resource_je3d4")])
+outcomes = Array[StringName]([&"leverage", &"exposed"])

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bmgk7e0uajmhc"
+path="res://.godot/imported/slice_night_events.dialogue-304ac23672c208096f435f858ebb2fc8.tres"
+
+[deps]
+
+source_file="res://content/dialogue/slice_night_events.dialogue"
+dest_files=["res://.godot/imported/slice_night_events.dialogue-304ac23672c208096f435f858ebb2fc8.tres"]
+
+[params]
+
+defaults=true

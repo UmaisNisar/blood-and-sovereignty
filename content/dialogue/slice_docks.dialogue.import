@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dw3hbw1ebbu71"
+path="res://.godot/imported/slice_docks.dialogue-1da54d005eeac0c5a4c8255c436935bd.tres"
+
+[deps]
+
+source_file="res://content/dialogue/slice_docks.dialogue"
+dest_files=["res://.godot/imported/slice_docks.dialogue-1da54d005eeac0c5a4c8255c436935bd.tres"]
+
+[params]
+
+defaults=true

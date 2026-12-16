@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_56pe1"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_6ol8d"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_ofx0l"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_dckq1"]
+
+[sub_resource type="Resource" id="Resource_212gb"]
+script = ExtResource("4_dckq1")
+type = 6
+subject = &"quest_lead_grey_cart"
+
+[sub_resource type="Resource" id="Resource_gv8vi"]
+script = ExtResource("4_dckq1")
+subject = &"flag_lead_grey_cart_slate"
+
+[sub_resource type="Resource" id="Resource_0khlq"]
+script = ExtResource("4_dckq1")
+type = 7
+subject = &"quest_lead_grey_cart"
+value = &"obj_lead_cart_slate"
+
+[resource]
+script = ExtResource("3_ofx0l")
+id = &"csq_lead_cart_slate"
+story_effects = Array[ExtResource("4_dckq1")]([SubResource("Resource_212gb"), SubResource("Resource_gv8vi"), SubResource("Resource_0khlq")])

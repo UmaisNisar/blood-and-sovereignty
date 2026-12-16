@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_pgxgd"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_kxsun"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_23iuq"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_6l6vf"]
+
+[sub_resource type="Resource" id="Resource_o802l"]
+script = ExtResource("1_pgxgd")
+intent = 2
+note = "A passer-by hurt when the ambush on the test lieutenant turned loud (greybox)."
+
+[sub_resource type="Resource" id="Resource_hnbby"]
+script = ExtResource("2_kxsun")
+type = 5
+subject = &"kf_demo_lieutenant"
+
+[sub_resource type="Resource" id="Resource_e6iur"]
+script = ExtResource("2_kxsun")
+type = 13
+family = &"family_draven"
+value = &"adrian"
+
+[sub_resource type="Resource" id="Resource_h2vwd"]
+script = ExtResource("2_kxsun")
+type = 4
+subject = &"butcher"
+amount = 2
+
+[sub_resource type="Resource" id="Resource_6d8uy"]
+script = ExtResource("4_6l6vf")
+subject = &"flag_demo_lieutenant_dead"
+
+[resource]
+script = ExtResource("3_23iuq")
+id = &"csq_demo_lieutenant_killed_loud"
+story_effects = Array[ExtResource("4_6l6vf")]([SubResource("Resource_6d8uy")])
+political_effects = Array[ExtResource("2_kxsun")]([SubResource("Resource_hnbby"), SubResource("Resource_e6iur"), SubResource("Resource_h2vwd")])
+harm = Array[ExtResource("1_pgxgd")]([SubResource("Resource_o802l")])

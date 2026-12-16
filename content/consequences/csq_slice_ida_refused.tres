@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_0tw2c"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_uhraf"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_7ap4a"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_cxw1k"]
+
+[sub_resource type="Resource" id="Resource_wmkx4"]
+script = ExtResource("4_cxw1k")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_5wwfd"]
+script = ExtResource("4_cxw1k")
+type = 11
+subject = &"recruit_slice_ida"
+value = &"refused"
+
+[sub_resource type="Resource" id="Resource_x8n6g"]
+script = ExtResource("4_cxw1k")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_ida"
+
+[resource]
+script = ExtResource("3_7ap4a")
+id = &"csq_slice_ida_refused"
+story_effects = Array[ExtResource("4_cxw1k")]([SubResource("Resource_wmkx4"), SubResource("Resource_5wwfd"), SubResource("Resource_x8n6g")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_xu7ex"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_31gr7"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_gkg16"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_bdpsu"]
+
+[sub_resource type="Resource" id="Resource_l20xt"]
+script = ExtResource("2_31gr7")
+type = 10
+family = &"family_draven"
+
+[sub_resource type="Resource" id="Resource_eohr8"]
+script = ExtResource("2_31gr7")
+type = 4
+subject = &"architect"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_tfqwl"]
+script = ExtResource("4_bdpsu")
+subject = &"flag_lead_watch_coin_leverage"
+
+[sub_resource type="Resource" id="Resource_5sml5"]
+script = ExtResource("4_bdpsu")
+type = 9
+subject = &"quest_lead_watch_coin"
+value = &"leverage"
+
+[sub_resource type="Resource" id="Resource_louby"]
+script = ExtResource("4_bdpsu")
+type = 7
+subject = &"quest_lead_watch_coin"
+value = &"obj_lead_coin_decide"
+
+[resource]
+script = ExtResource("3_gkg16")
+id = &"csq_lead_coin_leverage"
+story_effects = Array[ExtResource("4_bdpsu")]([SubResource("Resource_tfqwl"), SubResource("Resource_5sml5"), SubResource("Resource_louby")])
+political_effects = Array[ExtResource("2_31gr7")]([SubResource("Resource_l20xt"), SubResource("Resource_eohr8")])

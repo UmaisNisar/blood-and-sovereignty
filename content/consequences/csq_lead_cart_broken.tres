@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_lduuj"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_wl3e8"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_ujoqy"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_lfu6w"]
+
+[sub_resource type="Resource" id="Resource_24vjn"]
+script = ExtResource("2_wl3e8")
+type = 1
+family = &"family_sable"
+subject = &"resources"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_5n7mq"]
+script = ExtResource("4_lfu6w")
+subject = &"flag_lead_grey_cart_broken"
+
+[sub_resource type="Resource" id="Resource_65ipp"]
+script = ExtResource("4_lfu6w")
+type = 9
+subject = &"quest_lead_grey_cart"
+value = &"broken"
+
+[sub_resource type="Resource" id="Resource_7g0va"]
+script = ExtResource("4_lfu6w")
+type = 7
+subject = &"quest_lead_grey_cart"
+value = &"obj_lead_cart_decide"
+
+[resource]
+script = ExtResource("3_ujoqy")
+id = &"csq_lead_cart_broken"
+story_effects = Array[ExtResource("4_lfu6w")]([SubResource("Resource_5n7mq"), SubResource("Resource_65ipp"), SubResource("Resource_7g0va")])
+political_effects = Array[ExtResource("2_wl3e8")]([SubResource("Resource_24vjn")])

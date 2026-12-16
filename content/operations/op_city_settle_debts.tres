@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_ko48c"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_8fusq"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_f14fa"]
+
+[sub_resource type="Resource" id="Resource_ue22c"]
+script = ExtResource("2_8fusq")
+report_text = "{who} paid the quay's small debts at Sable's counting-house, in coin, and asked for no receipt."
+money = -20
+consequence = &"csq_city_contact_quay_debts_paid"
+
+[sub_resource type="Resource" id="Resource_34top"]
+script = ExtResource("2_8fusq")
+result = &"partial"
+report_text = "{who} reached the counting-house as it shut and paid what could be paid through the grille."
+money = -20
+consequence = &"csq_city_contact_quay_debts_paid"
+
+[sub_resource type="Resource" id="Resource_muspp"]
+script = ExtResource("2_8fusq")
+result = &"failure"
+report_text = "The counting-house wouldn't take {who}'s coin. Somebody there wanted a name."
+notoriety = 2
+
+[sub_resource type="Resource" id="Resource_ghn0n"]
+script = ExtResource("1_ko48c")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_a5ken"]
+script = ExtResource("1_ko48c")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_u5fum"]
+script = ExtResource("1_ko48c")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_gxf3i"]
+script = ExtResource("1_ko48c")
+subject = &"flag_contact_quay_debts_paid"
+negate = true
+
+[resource]
+script = ExtResource("3_f14fa")
+id = &"op_city_settle_debts"
+title = "Pay the quay's debts"
+briefing = "Send someone to Sable's counting-house with your money, to pay the small debts the Factor is squeezing out of the quay.
+Why: the lightermen are paying for the Factor's losses, and the quay has stopped talking to anyone.
+Known: the counting-house takes coin from anyone and asks no names.
+Risk: it costs you money, and nothing else. Nobody needs to know who paid."
+template = 4
+objective = &"win_trust"
+requirements = Array[ExtResource("1_ko48c")]([SubResource("Resource_ghn0n"), SubResource("Resource_a5ken"), SubResource("Resource_u5fum"), SubResource("Resource_gxf3i")])
+outcomes = Array[ExtResource("2_8fusq")]([SubResource("Resource_ue22c"), SubResource("Resource_34top"), SubResource("Resource_muspp")])

@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_8lei4"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_eebe6"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_5con5"]
+
+[sub_resource type="Resource" id="Resource_xhfld"]
+script = ExtResource("2_eebe6")
+report_text = "The Sable warehouse stands open, and the people it held are home."
+notoriety = 5
+consequence = &"csq_slice_dawn_marker"
+
+[sub_resource type="Resource" id="Resource_v2w0b"]
+script = ExtResource("2_eebe6")
+result = &"partial"
+report_text = "The people from the Sable hold are home. The Factor is still at his books."
+notoriety = 5
+consequence = &"csq_slice_night_partial"
+
+[sub_resource type="Resource" id="Resource_btb6q"]
+script = ExtResource("2_eebe6")
+result = &"failure"
+report_text = "The Sable warehouse still holds its people."
+consequence = &"csq_slice_dawn_marker"
+
+[sub_resource type="Resource" id="Resource_osb11"]
+script = ExtResource("1_8lei4")
+subject = &"flag_slice_captives_freed"
+
+[sub_resource type="Resource" id="Resource_od25u"]
+script = ExtResource("1_8lei4")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_mln8r"]
+script = ExtResource("1_8lei4")
+subject = &"flag_slice_briefing_pending"
+negate = true
+
+[sub_resource type="Resource" id="Resource_2sqw7"]
+script = ExtResource("1_8lei4")
+type = 4
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"completed"])
+
+[resource]
+script = ExtResource("3_5con5")
+id = &"op_slice_warehouse"
+title = "The Sable warehouse"
+briefing = "Get the people Sable holds in its east-end warehouse out before a boat takes them.
+Why: Hanne's brother Bram is among them, and the Factor's true book names every buyer.
+Known: The quay watch is Draven's, and it drinks with Sable's men.
+Risk: Nobody knows how many are held, when the boat comes, or where the canal way in is. The letter could be bait."
+template = 1
+objective = &"rescue"
+location_id = &"loc_slice_docks"
+requirements = Array[ExtResource("1_8lei4")]([SubResource("Resource_od25u"), SubResource("Resource_mln8r")])
+start_consequence = &"csq_slice_op_start"
+success_conditions = Array[ExtResource("1_8lei4")]([SubResource("Resource_2sqw7")])
+progress_conditions = Array[ExtResource("1_8lei4")]([SubResource("Resource_osb11")])
+outcomes = Array[ExtResource("2_eebe6")]([SubResource("Resource_xhfld"), SubResource("Resource_v2w0b"), SubResource("Resource_btb6q")])

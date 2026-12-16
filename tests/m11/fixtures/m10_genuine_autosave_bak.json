@@ -1,0 +1,58 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_hq",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {},
+		"choices": [
+			{
+				"night": 1,
+				"source": "char_demo_recruit",
+				"tag": "kept_word"
+			}
+		],
+		"counters": {},
+		"flags": [],
+		"items": [],
+		"night": 1
+	},
+	"game_version": "0.1.0",
+	"headquarters": {
+		"blood_reserve": 30,
+		"facilities": [],
+		"money": 30,
+		"notoriety": 0
+	},
+	"night_cycle": {
+		"clock": {
+			"running": false,
+			"seconds_left": 480
+		},
+		"phase": "dusk",
+		"plan": {
+			"assignee": "recruit_demo_recruit",
+			"assignment": "op_demo_restock_reserve",
+			"operation": ""
+		},
+		"records": {}
+	},
+	"playtime_seconds": 3,
+	"quests": {},
+	"roster": {
+		"recruit_demo_recruit": {
+			"consent": true,
+			"lost_reason": "",
+			"loyalty": 60,
+			"nights_left": 0,
+			"state": "recruited",
+			"turning_failed": false,
+			"warned": false
+		}
+	},
+	"save_version": 5,
+	"saved_at": "2026-11-03T03:20:34Z",
+	"vitals": {
+		"blood": 100
+	}
+}

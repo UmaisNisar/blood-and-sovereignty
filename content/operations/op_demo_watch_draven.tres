@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_1mw2x"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_1wjs5"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_alg5x"]
+
+[sub_resource type="Resource" id="Resource_fkerd"]
+script = ExtResource("2_1wjs5")
+report_text = "{who} watched House Draven's barracks all night. For a few nights you will know the house well."
+consequence = &"csq_demo_draven_watched"
+
+[sub_resource type="Resource" id="Resource_dpk11"]
+script = ExtResource("2_1wjs5")
+result = &"partial"
+report_text = "{who} saw enough of House Draven's barracks to be sure of a few things."
+consequence = &"csq_demo_draven_glimpsed"
+
+[sub_resource type="Resource" id="Resource_8cff6"]
+script = ExtResource("2_1wjs5")
+result = &"failure"
+report_text = "{who} was seen near the barracks and had to leave before learning anything."
+notoriety = 5
+
+[sub_resource type="Resource" id="Resource_vnrnw"]
+script = ExtResource("1_1mw2x")
+subject = &"flag_slice_active"
+negate = true
+
+[resource]
+script = ExtResource("3_alg5x")
+id = &"op_demo_watch_draven"
+title = "Watch House Draven (greybox)"
+briefing = "Whoever goes watches the barracks through the night and learns how House Draven really stands."
+template = 4
+objective = &"watch"
+requirements = Array[ExtResource("1_1mw2x")]([SubResource("Resource_vnrnw")])
+repeatable = true
+difficulty = 2
+outcomes = Array[ExtResource("2_1wjs5")]([SubResource("Resource_fkerd"), SubResource("Resource_dpk11"), SubResource("Resource_8cff6")])

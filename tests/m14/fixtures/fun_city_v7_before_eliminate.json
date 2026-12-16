@@ -1,0 +1,222 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_hq",
+		"spawn_id": "rest"
+	},
+	"factions": {
+		"attacks": [],
+		"civilian_harm": 0,
+		"event_nights": {
+			"fe_slice_quiet_morning": 0,
+			"fe_slice_sable_prices_killer": 0
+		},
+		"families": {
+			"family_draven": {
+				"attributes": {
+					"influence": 2,
+					"intelligence": 2,
+					"military": 5,
+					"resources": 3,
+					"stability": 3
+				},
+				"blows": [],
+				"crises": {
+					"isolated": 0
+				},
+				"disruptions": [],
+				"double_agent": false,
+				"head": {
+					"generation": 1,
+					"nights_left": 0,
+					"state": "present"
+				},
+				"informant": false,
+				"last_intel_night": -1,
+				"last_recovery_night": 0,
+				"standing": "unaware"
+			},
+			"family_morvane": {
+				"attributes": {
+					"influence": 3,
+					"intelligence": 3,
+					"military": 3,
+					"resources": 3,
+					"stability": 2
+				},
+				"blows": [],
+				"crises": {},
+				"disruptions": [],
+				"double_agent": false,
+				"head": {
+					"generation": 1,
+					"nights_left": 0,
+					"state": "present"
+				},
+				"informant": false,
+				"last_intel_night": -1,
+				"last_recovery_night": 0,
+				"standing": "unaware"
+			},
+			"family_sable": {
+				"attributes": {
+					"influence": 2,
+					"intelligence": 5,
+					"military": 3,
+					"resources": 2,
+					"stability": 1
+				},
+				"blows": [
+					{
+						"amount": 2,
+						"night": 0
+					},
+					{
+						"amount": 1,
+						"night": 0
+					}
+				],
+				"crises": {},
+				"disruptions": [],
+				"double_agent": false,
+				"head": {
+					"generation": 1,
+					"nights_left": 0,
+					"state": "present"
+				},
+				"informant": false,
+				"last_intel_night": -1,
+				"last_recovery_night": 0,
+				"standing": "watchful"
+			},
+			"family_veyr": {
+				"attributes": {
+					"influence": 5,
+					"intelligence": 3,
+					"military": 2,
+					"resources": 4,
+					"stability": 3
+				},
+				"blows": [],
+				"crises": {},
+				"disruptions": [],
+				"double_agent": false,
+				"head": {
+					"generation": 1,
+					"nights_left": 0,
+					"state": "present"
+				},
+				"informant": false,
+				"last_intel_night": -1,
+				"last_recovery_night": 0,
+				"standing": "unaware"
+			}
+		},
+		"figures": {
+			"kf_demo_lieutenant": {
+				"nights_left": 0,
+				"replacement": "",
+				"state": "present",
+				"taken": {}
+			},
+			"kf_slice_factor": {
+				"nights_left": 5,
+				"replacement": "",
+				"state": "vacant",
+				"taken": {
+					"resources": 2
+				},
+				"was_compromised": false
+			}
+		},
+		"harm_band": "none",
+		"queue": [],
+		"relations": {
+			"family_draven|family_morvane": "distrustful",
+			"family_draven|family_sable": "hostile",
+			"family_draven|family_veyr": "distrustful",
+			"family_morvane|family_sable": "cooperative",
+			"family_morvane|family_veyr": "cooperative",
+			"family_sable|family_veyr": "neutral"
+		},
+		"reputation": {
+			"architect": 0,
+			"butcher": 2,
+			"diplomat": 0,
+			"ghost": 1
+		},
+		"rumour_nights": {}
+	},
+	"game_state": {
+		"attitudes": {
+			"char_slice_ida": "cooperative"
+		},
+		"choices": [],
+		"counters": {},
+		"flags": [
+			"flag_read_item_slice_casebook_page",
+			"flag_read_item_slice_contact_note",
+			"flag_read_item_slice_ledger_entry",
+			"flag_slice_active",
+			"flag_slice_captives_freed",
+			"flag_slice_dawn_passed",
+			"flag_slice_factor_dead",
+			"flag_slice_heard_hanne"
+		],
+		"items": [
+			"item_slice_casebook_page",
+			"item_slice_contact_note",
+			"item_slice_ledger",
+			"item_slice_ledger_entry"
+		],
+		"night": 1
+	},
+	"game_version": "0.1.0",
+	"headquarters": {
+		"blood_reserve": 20,
+		"facilities": [],
+		"money": 30,
+		"notoriety": 0
+	},
+	"night_cycle": {
+		"clock": {
+			"running": false,
+			"seconds_left": 960
+		},
+		"phase": "dusk",
+		"plan": {
+			"assignee": "",
+			"assignment": "",
+			"operation": ""
+		},
+		"records": {}
+	},
+	"playtime_seconds": 61,
+	"quests": {
+		"quest_slice_factors_books": {
+			"approach": "sneak",
+			"objectives": [
+				"obj_slice_deal_with_factor",
+				"obj_slice_find_ledger",
+				"obj_slice_free_captives",
+				"obj_slice_hear_hanne",
+				"obj_slice_hear_ida",
+				"obj_slice_read_intel"
+			],
+			"outcome": "eliminate",
+			"status": "completed"
+		}
+	},
+	"roster": {
+		"recruit_slice_ida": {
+			"consent": false,
+			"lost_reason": "",
+			"loyalty": 50,
+			"nights_left": 0,
+			"state": "recruited",
+			"turning_failed": false,
+			"warned": false
+		}
+	},
+	"save_version": 7,
+	"saved_at": "2026-11-02T06:13:20Z"
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item_slice_ledger_entry"
+display_name = "A page copied from the ledger"
+kind = 2
+description = "The page that matters, copied out in my own hand before the book leaves it."
+purpose = "Proof of what the warehouse was for, whatever happens to the book itself."
+body = "Grain-shed lot, received. Six. Kept dry.
+Five to go on with the next boat. A buyer's mark beside each.
+The clerk: held, not for sale. To be settled by the house.
+Keepers paid. Gate paid.
+
+Page after page like it, in the same careful hand. Every sale. Every buyer's mark. Nothing ever crossed out."
+found_at = "Copied from the Factor's true ledger"

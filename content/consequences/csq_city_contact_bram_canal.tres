@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_0ajjc"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_cjord"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_cdwnt"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_dqwve"]
+
+[sub_resource type="Resource" id="Resource_4fae0"]
+script = ExtResource("2_cjord")
+type = 10
+family = &"family_sable"
+
+[sub_resource type="Resource" id="Resource_m8800"]
+script = ExtResource("4_dqwve")
+subject = &"flag_contact_bram_canal"
+
+[resource]
+script = ExtResource("3_cdwnt")
+id = &"csq_city_contact_bram_canal"
+story_effects = Array[ExtResource("4_dqwve")]([SubResource("Resource_m8800")])
+political_effects = Array[ExtResource("2_cjord")]([SubResource("Resource_4fae0")])

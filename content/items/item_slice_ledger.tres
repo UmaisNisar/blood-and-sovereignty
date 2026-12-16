@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item_slice_ledger"
+display_name = "The Factor's true ledger"
+description = "Every sale and every buyer, in one careful hand. The fair copies on the shelves leave all of it out."
+purpose = "My hold over the Factor. Show it to him, or plant it in Draven's watch box. The clerk wants it kept from Sable."
+found_at = "Under the false bottom of the Factor's pay desk"

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_d5ko7"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_tuupw"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_ltp6f"]
+
+[sub_resource type="Resource" id="Resource_mqwms"]
+script = ExtResource("2_tuupw")
+report_text = "{who} had a quiet word with Draven's watchman about his pewter tag. He named who else Sable pays on the quay, and said more than he meant to about Draven's own watch."
+consequence = &"csq_city_watchman_talks"
+
+[sub_resource type="Resource" id="Resource_30cjc"]
+script = ExtResource("2_tuupw")
+result = &"partial"
+report_text = "The watchman wouldn't talk to {who} in the open. He knows you hold his tag; he'll think about it."
+
+[sub_resource type="Resource" id="Resource_382wm"]
+script = ExtResource("2_tuupw")
+result = &"failure"
+report_text = "The watchman took fright at {who} and went to his sergeant. Draven's watch is curious about you now."
+notoriety = 3
+
+[sub_resource type="Resource" id="Resource_ft7ls"]
+script = ExtResource("1_d5ko7")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_reewy"]
+script = ExtResource("1_d5ko7")
+subject = &"flag_lead_watch_coin_leverage"
+
+[resource]
+script = ExtResource("3_ltp6f")
+id = &"op_city_watchman_talks"
+title = "Lean on the bought watchman"
+briefing = "Send someone to Draven's watchman with word that you hold his pewter tag, and ask who else Sable pays on the quay.
+Why: a man who knows you hold his receipt talks, about Sable and about his own watch.
+Known: he drinks at the Anchor with a Sable man, and keeps Sable's tag in Draven's box.
+Risk: pushed too hard, he runs to his sergeant, and Draven starts asking about you."
+template = 4
+objective = &"gather_intel"
+requirements = Array[ExtResource("1_d5ko7")]([SubResource("Resource_ft7ls"), SubResource("Resource_reewy")])
+difficulty = 2
+outcomes = Array[ExtResource("2_tuupw")]([SubResource("Resource_mqwms"), SubResource("Resource_30cjc"), SubResource("Resource_382wm")])

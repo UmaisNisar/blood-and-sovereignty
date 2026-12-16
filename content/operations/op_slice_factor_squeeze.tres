@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_ap6jq"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_bk1xq"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_dspnh"]
+
+[sub_resource type="Resource" id="Resource_rcjgc"]
+script = ExtResource("2_bk1xq")
+report_text = "{who} made it plain to the Factor who holds his ledger. He keeps his post now at someone else's pleasure."
+notoriety = 5
+consequence = &"csq_slice_blackmail"
+
+[sub_resource type="Resource" id="Resource_767m2"]
+script = ExtResource("2_bk1xq")
+result = &"partial"
+report_text = "{who} got as far as the Factor's door and no further. He knows someone has his book."
+
+[sub_resource type="Resource" id="Resource_hjl2k"]
+script = ExtResource("2_bk1xq")
+result = &"failure"
+report_text = "The Factor's men turned {who} away at the counting-house door. Then they started asking questions."
+notoriety = 5
+
+[sub_resource type="Resource" id="Resource_c5k70"]
+script = ExtResource("1_ap6jq")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_tclus"]
+script = ExtResource("1_ap6jq")
+subject = &"flag_slice_captives_freed"
+
+[sub_resource type="Resource" id="Resource_cybnk"]
+script = ExtResource("1_ap6jq")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail", &"frame", &"eliminate"])
+negate = true
+
+[sub_resource type="Resource" id="Resource_k3ys0"]
+script = ExtResource("1_ap6jq")
+type = 3
+subject = &"item_slice_ledger"
+
+[resource]
+script = ExtResource("3_dspnh")
+id = &"op_slice_factor_squeeze"
+title = "Squeeze the Factor"
+briefing = "Send someone to the Factor's counting-house to make it plain who holds his true ledger."
+template = 4
+objective = &"blackmail"
+requirements = Array[ExtResource("1_ap6jq")]([SubResource("Resource_c5k70"), SubResource("Resource_tclus"), SubResource("Resource_cybnk"), SubResource("Resource_k3ys0")])
+difficulty = 3
+outcomes = Array[ExtResource("2_bk1xq")]([SubResource("Resource_rcjgc"), SubResource("Resource_767m2"), SubResource("Resource_hjl2k")])

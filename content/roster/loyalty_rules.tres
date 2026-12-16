@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="LoyaltyRuleTable" format=3]
+
+[ext_resource type="Script" path="res://systems/roster/loyalty_rule_data.gd" id="1_rule"]
+[ext_resource type="Script" path="res://systems/roster/loyalty_rule_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="Rule_honesty_broke_deal"]
+script = ExtResource("1_rule")
+value = &"honesty"
+tag = &"broke_deal"
+change = -15
+
+[sub_resource type="Resource" id="Rule_honesty_kept_word"]
+script = ExtResource("1_rule")
+value = &"honesty"
+tag = &"kept_word"
+change = 10
+
+[sub_resource type="Resource" id="Rule_protects_humans_threatened_innocent"]
+script = ExtResource("1_rule")
+value = &"protects_humans"
+tag = &"threatened_innocent"
+change = -10
+
+[sub_resource type="Resource" id="Rule_protects_humans_civilian_harm_rose"]
+script = ExtResource("1_rule")
+value = &"protects_humans"
+tag = &"civilian_harm_rose"
+change = -10
+
+[sub_resource type="Resource" id="Rule_protects_humans_targeted_innocent"]
+script = ExtResource("1_rule")
+value = &"protects_humans"
+tag = &"targeted_innocent"
+change = -15
+
+[resource]
+script = ExtResource("2_table")
+rules = Array[ExtResource("1_rule")]([SubResource("Rule_honesty_broke_deal"), SubResource("Rule_honesty_kept_word"), SubResource("Rule_protects_humans_threatened_innocent"), SubResource("Rule_protects_humans_civilian_harm_rose"), SubResource("Rule_protects_humans_targeted_innocent")])

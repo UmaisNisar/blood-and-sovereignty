@@ -1,0 +1,304 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://ui/map/map_data.gd" id="1_map"]
+[ext_resource type="Script" path="res://ui/map/map_district_data.gd" id="2_district"]
+[ext_resource type="Script" path="res://ui/map/map_place_data.gd" id="3_place"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/gravenholm_map.png" id="4_art"]
+[ext_resource type="Texture2D" path="res://assets/ui/map/gravenholm_districts.png" id="7_mask"]
+
+[sub_resource type="Resource" id="dist_old_town"]
+script = ExtResource("2_district")
+id = &"dist_old_town"
+display_name = "Old Town"
+description = "The town's oldest streets and its heart, inside the old moat, now a tree-lined promenade: the great square, the cathedral, cafés and crooked lanes of houses."
+anchor = Vector2(180, 24)
+mask_colour = Color(0.9411764705882353, 0.6274509803921569, 0.2, 1)
+family = &"family_veyr"
+contested = true
+
+[sub_resource type="Resource" id="dist_heights"]
+script = ExtResource("2_district")
+id = &"dist_heights"
+display_name = "The Heights"
+description = "Mansions in walled gardens, a park and tree-lined avenues. Old money looks down from here."
+anchor = Vector2(36, 118)
+mask_colour = Color(0.7215686274509804, 0.1607843137254902, 0.23921568627450981, 1)
+family = &"family_veyr"
+rumoured = true
+
+[sub_resource type="Resource" id="dist_lowtown"]
+script = ExtResource("2_district")
+id = &"dist_lowtown"
+display_name = "The Lowtown Docks"
+description = "Canals, warehouses, taverns and terraced streets round the harbour. People go missing here more than anywhere."
+anchor = Vector2(68, 187)
+mask_colour = Color(0.23921568627450981, 0.3215686274509804, 0.47058823529411764, 1)
+family = &"family_sable"
+rumoured = true
+confirm_flag = &"flag_visited_loc_slice_warehouse"
+
+[sub_resource type="Resource" id="dist_garrison"]
+script = ExtResource("2_district")
+id = &"dist_garrison"
+display_name = "The Garrison Quarter"
+description = "The town watch, the barracks and the fort on the headland. Drill by day, shut doors by night."
+anchor = Vector2(342, 173)
+mask_colour = Color(0.3686274509803922, 0.5490196078431373, 0.41568627450980394, 1)
+family = &"family_draven"
+rumoured = true
+
+[sub_resource type="Resource" id="dist_scholars_hill"]
+script = ExtResource("2_district")
+id = &"dist_scholars_hill"
+display_name = "Scholars' Hill"
+description = "The university, the observatory and the asylum, up above the smoke."
+anchor = Vector2(278, 14)
+mask_colour = Color(0.5137254901960784, 0.592156862745098, 0.7215686274509804, 1)
+family = &"family_morvane"
+
+[sub_resource type="Resource" id="place_cathedral"]
+script = ExtResource("3_place")
+id = &"place_cathedral"
+display_name = "The cathedral"
+description = "Its twin spires stand over the square. The bells carry to the harbour."
+district = &"dist_old_town"
+position = Vector2(205, 59)
+footprint = Rect2(186, 37, 39, 45)
+drawn = true
+
+[sub_resource type="Resource" id="place_market"]
+script = ExtResource("3_place")
+id = &"place_market"
+display_name = "The great square"
+description = "The heart of Gravenholm: market stalls round the fountain over the old well, cafés under striped awnings, the cathedral above. Everyone passes through it sooner or later."
+district = &"dist_old_town"
+position = Vector2(205, 103)
+footprint = Rect2(170, 82, 70, 42)
+drawn = true
+
+[sub_resource type="Resource" id="place_newspaper"]
+script = ExtResource("3_place")
+id = &"place_newspaper"
+display_name = "The newspaper office"
+description = "The paper Adrian wrote for, in another life."
+district = &"dist_old_town"
+position = Vector2(249, 91)
+footprint = Rect2(241, 76, 17, 30)
+drawn = true
+
+[sub_resource type="Resource" id="place_council"]
+script = ExtResource("3_place")
+id = &"place_council"
+display_name = "The town council"
+description = "Where Gravenholm is governed, on paper."
+district = &"dist_heights"
+position = Vector2(109, 32)
+footprint = Rect2(92, 11, 35, 42)
+drawn = true
+
+[sub_resource type="Resource" id="place_opera"]
+script = ExtResource("3_place")
+id = &"place_opera"
+display_name = "The opera house"
+description = "A dome over a colonnade, and the best-dressed crowd in town."
+district = &"dist_heights"
+position = Vector2(70, 75)
+footprint = Rect2(50, 57, 41, 36)
+drawn = true
+
+[sub_resource type="Resource" id="place_watch_house"]
+script = ExtResource("3_place")
+id = &"place_watch_house"
+display_name = "The watch house"
+description = "Headquarters of the town watch."
+district = &"dist_garrison"
+position = Vector2(278, 116)
+footprint = Rect2(268, 107, 20, 19)
+drawn = true
+
+[sub_resource type="Resource" id="place_barracks"]
+script = ExtResource("3_place")
+id = &"place_barracks"
+display_name = "The barracks"
+description = "Soldiers' quarters round a parade ground."
+district = &"dist_garrison"
+position = Vector2(321, 131)
+footprint = Rect2(288, 106, 66, 51)
+drawn = true
+
+[sub_resource type="Resource" id="place_university"]
+script = ExtResource("3_place")
+id = &"place_university"
+display_name = "The university"
+description = "Lecture halls, libraries and lamps that burn all night."
+district = &"dist_scholars_hill"
+position = Vector2(289, 44)
+footprint = Rect2(262, 23, 54, 42)
+drawn = true
+
+[sub_resource type="Resource" id="place_observatory"]
+script = ExtResource("3_place")
+id = &"place_observatory"
+display_name = "The observatory"
+description = "A pale dome on the hilltop, its shutter open on clear nights."
+district = &"dist_scholars_hill"
+position = Vector2(354, 19)
+footprint = Rect2(344, 10, 20, 19)
+drawn = true
+
+[sub_resource type="Resource" id="place_asylum"]
+script = ExtResource("3_place")
+id = &"place_asylum"
+display_name = "The asylum"
+description = "High walls on the far side of the hill. Visitors are not encouraged."
+district = &"dist_scholars_hill"
+position = Vector2(373, 68)
+footprint = Rect2(350, 42, 47, 53)
+drawn = true
+
+[sub_resource type="Resource" id="place_bank"]
+script = ExtResource("3_place")
+id = &"place_bank"
+display_name = "The bank"
+description = "Pillars and polished brass. The town's money sleeps here, and so do its debts."
+district = &"dist_heights"
+position = Vector2(113, 89)
+footprint = Rect2(100, 78, 27, 22)
+drawn = true
+
+[sub_resource type="Resource" id="place_fort"]
+script = ExtResource("3_place")
+id = &"place_fort"
+display_name = "The fort"
+description = "Star-shaped walls on the headland, guarding the harbour mouth."
+district = &"dist_garrison"
+position = Vector2(257, 201)
+footprint = Rect2(237, 187, 40, 29)
+drawn = true
+
+[sub_resource type="Resource" id="place_hq"]
+script = ExtResource("3_place")
+id = &"place_hq"
+display_name = "Home, above the chandler's"
+description = "A rented upper room above a chandler's shop. Warm, quiet, and his."
+district = &"dist_lowtown"
+position = Vector2(66, 158)
+footprint = Rect2(62, 152, 9, 13)
+location_id = &"loc_demo_hq"
+known_flag = &"flag_slice_active"
+home = true
+
+[sub_resource type="Resource" id="place_warehouse"]
+script = ExtResource("3_place")
+id = &"place_warehouse"
+display_name = "Sable warehouse"
+description = "Where Sable keeps the people it means to sell, and its books."
+district = &"dist_lowtown"
+position = Vector2(105, 158)
+footprint = Rect2(90, 151, 30, 14)
+location_id = &"loc_slice_warehouse"
+known_flag = &"flag_visited_loc_slice_warehouse"
+
+[sub_resource type="Resource" id="place_quay"]
+script = ExtResource("3_place")
+id = &"place_quay"
+display_name = "Lowtown quay"
+description = "Boats, nets and cranes along the basin. Busy by day, watchful by night."
+district = &"dist_lowtown"
+position = Vector2(70, 166)
+footprint = Rect2(40, 165, 60, 3)
+location_id = &"loc_slice_docks"
+known_flag = &"flag_slice_active"
+
+[sub_resource type="Resource" id="place_watch_box"]
+script = ExtResource("3_place")
+id = &"place_watch_box"
+display_name = "Draven's watch box"
+description = "The town watch's box on the quay, with Draven's plate on its door."
+district = &"dist_lowtown"
+position = Vector2(73, 165)
+footprint = Rect2(72, 163, 3, 5)
+known_flag = &"flag_visited_loc_slice_docks"
+
+[sub_resource type="Resource" id="place_cafes"]
+script = ExtResource("3_place")
+id = &"place_cafes"
+display_name = "The cafés on the square"
+description = "Coffee, cards and newspapers under striped awnings. Half the town's gossip starts at these tables."
+district = &"dist_old_town"
+position = Vector2(205, 131)
+footprint = Rect2(177, 125, 56, 12)
+
+[sub_resource type="Resource" id="place_old_lanes"]
+script = ExtResource("3_place")
+id = &"place_old_lanes"
+display_name = "The old lanes"
+description = "Narrow houses leaning over crooked lanes, washing strung between them. Families have lived here for centuries."
+district = &"dist_old_town"
+position = Vector2(162, 104)
+footprint = Rect2(154, 84, 17, 41)
+
+[sub_resource type="Resource" id="place_hospital"]
+script = ExtResource("3_place")
+id = &"place_hospital"
+display_name = "The town hospital"
+description = "A long ward block below the university. The doctors teach as they work, and its night bell answers for the whole town."
+district = &"dist_scholars_hill"
+position = Vector2(296, 87)
+footprint = Rect2(266, 77, 60, 20)
+drawn = true
+
+[sub_resource type="Resource" id="place_fish_market"]
+script = ExtResource("3_place")
+id = &"place_fish_market"
+display_name = "The fish market"
+description = "Slabs, scales and shouting at first light, where the boats come in. By night it smells of brine and tar."
+district = &"dist_lowtown"
+position = Vector2(110, 175)
+footprint = Rect2(100, 170, 21, 11)
+
+[sub_resource type="Resource" id="place_terraces"]
+script = ExtResource("3_place")
+id = &"place_terraces"
+display_name = "The canal terraces"
+description = "Rows of narrow houses along the canals, where the dock families live. Lamps in the windows until late."
+district = &"dist_lowtown"
+position = Vector2(14, 159)
+footprint = Rect2(2, 153, 25, 12)
+known_flag = &"flag_slice_active"
+
+[sub_resource type="Resource" id="place_anchor"]
+script = ExtResource("3_place")
+id = &"place_anchor"
+display_name = "The Anchor"
+description = "A tavern on the quay with a warm window and a long memory. Sailors, lightermen and whoever is buying."
+district = &"dist_lowtown"
+position = Vector2(52, 158)
+footprint = Rect2(44, 152, 16, 12)
+known_flag = &"flag_visited_loc_slice_docks"
+
+[sub_resource type="Resource" id="place_mission"]
+script = ExtResource("3_place")
+id = &"place_mission"
+display_name = "The seamen's mission"
+description = "A porch, a bench and a lamp left burning for anyone off the boats with nowhere else to go."
+district = &"dist_lowtown"
+position = Vector2(37, 159)
+footprint = Rect2(32, 153, 10, 12)
+known_flag = &"flag_visited_loc_slice_docks"
+
+[resource]
+script = ExtResource("1_map")
+size = Vector2i(400, 224)
+illustration = ExtResource("4_art")
+mask = ExtResource("7_mask")
+districts = Array[ExtResource("2_district")]([SubResource("dist_old_town"), SubResource("dist_heights"), SubResource("dist_lowtown"), SubResource("dist_garrison"), SubResource("dist_scholars_hill")])
+places = Array[ExtResource("3_place")]([SubResource("place_cathedral"), SubResource("place_market"), SubResource("place_newspaper"), SubResource("place_council"), SubResource("place_opera"), SubResource("place_bank"), SubResource("place_watch_house"), SubResource("place_barracks"), SubResource("place_fort"), SubResource("place_university"), SubResource("place_observatory"), SubResource("place_asylum"), SubResource("place_hq"), SubResource("place_warehouse"), SubResource("place_quay"), SubResource("place_watch_box"), SubResource("place_cafes"), SubResource("place_old_lanes"), SubResource("place_hospital"), SubResource("place_fish_market"), SubResource("place_terraces"), SubResource("place_anchor"), SubResource("place_mission")])
+objective_places = Dictionary[StringName, StringName]({
+&"quest_slice_factors_books:obj_slice_hear_hanne": &"place_hq",
+&"quest_slice_factors_books:obj_slice_read_intel": &"place_hq",
+&"quest_slice_factors_books:obj_slice_free_captives": &"place_warehouse",
+&"quest_slice_factors_books:obj_slice_find_ledger": &"place_warehouse",
+&"quest_slice_factors_books:obj_slice_hear_ida": &"place_warehouse",
+&"quest_slice_factors_books:obj_slice_deal_with_factor": &"place_warehouse"
+})

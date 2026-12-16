@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quests/quest_data.gd" id="1_quest"]
+[ext_resource type="Script" path="res://systems/quests/objective_data.gd" id="2_objective"]
+[ext_resource type="Script" path="res://systems/quests/approach_data.gd" id="3_approach"]
+
+[sub_resource type="Resource" id="Objective_witness"]
+script = ExtResource("2_objective")
+id = &"obj_demo_witness"
+description = "Find someone who saw the study door tonight."
+
+[sub_resource type="Resource" id="Objective_evidence"]
+script = ExtResource("2_objective")
+id = &"obj_demo_evidence"
+description = "Find what was left behind, and put it to its owner."
+
+[sub_resource type="Resource" id="Objective_settle"]
+script = ExtResource("2_objective")
+id = &"obj_demo_settle"
+description = "Settle it with whoever opened the letter."
+
+[sub_resource type="Resource" id="Approach_talk"]
+script = ExtResource("3_approach")
+id = &"talk"
+verb = &"talk"
+objectives = Array[StringName]([&"obj_demo_witness"])
+
+[sub_resource type="Resource" id="Approach_investigate"]
+script = ExtResource("3_approach")
+id = &"investigate"
+verb = &"investigate"
+objectives = Array[StringName]([&"obj_demo_evidence"])
+
+[resource]
+script = ExtResource("1_quest")
+id = &"quest_demo_broken_seal"
+title = "The Broken Seal"
+summary = "Someone opened the letter in the study before Adrian did. Find out who."
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_witness"), SubResource("Objective_evidence"), SubResource("Objective_settle")])
+approaches = Array[ExtResource("3_approach")]([SubResource("Approach_talk"), SubResource("Approach_investigate")])
+convergence_objective = &"obj_demo_settle"
+outcomes = Array[StringName]([&"word_given", &"warned_off"])

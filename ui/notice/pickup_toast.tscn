@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/notice/guidance_card.gd" id="1_script"]
+
+[node name="PickupToast" type="Panel"]
+visible = false
+offset_left = 424.0
+offset_top = 8.0
+offset_right = 632.0
+offset_bottom = 66.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 202.0
+offset_bottom = 20.0
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="Body" type="Label" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 20.0
+offset_right = 202.0
+offset_bottom = 37.0
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="Footer" type="Label" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 37.0
+offset_right = 202.0
+offset_bottom = 51.0
+mouse_filter = 2
+autowrap_mode = 3
+horizontal_alignment = 2

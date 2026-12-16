@@ -1,0 +1,154 @@
+# M13 vertical slice: the HQ (docs/quests/quest_slice_factors_books.md; notes dlg_slice_quay_and_hq.md
+# `contact_packet` and dlg_slice_hold_and_ida.md `ida_dusk`). Every line is [PROPOSED] draft writing for the
+# owner's review; rewritten by hand in M14 (plan E6: natural speech, distinct voices, the next step said plainly).
+# Speakers are character ids (content/characters/character_registry.tres). State is reached only through `story`,
+# the StoryBridge; the only mutation is do story.apply("csq_…"). Every response carries [#approach=...]. Run
+# --import and the dialogue lint (tests/m5/dialogue_lint_test.gd) after editing.
+# M14 §4G (F2, dialogue quality pass): voices separated per Narrative Bible §3A and its "voice profiles" block. The
+# contact writes badly and in a hurry; Hanne talks in short, practical orders; Ida in entries and balances. Titles,
+# conditions, consequences, responses' opening words and face tags are unchanged; a few lines were added on existing
+# state only (Ida remembers a broken promise once she is on the books).
+
+# The contact's packet on the HQ desk (an NpcHook, verb "Read"), dusk of the slice's night. Reading it starts the
+# quest, gives the letter and completes the (optional) reading objective. Once the letter is held, re-reading gives
+# the gist and the next step without the choice. The quest may already be active (the board's operation starts it
+# too), so the first read is keyed on the letter, not on the quest.
+# M14 (G7): the letter says who wrote and why to Adrian, what is believed to happen there, what the true book is worth
+# and what the writer doesn't know. While Hanne waits at the HQ (flag_slice_briefing_pending) Adrian's next step is her,
+# not the board: the board offers the warehouse only after her scene (`hanne_hq`).
+# Voice: a hurried, barely schooled hand. Fragments, dialect grammar ("what pays", "seen it", "neither"), no
+# flourishes, frightened of being named. Never a full, balanced sentence.
+~ contact_packet
+if story.has_item("item_slice_contact_note"):
+	char_slice_contact: Sable warehouse. East end of the quay, the grey gate. They keep people in there till a boat comes.
+	char_slice_contact: Man as runs it they call the Factor. Sits up nights with his books. Two sets. One he shows.
+	if story.has_flag("flag_slice_briefing_pending"):
+		char_adrian: Hanne's still by the stove. She's waited long enough to hear what it says.
+	else:
+		char_adrian: The board first. I'll pin the warehouse up as tonight's work. Then out by the quay door.
+	=> END
+char_slice_contact: For the newspaper man what pays for news of the gone ones. Here is news.
+char_slice_contact: Sable warehouse. East end of the quay, the grey gate. They keep people in there till a boat comes.
+char_slice_contact: Five or six in there now. Lads off the grain sheds and the netmender's brother. Couldn't count proper in the dark.
+char_slice_contact: Man as runs it they call the Factor. Sits up nights with his books. Two sets. One he shows.
+char_slice_contact: Other one has every buyer wrote in it. Who takes them and where to. Worth more than me, that book.
+char_slice_contact: Two men walk the gate yard. There's a way in off the canal. My lad seen it but can't say where.
+char_slice_contact: Boat could be tonight. Could be a week. Nobody tells me nothing.
+char_slice_contact: Burn this. Don't send for me. Don't come looking neither.
+char_adrian: Two sets of books. One for whoever asks, and one for himself.
+- A man with two sets of books is afraid of one of them. [#approach=investigative]
+- Signed with a little fish. Brave man. [#approach=sarcastic]
+do story.apply("csq_slice_intel_read")
+if not story.has_item("item_slice_notebook"):
+	char_adrian: My notebook's on the desk too, if I need reminding what this body can do now.
+if story.has_flag("flag_slice_briefing_pending"):
+	char_adrian: The netmender's brother. Bram Toller. Hanne's by my stove, waiting to hear what it says.
+else:
+	char_adrian: The board first. I'll pin the warehouse up as tonight's work. Then out by the quay door.
+=> END
+
+# M14 (G7, the warehouse motive): Hanne Toller waits by the stove at dusk (present while flag_slice_briefing_pending is
+# set: New Game sets it; this scene or freeing the captives clears it). A stranger on the quay gave her
+# the letter for Adrian. Before the letter is read she only sends him to it. After it, the scene says why the
+# warehouse matters to a person, why Adrian goes (the watch is Draven's; his spiked story), what he hopes to gain (the
+# people, then the true book's buyers) and what nobody knows yet (how many, the boat, the way in, a trap). Her choice
+# is Adrian's stance only, with no state of its own: every branch ends in csq_slice_briefed, applied after her last
+# line so she leaves when the box closes. The board then offers the warehouse. All of it is [PROPOSED].
+# Voice: short, practical sentences, often orders; says "Mr Vale"; talks about what her hands are doing, never about
+# what she feels. She can't read (she'd have opened the letter on the stairs).
+~ hanne_hq
+if not story.has_item("item_slice_contact_note") and story.talks_with("char_slice_hanne") > 0:
+	if story.talked_recently("char_slice_hanne"):
+		char_slice_hanne: The desk, Mr Vale. I'm not going anywhere till you've read it. [#face=grim]
+	else:
+		char_slice_hanne: Still not read it? I can't, or I'd have done it myself on the stairs. [#face=grim]
+	=> END
+if not story.has_item("item_slice_contact_note"):
+	char_slice_hanne: Sorry, Mr Vale. Your landlord let me up. I brought my mending. Mind the twine. [#face=afraid]
+	char_slice_hanne: A man stopped me on the quay. Said you pay for news of the ones who go missing.
+	char_slice_hanne: He gave me that letter for you. It's on your desk. Read it, Mr Vale. Then tell me.
+	=> END
+char_slice_hanne: Well? Is my Bram in it? [#face=afraid]
+char_adrian: Sable's warehouse at the east end. They keep people there till a boat comes. Your brother's one of them.
+char_slice_hanne: Three nights back. 'Gone to sea,' they told me. Bram's never been past the harbour wall. [#face=grim]
+char_slice_hanne: Why does a man like that write to you? You're not the watch.
+char_adrian: The watch on this quay is Draven's. Draven's men drink with Sable's.
+char_adrian: And I wrote about the ones who go missing, once. My editor spiked it. I never stopped asking.
+char_slice_hanne: So what will you do? Write it up again?
+- I'm going tonight. I'll bring him home. [#approach=empathetic]
+	char_slice_hanne: Don't say it unless you mean it. I've had three days of people saying things. [#face=grim]
+- I'll get in and look. I can't promise you he walks out. [#approach=diplomatic]
+	char_slice_hanne: Honest, at least. That's more than 'gone to sea'.
+- Write it up? Nobody printed it the first time. [#approach=sarcastic]
+	char_slice_hanne: Then don't write. Go.
+char_adrian: The people first. Then the Factor's real book. Every buyer's name leads to whoever's paying.
+char_slice_hanne: And if it's a trap? Sable sells everything on this quay. News too.
+char_adrian: It might be. And I don't know how many are in there, or when that boat comes.
+char_slice_hanne: The way in, I can help with. I know that water. I'll be at my lamp on the quay. [#face=warm]
+do story.apply("csq_slice_briefed")
+char_adrian: The board, then. I'll pin the warehouse up as tonight's work.
+=> END
+
+# Ida by the stove (present while she is a candidate or recruited). Before the slice's dawn she says one line.
+# After it she reacts to the night, one line per state in the note's order (outcome, promise, approach, the page),
+# then sends Adrian to the roster desk. Recruiting and consent happen only there (RecruitmentFlow); this scene only
+# reads state.
+# Voice: a clerk. Short and exact; ledger words (entered, noted, the column, carried forward); says the hard thing
+# plainly and never says how she feels about it. Keeps every promise as an entry.
+~ ida_dusk
+if not story.has_flag("flag_slice_dawn_passed"):
+	char_slice_ida: Go on, then. I'll keep the stove in. Sitting up for bad news is something I'm good at.
+	=> END
+if story.recruit_state_is("recruit_slice_ida", "recruited") or story.recruit_state_is("recruit_slice_ida", "active"):
+	=> ida_on_the_books
+if story.has_flag("flag_slice_ida_dusk_heard"):
+	=> ida_dusk_again
+if story.quest_outcome_is("quest_slice_factors_books", "blackmail"):
+	char_slice_ida: So he's on your books now. Careful. He never closes an account. He carries it forward.
+elif story.quest_outcome_is("quest_slice_factors_books", "frame"):
+	char_slice_ida: Draven's paying for what Sable did. They've done worse. Just not this.
+elif story.quest_outcome_is("quest_slice_factors_books", "eliminate"):
+	char_slice_ida: There'll be a new Factor by the thaw. Same books. Different hand.
+else:
+	char_slice_ida: He's still at his desk, then. Still entering.
+if story.has_choice("broke_deal"):
+	char_slice_ida: And the book went where Sable could find it. You swore it wouldn't. That's entered too. [#face=angry]
+elif story.has_choice("kept_word") and story.has_item("item_slice_ledger"):
+	char_slice_ida: And you kept the book. Good. Keep it close.
+elif story.has_choice("kept_word"):
+	char_slice_ida: And Sable never got its book back. As you swore. Noted.
+if story.quest_approach_is("quest_slice_factors_books", "fight"):
+	char_slice_ida: The whole quay heard you at that gate. By noon it'll be all of Lowtown.
+if story.has_item("item_slice_casebook_page"):
+	char_slice_ida: The page in the back of his book. I entered it myself. Bought off a quay runner, kept for naming the warehouse.
+	- It's my sister's hand. [#approach=empathetic]
+		char_slice_ida: I'm sorry. I never asked whose it was. I should have.
+	- So that's what she was worth to him. A page. [#approach=sarcastic]
+		char_slice_ida: To him? Less than the paper. Don't start counting his way.
+char_slice_ida: If you want me, do it properly. The little desk in the far corner. Write me in there.
+do story.apply("csq_slice_ida_dusk_heard")
+=> END
+
+# M14 addendum 4 (H3): her account of the night is given once; after it she is short with him, in character.
+~ ida_dusk_again
+if story.talked_recently("char_slice_ida"):
+	char_slice_ida: I've said my piece. The desk's in the corner. It won't walk over to you. [#face=grim]
+	=> END
+if story.has_choice("broke_deal"):
+	char_slice_ida: I'm still here. Don't take that for forgiveness. Take it for arithmetic. [#face=angry]
+	=> END
+char_slice_ida: The desk in the corner, when you're ready. I don't ask twice. There. That was twice. [#face=sly]
+=> END
+
+# Recruited: she talks like the clerk she is, and remembers how she came to be on his books, the promise included
+# (M14 §4G: a broken one stays in her column too).
+~ ida_on_the_books
+if story.talked_recently("char_slice_ida"):
+	char_slice_ida: Still here. Still yours. Go and do something I can write down. [#face=sly]
+	=> END
+char_slice_ida: I'm on your books now. Ask when you need me. I'll tell you what Sable's books leave out.
+if story.has_flag("flag_slice_promised_ledger") and not story.has_choice("broke_deal"):
+	char_slice_ida: You kept your word about the book. I've entered it. In ink. [#face=warm]
+elif story.has_choice("broke_deal"):
+	char_slice_ida: The book went back to Sable. It's still in your column. I don't rub things out. [#face=grim]
+=> END

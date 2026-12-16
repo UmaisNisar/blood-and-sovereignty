@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://world/location/location.gd" id="1_location"]
+[ext_resource type="Script" path="res://world/location/spawn_point.gd" id="2_spawn"]
+
+[node name="SaveRoomA" type="Node2D"]
+script = ExtResource("1_location")
+location_id = &"loc_save_a"
+bounds = Rect2i(0, 0, 320, 180)
+
+[node name="Sorted" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(40, 90)
+script = ExtResource("2_spawn")
+
+[node name="by_fire" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(200, 120)
+script = ExtResource("2_spawn")
+facing = Vector2i(0, -1)

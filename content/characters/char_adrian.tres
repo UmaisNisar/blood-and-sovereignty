@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_adrian.png" id="1_fxtar"]
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="2_6ljba"]
+
+[resource]
+script = ExtResource("2_6ljba")
+id = &"char_adrian"
+display_name = "Adrian"
+portrait = ExtResource("1_fxtar")
+description = "The protagonist (Narrative Bible §4)."

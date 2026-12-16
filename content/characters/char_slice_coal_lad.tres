@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_ug5tv"]
+
+[resource]
+script = ExtResource("1_ug5tv")
+id = &"char_slice_coal_lad"
+display_name = "Coal lad"
+description = "A boy who fetches coal for the seamen's mission. An innocent human, unnamed. Night events (M14 §4G, F4), [PROPOSED]."

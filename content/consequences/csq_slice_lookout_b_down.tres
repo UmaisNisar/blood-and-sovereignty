@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_a8yov"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_bk02w"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_b3x73"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_ww1t3"]
+
+[sub_resource type="Resource" id="Resource_p7jmq"]
+script = ExtResource("4_ww1t3")
+subject = &"flag_slice_lookout_b_down"
+
+[resource]
+script = ExtResource("3_b3x73")
+id = &"csq_slice_lookout_b_down"
+story_effects = Array[ExtResource("4_ww1t3")]([SubResource("Resource_p7jmq")])

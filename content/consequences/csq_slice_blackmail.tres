@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_gk8hu"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_4y7mj"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_1ff5j"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_5f4h4"]
+
+[sub_resource type="Resource" id="Resource_5k32b"]
+script = ExtResource("2_4y7mj")
+type = 6
+subject = &"kf_slice_factor"
+
+[sub_resource type="Resource" id="Resource_jxyw5"]
+script = ExtResource("2_4y7mj")
+type = 11
+family = &"family_sable"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_cmel2"]
+script = ExtResource("2_4y7mj")
+type = 4
+subject = &"architect"
+amount = 3
+
+[sub_resource type="Resource" id="Resource_otrli"]
+script = ExtResource("4_5f4h4")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_cg1l8"]
+script = ExtResource("4_5f4h4")
+type = 9
+subject = &"quest_slice_factors_books"
+value = &"blackmail"
+
+[sub_resource type="Resource" id="Resource_irkpx"]
+script = ExtResource("4_5f4h4")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_hanne"
+
+[sub_resource type="Resource" id="Resource_mrt7s"]
+script = ExtResource("4_5f4h4")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_deal_with_factor"
+
+[sub_resource type="Resource" id="Resource_5orqw"]
+script = ExtResource("4_5f4h4")
+type = 2
+subject = &"char_slice_factor"
+value = &"fearful"
+
+[resource]
+script = ExtResource("3_1ff5j")
+id = &"csq_slice_blackmail"
+story_effects = Array[ExtResource("4_5f4h4")]([SubResource("Resource_otrli"), SubResource("Resource_cg1l8"), SubResource("Resource_irkpx"), SubResource("Resource_mrt7s"), SubResource("Resource_5orqw")])
+political_effects = Array[ExtResource("2_4y7mj")]([SubResource("Resource_5k32b"), SubResource("Resource_jxyw5"), SubResource("Resource_cmel2")])

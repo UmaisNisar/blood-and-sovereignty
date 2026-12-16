@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/menus/confirm_box.gd" id="1_confirm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.078431375, 0.105882354, 0.1764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7254902, 0.68235296, 0.59607846, 1)
+anti_aliasing = false
+
+[node name="ConfirmBox" type="Panel"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("1_confirm")
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 280.0
+offset_bottom = 38.0
+mouse_filter = 2
+autowrap_mode = 3
+max_lines_visible = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 74.0
+offset_right = 280.0
+offset_bottom = 91.0
+mouse_filter = 2
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CornerTopLeft" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerTopRight" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 0.0
+offset_right = 288.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerBottomLeft" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 94.0
+offset_right = 2.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerBottomRight" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 94.0
+offset_right = 288.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)

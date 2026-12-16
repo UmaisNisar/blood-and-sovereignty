@@ -25,6 +25,11 @@ relationship scene (GDD §7A.2). A filled-in example is in
 - **No approach labels or colour coding** on responses (GDD §8A.2).
   - An option unlocked by evidence or information may show a small in-world cue.
   - Unlocks from reputation, loyalty or relationship state never show a cue.
+- **Intent reads in the line** (owner, M14 addendum 3, G11). Without labels, each response makes Adrian's intent
+  plain (dismissal, agreement, refusal, threat, negotiation, commitment, indifference) without spoiling the outcome.
+  - Before an irreversible or major choice, a clarification beat in the dialogue: the other person reacts or states
+    the terms back, and Adrian commits or steps back. Never a confirmation pop-up.
+  - Small choices get no warning; significant ones get contextual foreshadowing. Keep intended ambiguity.
 - **Unlocks are deterministic** (B-4): conditions from the closed list only. There are no skill checks
   and no dice.
 - **Short lines.** Under about 140 characters per line, and two or three lines per beat before a choice
@@ -66,18 +71,21 @@ Quest: <quest_id> (field 7)   Level: <1 | 2 gateway | 3 decision>   Status: [PRO
   - a named NPC's attitude
   - quest approach or outcome
   - choice tag recorded
-  - reputation level
-  - intelligence tier on a family
+  - intelligence tier on a family (`story.intel_tier_is`, `INTEL_TIER_IN`; built in M11, approved by the owner, 2026-11-03)
   - recruit state or loyalty band
-  - **not yet available:** item (deferred until Q-20) and Seraphina's relationship state (deferred until
-    her M10 state design)
+  - item held (available since M7: Q-20 decided; `story.has_item` in dialogue)
+  - **not yet available:** Seraphina's relationship state (deferred until her M10 state design), and a
+    reputation level (GDD §8A.2 lists it, but Q-53 approved no such condition and M11 built none; a family
+    event can set a flag that dialogue reads instead)
 - Conditions may read internal values. **The text never shows them** (Q-51).
 
 ### 6. Consequences
 - Each response's consequence bundle (`csq_…`), split into:
-  - **local:** attitude, flags, quest progress, recruit state and choice tags; these happen at once (items
-    once Q-20 is decided; no money effects for now, Q-53);
-  - **political:** applied at dawn as part of the night's outcome.
+  - **local:** attitude, flags, quest progress, recruit state, choice tags and items (available since M7:
+    Q-20 decided); these happen at once (no money effects for now, Q-53);
+  - **political:** the bundle's `political_effects` and `harm` (TDD §5.1 "As built (M11)"). They are queued
+    when the response is chosen and change nothing until the next dawn, which applies them and shows them
+    in the dawn report.
 - **Tone alone carries no reputation** (Q-54). Political effects belong to outcomes, not to wording.
 - **Informed consent is never a consequence.** Only the recruitment flow records it, after explicit
   consent; intimidation and deception can never establish it (GDD §10.5, Q-53).

@@ -1,0 +1,145 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/hq/roster_panel.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/hq/roster_panel_dossier.gd" id="2_dossier"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_unseen_contact.png" id="3_contact"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_no_likeness.png" id="4_none"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.078431375, 0.105882354, 0.1764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7254902, 0.68235296, 0.59607846, 1)
+anti_aliasing = false
+
+[node name="RosterPanel" type="Control"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+stand_in_portraits = Dictionary[StringName, Texture2D]({
+&"char_slice_contact": ExtResource("3_contact")
+})
+no_likeness = ExtResource("4_none")
+
+[node name="Box" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -161.0
+offset_right = 296.0
+offset_bottom = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 296.0
+offset_bottom = 22.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Resources" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 5.0
+offset_right = 584.0
+offset_bottom = 22.0
+mouse_filter = 2
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 26.0
+offset_right = 200.0
+offset_bottom = 282.0
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="List" type="VBoxContainer" parent="Box/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Dossier" type="Panel" parent="Box"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 26.0
+offset_right = 584.0
+offset_bottom = 282.0
+mouse_filter = 2
+script = ExtResource("2_dossier")
+
+[node name="Message" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 285.0
+offset_right = 584.0
+offset_bottom = 302.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Hint" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 302.0
+offset_right = 584.0
+offset_bottom = 319.0
+mouse_filter = 2
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CornerTopLeft" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerTopRight" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 590.0
+offset_right = 592.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerBottomLeft" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_top = 320.0
+offset_right = 2.0
+offset_bottom = 322.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerBottomRight" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 320.0
+offset_right = 592.0
+offset_bottom = 322.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)

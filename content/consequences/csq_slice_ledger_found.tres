@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_y2tu4"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_ovtyv"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_ej8ee"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_gf7j7"]
+
+[sub_resource type="Resource" id="Resource_3usyd"]
+script = ExtResource("4_gf7j7")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_pr8en"]
+script = ExtResource("4_gf7j7")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_hanne"
+
+[sub_resource type="Resource" id="Resource_dyrwg"]
+script = ExtResource("4_gf7j7")
+type = 4
+subject = &"item_slice_ledger"
+
+[sub_resource type="Resource" id="Resource_aev11"]
+script = ExtResource("4_gf7j7")
+type = 4
+subject = &"item_slice_casebook_page"
+
+[sub_resource type="Resource" id="Resource_h1f3x"]
+script = ExtResource("4_gf7j7")
+type = 4
+subject = &"item_slice_ledger_entry"
+
+[sub_resource type="Resource" id="Resource_1ds2n"]
+script = ExtResource("4_gf7j7")
+subject = &"flag_read_item_slice_casebook_page"
+
+[sub_resource type="Resource" id="Resource_kauml"]
+script = ExtResource("4_gf7j7")
+subject = &"flag_read_item_slice_ledger_entry"
+
+[sub_resource type="Resource" id="Resource_qtoyi"]
+script = ExtResource("4_gf7j7")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_find_ledger"
+
+[resource]
+script = ExtResource("3_ej8ee")
+id = &"csq_slice_ledger_found"
+story_effects = Array[ExtResource("4_gf7j7")]([SubResource("Resource_3usyd"), SubResource("Resource_pr8en"), SubResource("Resource_dyrwg"), SubResource("Resource_aev11"), SubResource("Resource_h1f3x"), SubResource("Resource_1ds2n"), SubResource("Resource_kauml"), SubResource("Resource_qtoyi")])

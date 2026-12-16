@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quests/approach_data.gd" id="1_v1p1e"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_1xo5g"]
+[ext_resource type="Script" path="res://systems/quests/objective_data.gd" id="3_mxpt7"]
+[ext_resource type="Script" path="res://systems/quests/quest_data.gd" id="4_4csgo"]
+
+[sub_resource type="Resource" id="Resource_ismbo"]
+script = ExtResource("3_mxpt7")
+id = &"obj_lead_cart_look"
+description = "Look the grey cart over. It stands in the Sable yard, inside the guards' beat."
+map_place = &"place_warehouse"
+
+[sub_resource type="Resource" id="Resource_bnpqh"]
+script = ExtResource("3_mxpt7")
+id = &"obj_lead_cart_chalk"
+description = "Read the chalk on the cart's axle. Senses would show marks the eye skips."
+map_place = &"place_warehouse"
+
+[sub_resource type="Resource" id="Resource_v1p1e"]
+script = ExtResource("3_mxpt7")
+id = &"obj_lead_cart_slate"
+description = "Find where Sable keeps the cart's runs. Its warehouse tallies everything."
+map_place = &"place_warehouse"
+
+[sub_resource type="Resource" id="Resource_16och"]
+script = ExtResource("3_mxpt7")
+id = &"obj_lead_cart_ask"
+description = "Ask the freed dockhands at the Anchor's door how the cart brought them."
+map_place = &"place_anchor"
+
+[sub_resource type="Resource" id="Resource_viq6d"]
+script = ExtResource("3_mxpt7")
+id = &"obj_lead_cart_decide"
+description = "Decide about the cart: watch where it goes, or stop it going."
+map_place = &"place_warehouse"
+
+[sub_resource type="Resource" id="Resource_gants"]
+script = ExtResource("2_1xo5g")
+subject = &"flag_slice_active"
+
+[resource]
+script = ExtResource("4_4csgo")
+id = &"quest_lead_grey_cart"
+title = "The grey cart"
+summary = "Sable's grey cart, and where it fetches people from."
+kind = &"lead"
+lead_heard = "Sable keeps a grey cart in its warehouse yard. On the quay they say it never carries anything you could weigh."
+lead_why = "If the cart fetches the people, whoever loads it chooses who goes missing next. Find where it loads."
+lead_where = "The cart itself, inside the guards' beat in the yard. And the people who rode in it, if any will talk. Sable tallies every run somewhere."
+outcome_words = Dictionary[StringName, String]({
+&"broken": "Confirmed: the cart is how Sable fetches people. It won't run again soon. I took its axle pin.",
+&"watched": "Confirmed: the cart fetches people from where the cathedral bells are loud. I let it run and watch it."
+})
+main_story = false
+start_conditions = Array[ExtResource("2_1xo5g")]([SubResource("Resource_gants")])
+objectives = Array[ExtResource("3_mxpt7")]([SubResource("Resource_ismbo"), SubResource("Resource_bnpqh"), SubResource("Resource_v1p1e"), SubResource("Resource_16och"), SubResource("Resource_viq6d")])
+outcomes = Array[StringName]([&"watched", &"broken"])

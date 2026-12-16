@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_character"]
+
+[resource]
+script = ExtResource("1_character")
+id = &"char_slice_dockhand"
+display_name = "Dockhand"
+description = "Dockhands off a late shift at the crane, in no hurry to go home. Innocent humans, unnamed townsfolk (M14 F5): ambient lines only; cannot be fed on. Vertical slice, [PROPOSED]."

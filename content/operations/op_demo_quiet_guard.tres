@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="1_op"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_outcome"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="3_condition"]
+
+[sub_resource type="Resource" id="Condition_not_slice"]
+script = ExtResource("3_condition")
+subject = &"flag_slice_active"
+negate = true
+
+[sub_resource type="Resource" id="Condition_not_down"]
+script = ExtResource("3_condition")
+subject = &"flag_demo_guard_taken_down"
+negate = true
+
+[sub_resource type="Resource" id="Condition_down"]
+script = ExtResource("3_condition")
+subject = &"flag_demo_guard_taken_down"
+
+[sub_resource type="Resource" id="Outcome_success"]
+script = ExtResource("2_outcome")
+result = &"success"
+report_text = "The corridor guard is down and the way along the quay is open. The quay will talk about it for a night."
+money = 30
+notoriety = 5
+
+[sub_resource type="Resource" id="Outcome_failure"]
+script = ExtResource("2_outcome")
+result = &"failure"
+report_text = "The guard still walks the corridor. The quay is a little more watchful."
+notoriety = 5
+
+[resource]
+script = ExtResource("1_op")
+id = &"op_demo_quiet_guard"
+title = "A quiet guard"
+briefing = "A guard walks the quay corridor behind the yard. Take it down, unseen if possible."
+template = 1
+objective = &"eliminate"
+location_id = &"loc_demo_corridor"
+requirements = Array[ExtResource("3_condition")]([SubResource("Condition_not_down"), SubResource("Condition_not_slice")])
+success_conditions = Array[ExtResource("3_condition")]([SubResource("Condition_down")])
+outcomes = Array[ExtResource("2_outcome")]([SubResource("Outcome_success"), SubResource("Outcome_failure")])

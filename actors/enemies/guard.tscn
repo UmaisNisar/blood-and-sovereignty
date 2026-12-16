@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/brawler.tscn" id="1_brawler"]
+[ext_resource type="Script" path="res://actors/enemies/guard.gd" id="2_guard"]
+[ext_resource type="Script" path="res://actors/enemies/sight_cone.gd" id="3_cone"]
+[ext_resource type="Script" path="res://actors/enemies/alert_glyph.gd" id="4_glyph"]
+
+[node name="Guard" instance=ExtResource("1_brawler")]
+script = ExtResource("2_guard")
+head_colour = Color(0.83137256, 0.6039216, 0.4509804, 1)
+body_colour = Color(0.18431373, 0.3529412, 0.2901961, 1)
+hand_colour = Color(0.83137256, 0.6039216, 0.4509804, 1)
+
+[node name="SightCone" type="Area2D" parent="." index="0"]
+position = Vector2(0, -3)
+collision_layer = 256
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_cone")
+
+[node name="ConeShape" type="CollisionPolygon2D" parent="SightCone"]
+
+[node name="AlertGlyph" type="Label" parent="."]
+z_index = 1
+offset_left = -8.0
+offset_top = -47.0
+offset_right = 8.0
+offset_bottom = -33.0
+script = ExtResource("4_glyph")

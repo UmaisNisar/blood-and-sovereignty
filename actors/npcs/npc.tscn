@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://actors/npcs/npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://world/components/npc_hook.gd" id="2_hook"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_feet"]
+radius = 3.0
+height = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_talk"]
+size = Vector2(16, 12)
+
+[node name="Npc" type="CharacterBody2D"]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_npc")
+
+[node name="FeetShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_feet")
+
+[node name="NpcHook" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hook")
+
+[node name="TalkShape" type="CollisionShape2D" parent="NpcHook"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_talk")

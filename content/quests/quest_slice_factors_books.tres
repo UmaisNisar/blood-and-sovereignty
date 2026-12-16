@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quests/quest_data.gd" id="1_quest"]
+[ext_resource type="Script" path="res://systems/quests/objective_data.gd" id="2_objective"]
+[ext_resource type="Script" path="res://systems/quests/approach_data.gd" id="3_approach"]
+
+[sub_resource type="Resource" id="Objective_hear_hanne"]
+script = ExtResource("2_objective")
+id = &"obj_slice_hear_hanne"
+description = "Hear out Hanne Toller by the stove. She brought a letter for you: it's on your desk."
+
+[sub_resource type="Resource" id="Objective_read_intel"]
+script = ExtResource("2_objective")
+id = &"obj_slice_read_intel"
+description = "Read the quay contact's letter on your desk."
+optional = true
+
+[sub_resource type="Resource" id="Objective_free_captives"]
+script = ExtResource("2_objective")
+id = &"obj_slice_free_captives"
+description = "Free the people held in the Sable warehouse, at the east end of the quay."
+
+[sub_resource type="Resource" id="Objective_find_ledger"]
+script = ExtResource("2_objective")
+id = &"obj_slice_find_ledger"
+description = "Find the Factor's real ledger in the counting-room. The shelved books are fair copies: use Senses, or ask the clerk."
+
+[sub_resource type="Resource" id="Objective_hear_ida"]
+script = ExtResource("2_objective")
+id = &"obj_slice_hear_ida"
+description = "Hear out the clerk who is still locked in the hold."
+optional = true
+
+[sub_resource type="Resource" id="Objective_deal_with_factor"]
+script = ExtResource("2_objective")
+id = &"obj_slice_deal_with_factor"
+description = "Deal with the Factor in his office. Then get home to the HQ before first light and sleep."
+
+[sub_resource type="Resource" id="Approach_sneak"]
+script = ExtResource("3_approach")
+id = &"sneak"
+verb = &"sneak"
+consequence = &"csq_slice_approach_sneak"
+
+[sub_resource type="Resource" id="Approach_fight"]
+script = ExtResource("3_approach")
+id = &"fight"
+verb = &"fight"
+consequence = &"csq_slice_approach_fight"
+
+[resource]
+script = ExtResource("1_quest")
+id = &"quest_slice_factors_books"
+title = "The Factor's Books"
+summary = "House Sable keeps people in its warehouse at the east end of the Lowtown quay until a boat takes them. The Factor runs it, and he keeps two sets of books. Get the people out, find the real book and decide what to do with him. Be home asleep before first light."
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_hear_hanne"), SubResource("Objective_read_intel"), SubResource("Objective_free_captives"), SubResource("Objective_find_ledger"), SubResource("Objective_hear_ida"), SubResource("Objective_deal_with_factor")])
+approaches = Array[ExtResource("3_approach")]([SubResource("Approach_sneak"), SubResource("Approach_fight")])
+convergence_objective = &"obj_slice_deal_with_factor"
+outcomes = Array[StringName]([&"blackmail", &"frame", &"eliminate"])

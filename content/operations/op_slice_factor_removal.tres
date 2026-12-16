@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_f6ljo"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_d4kr3"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_4ekmc"]
+
+[sub_resource type="Resource" id="Resource_urcvn"]
+script = ExtResource("2_d4kr3")
+report_text = "The Factor went down to the canal and didn't come back. Nobody on the quay saw who was waiting."
+notoriety = 5
+consequence = &"csq_slice_removal_by_contacts"
+
+[sub_resource type="Resource" id="Resource_8vi56"]
+script = ExtResource("2_d4kr3")
+result = &"partial"
+report_text = "{who} couldn't get near the Factor. He has twice the men at his door now."
+
+[sub_resource type="Resource" id="Resource_6k6x0"]
+script = ExtResource("2_d4kr3")
+result = &"failure"
+report_text = "The Factor's men spotted {who} on the canal path. The whole quay is talking about it."
+notoriety = 10
+
+[sub_resource type="Resource" id="Resource_7qpt3"]
+script = ExtResource("1_f6ljo")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_01fhu"]
+script = ExtResource("1_f6ljo")
+subject = &"flag_slice_captives_freed"
+
+[sub_resource type="Resource" id="Resource_ldqan"]
+script = ExtResource("1_f6ljo")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail", &"frame", &"eliminate"])
+negate = true
+
+[resource]
+script = ExtResource("3_4ekmc")
+id = &"op_slice_factor_removal"
+title = "Remove the Factor"
+briefing = "Send someone to wait for the Factor on the canal path. Done quietly, nobody will know who struck."
+template = 4
+objective = &"eliminate"
+requirements = Array[ExtResource("1_f6ljo")]([SubResource("Resource_7qpt3"), SubResource("Resource_01fhu"), SubResource("Resource_ldqan")])
+difficulty = 4
+outcomes = Array[ExtResource("2_d4kr3")]([SubResource("Resource_urcvn"), SubResource("Resource_8vi56"), SubResource("Resource_6k6x0")])

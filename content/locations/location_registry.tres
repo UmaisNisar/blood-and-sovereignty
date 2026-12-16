@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LocationRegistry" format=3]
+
+[ext_resource type="Script" path="res://world/location/location_registry.gd" id="1_5x24t"]
+
+[resource]
+script = ExtResource("1_5x24t")
+scenes = Dictionary[StringName, String]({
+&"loc_demo_arena": "res://world/locations/demo/arena.tscn",
+&"loc_demo_corridor": "res://world/locations/demo/corridor.tscn",
+&"loc_demo_hq": "res://world/locations/demo/hq.tscn",
+&"loc_demo_street": "res://world/locations/demo/street.tscn",
+&"loc_demo_study": "res://world/locations/demo/study.tscn",
+&"loc_demo_yard": "res://world/locations/demo/yard.tscn",
+&"loc_slice_docks": "res://world/locations/slice/docks.tscn",
+&"loc_slice_warehouse": "res://world/locations/slice/warehouse.tscn"
+})
+names = Dictionary[StringName, String]({
+&"loc_demo_arena": "Arena",
+&"loc_demo_corridor": "Corridor",
+&"loc_demo_hq": "HQ",
+&"loc_demo_street": "Street",
+&"loc_demo_study": "Study",
+&"loc_demo_yard": "Yard",
+&"loc_slice_docks": "Lowtown quay",
+&"loc_slice_warehouse": "Sable warehouse"
+})

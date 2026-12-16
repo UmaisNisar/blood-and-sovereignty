@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item_slice_contact_note"
+display_name = "The quay contact's letter"
+kind = 2
+description = "Unsigned but for a little drawn fish. It names the Sable warehouse and the man who runs it."
+purpose = "Where the people are held. Plan the warehouse on the HQ board, then take the quay door."
+body = "Sable's warehouse. East end of the quay, the grey gate. They keep people in it till a boat comes.
+
+Man who runs it they call the Factor. Sits up nights in his office with his books. Two sets. One he shows.
+
+Two men walk the gate yard. There's a way in off the canal. My lad seen it but can't say where.
+
+Burn this. Don't send for me. Don't come looking neither.
+
+(No name. A little fish, drawn in pencil.)"
+found_at = "On my desk at the HQ, at dusk"

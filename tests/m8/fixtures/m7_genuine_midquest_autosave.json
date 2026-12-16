@@ -1,0 +1,39 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_study",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {
+			"char_demo_lamplighter": "cooperative"
+		},
+		"choices": [],
+		"counters": {},
+		"flags": [
+			"flag_demo_ferryman_called",
+			"flag_demo_ferryman_deflected",
+			"flag_demo_lamplighter_told",
+			"flag_demo_read_letter"
+		],
+		"items": [
+			"item_demo_letter",
+			"item_demo_notebook",
+			"item_demo_torn_page"
+		],
+		"night": 0
+	},
+	"game_version": "0.1.0",
+	"playtime_seconds": 4,
+	"quests": {
+		"quest_demo_broken_seal": {
+			"approach": "investigate",
+			"objectives": [
+				"obj_demo_witness"
+			],
+			"outcome": "",
+			"status": "active"
+		}
+	},
+	"save_version": 2,
+	"saved_at": "2026-11-02T16:00:59Z"
+}

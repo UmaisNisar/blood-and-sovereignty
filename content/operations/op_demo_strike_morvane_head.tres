@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_2ggwp"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_beays"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_ep7td"]
+
+[sub_resource type="Resource" id="Resource_nvorh"]
+script = ExtResource("2_beays")
+report_text = "The head of House Morvane is dead. No one saw who did it, and the house is already quarrelling over who leads it next."
+consequence = &"csq_demo_morvane_head_struck"
+
+[sub_resource type="Resource" id="Resource_q5nvd"]
+script = ExtResource("2_beays")
+result = &"partial"
+report_text = "{who} reached the head of House Morvane but could not finish it, and was seen getting away."
+notoriety = 10
+consequence = &"csq_demo_morvane_head_wounded"
+
+[sub_resource type="Resource" id="Resource_h6tpr"]
+script = ExtResource("2_beays")
+result = &"failure"
+report_text = "{who} never got close to the head of House Morvane, and the house has doubled its watch."
+notoriety = 10
+
+[sub_resource type="Resource" id="Resource_dkoau"]
+script = ExtResource("1_2ggwp")
+subject = &"flag_slice_active"
+negate = true
+
+[resource]
+script = ExtResource("3_ep7td")
+id = &"op_demo_strike_morvane_head"
+title = "Strike at the head of House Morvane (greybox)"
+briefing = "Whoever goes tries to reach the head of House Morvane and end their rule. The house will not fall, but it will fight over who leads it."
+template = 4
+objective = &"eliminate"
+requirements = Array[ExtResource("1_2ggwp")]([SubResource("Resource_dkoau")])
+difficulty = 4
+outcomes = Array[ExtResource("2_beays")]([SubResource("Resource_nvorh"), SubResource("Resource_q5nvd"), SubResource("Resource_h6tpr")])

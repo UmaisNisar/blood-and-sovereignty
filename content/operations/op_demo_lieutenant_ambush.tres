@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="OperationData" format=3]
+
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="1_ni7ww"]
+[ext_resource type="Script" path="res://systems/operations/outcome_data.gd" id="2_ovq60"]
+[ext_resource type="Script" path="res://systems/operations/operation_data.gd" id="3_axrqa"]
+
+[sub_resource type="Resource" id="Resource_j77ys"]
+script = ExtResource("2_ovq60")
+report_text = "The lieutenant did not come back to the barracks, and no one saw who waited on the road."
+consequence = &"csq_demo_lieutenant_killed_clean"
+
+[sub_resource type="Resource" id="Resource_xuy63"]
+script = ExtResource("2_ovq60")
+result = &"partial"
+report_text = "{who} brought the lieutenant down, but loudly. A passer-by was hurt in the struggle, and the street knows whose people did it."
+notoriety = 10
+consequence = &"csq_demo_lieutenant_killed_loud"
+
+[sub_resource type="Resource" id="Resource_l310q"]
+script = ExtResource("2_ovq60")
+result = &"failure"
+report_text = "The lieutenant's guards drove {who} off the road and saw enough to know who sent them."
+notoriety = 10
+consequence = &"csq_demo_lieutenant_ambush_failed"
+
+[sub_resource type="Resource" id="Resource_uthnj"]
+script = ExtResource("1_ni7ww")
+subject = &"flag_demo_lieutenant_dead"
+negate = true
+
+[sub_resource type="Resource" id="Resource_62toj"]
+script = ExtResource("1_ni7ww")
+subject = &"flag_slice_active"
+negate = true
+
+[resource]
+script = ExtResource("3_axrqa")
+id = &"op_demo_lieutenant_ambush"
+title = "Ambush the lieutenant (greybox)"
+briefing = "Whoever goes waits for the test lieutenant of House Draven on the road back to the barracks. Done quietly, no one will know who did it."
+template = 4
+objective = &"ambush"
+requirements = Array[ExtResource("1_ni7ww")]([SubResource("Resource_uthnj"), SubResource("Resource_62toj")])
+difficulty = 3
+outcomes = Array[ExtResource("2_ovq60")]([SubResource("Resource_j77ys"), SubResource("Resource_xuy63"), SubResource("Resource_l310q")])

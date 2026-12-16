@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/content/item_data.gd" id="1_altie"]
+
+[resource]
+script = ExtResource("1_altie")
+id = &"item_lead_watch_tag"
+display_name = "A pewter tally-tag"
+description = "A small pewter tag on a cord, stamped with a tally mark. Sable's sign, hung in Draven's roster box."
+purpose = "Sable's mark, kept in Draven's box: proof the watch on this quay is paid."
+found_at = "In the roster box of Draven's watch box"

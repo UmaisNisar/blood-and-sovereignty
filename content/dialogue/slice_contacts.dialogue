@@ -1,0 +1,87 @@
+# M14 §4G (F5): Lowtown's contacts, the safehouse and the town's reactions, on nights 2+ (owner brief OB-2026-11-11
+# gameplay fun §6 "safehouses and contacts", "the city reacts"). Every line is [PROPOSED] draft writing for the owner's
+# review; the mission's warden is an unnamed townsperson, [PROPOSED]. Speakers are character ids. State is reached
+# only through `story`; the only mutation is do story.apply("csq_…"). Every response carries [#approach=...]. Run
+# --import and the dialogue lint (tests/m5/dialogue_lint_test.gd) after editing. The hooks that open these titles are
+# placed by tools/world/layers/city_layer.gd, each under its own PresenceCondition.
+# Q-51: nobody says a number or anything Adrian hasn't learned. Q-18: no dates or weekdays.
+# Profiles (personality, speech, gesture): Narrative Bible §3A, "The people of the slice", and its voice profiles block.
+# M14 §4G (F2 voice pass): lines only. Titles, conditions, consequences, responses' opening words and face tags are
+# unchanged. Hanne can't read (slice_hq), so the note for her is read to her.
+
+# Hanne at her nets, once the captives are home and a dawn has passed: the contact who opens the seamen's mission as
+# Adrian's safehouse (flag_contact_hanne_mission). If Adrian threatened the captives at the grate she won't, and says
+# why (flag_contact_hanne_refused hides the hook after). Voice: short practical orders, "Mr Vale", never her feelings.
+~ hanne_favour
+if story.has_choice("threatened_innocent"):
+	char_slice_hanne: Bram still won't say what you told them in that hold. He jumps when the lighters knock. [#face=grim]
+	char_slice_hanne: You got him out, Mr Vale, and I've said thank you. That's as far as I go.
+	do story.apply("csq_city_contact_hanne_refused")
+	=> END
+char_slice_hanne: Mr Vale. Pull up that crate. You'll want something, or you'd not have come back. [#face=warm]
+- I need a door on this quay that bolts from the inside. [#approach=empathetic]
+	char_slice_hanne: The seamen's mission. The warden owes me for more nets than he'll admit to.
+	char_slice_hanne: There's a back room with a bolt. I'll tell him you and yours are with me. He won't ask. [#face=warm]
+	do story.apply("csq_city_contact_hanne_mission")
+- If Sable comes asking after my people, where do they hide? [#approach=investigative]
+	char_slice_hanne: Not with me. They'd look under my nets first. The mission, past the bench. It's got a bolt.
+	char_slice_hanne: I'll have a word with the warden. Tell yours to knock twice and say my name. [#face=warm]
+	do story.apply("csq_city_contact_hanne_mission")
+- Nothing. I came to see Bram home. [#approach=diplomatic]
+	char_slice_hanne: Then sit a minute. He'll pretend he isn't glad.
+=> END
+
+# Bram beside her, once a dawn has passed and the captives are home (not after a threat: then he has nothing to say to
+# Adrian, and his own lines in slice_docks say so). He offers to count Sable's lighters (flag_contact_bram_counts),
+# which opens "Count Sable's lighters" on the board once the mission is Adrian's too. Voice: few words, counts loads.
+~ bram_favour
+char_slice_bram: Mr Vale. Hanne says I'm to thank you properly. I'm no good at it. [#face=warm]
+- Sable's lighters. Could you count them for me? [#approach=investigative]
+	char_slice_bram: I count them anyway. Might as well count them for you.
+	if story.has_flag("flag_contact_hanne_mission"):
+		char_slice_bram: I'll leave the count with the warden at the mission. Send someone patient.
+	else:
+		char_slice_bram: I'll need somewhere to leave it. Not with Hanne. Ask her about the mission. [#face=grim]
+	do story.apply("csq_city_contact_bram_counts")
+- You don't owe me anything. [#approach=empathetic]
+	char_slice_bram: I know what I owe. Six, every time. [#face=grim]
+=> END
+
+# The safehouse: the back room at the seamen's mission (the door hook, while flag_contact_hanne_mission is set). What it
+# gives in play is wired elsewhere: an informant on the quay sleeps here instead of being caught, and Bram's count waits
+# here for the board's operation. Here Adrian sees it: the bolt, the count on the shutter, the town through the wall.
+# Voice (Adrian): a reporter's notes; what he sees, then what it means.
+~ mission_room
+char_adrian: The mission's back room. A cot and a bolt on the inside. The warden has left his lamp burning low.
+if story.has_flag("flag_contact_bram_canal") or story.has_flag("flag_contact_ida_canal"):
+	char_adrian: Bram's chalk on the shutter. Lighters up the canal empty after the bell, back low in the water.
+elif story.has_flag("flag_contact_bram_counts"):
+	char_adrian: Bram's chalk on the shutter: a stroke for every Sable lighter that passed. He counts in fives, like loads.
+if story.quest_outcome_is("quest_slice_factors_books", "eliminate") and story.has_flag("flag_slice_quay_fight"):
+	char_adrian: Through the wall, sailors arguing about the stranger who went through Sable's guards. He grows a foot each telling.
+elif story.quest_outcome_is("quest_slice_factors_books", "eliminate"):
+	char_adrian: Through the wall, sailors arguing over how anyone got past the Factor's locked door. One says a giant.
+elif story.quest_outcome_is("quest_slice_factors_books", "frame"):
+	char_adrian: Through the wall, sailors betting that Draven and Sable will be at each other by spring. They sound pleased.
+elif story.quest_outcome_is("quest_slice_factors_books", "blackmail"):
+	char_adrian: Through the wall, a lighterman counting out what he owes the counting-house. Twice. Then he swears.
+else:
+	char_adrian: Through the wall, somebody singing a sea song and losing the tune on every chorus.
+- Sit a while with the bolt shut. [#approach=empathetic]
+	char_adrian: Nobody on the quay knows where I am. I sit until the warden's lamp gutters.
+- Leave word for Hanne that her room is used well. [#approach=diplomatic]
+	char_adrian: A note under the warden's lamp. He'll read it to her. She'll say she didn't need telling.
+=> END
+
+# The family's agents change their behaviour (Adrian sees them; nothing here is more than what is in front of him).
+# After the Factor's death: Sable's men watch the chandler's door and stop everyone on the quay.
+~ sable_watchers
+char_adrian: Two of Sable's men across from the chandler's, coats buttoned to the chin, watching my door. Not hiding it.
+char_adrian: They stop the lamplighter, then a dockhand. Where was he the night the Factor died? Who's new on the quay?
+=> END
+
+# After a frame that was seen: Sable's men at Draven's watch box, asking the questions Ida also hears.
+~ sable_at_watch_box
+char_adrian: Sable's men at Draven's watch box, turning the stool over and asking the watchman things he can't answer.
+char_adrian: They found their ledger here. Now they want to know who carried it, and they aren't asking Draven.
+=> END

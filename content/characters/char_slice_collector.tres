@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_daniv"]
+
+[resource]
+script = ExtResource("1_daniv")
+id = &"char_slice_collector"
+display_name = "Sable's collector"
+description = "A collector for House Sable's counting-house, calling in small debts on the quay. A human hireling, unnamed. Night events (M14 §4G, F4), [PROPOSED]."

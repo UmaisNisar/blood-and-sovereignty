@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NewGameData" format=3]
+
+[ext_resource type="Script" path="res://core/main/new_game_data.gd" id="1_new_game"]
+
+[resource]
+script = ExtResource("1_new_game")
+start_location = &"loc_demo_hq"
+start_spawn = &"rest"
+start_night = 1
+start_at_dusk = true
+opening_consequence = &"csq_slice_new_game"
+end_flag = &"flag_slice_dawn_passed"
+end_title = "The night is over"
+end_lines = PackedStringArray("That's the end of this slice of Gravenholm.", "Thank you for playing.", "All of Adrian's powers were open here for testing. The full game may grant them more slowly.", "Lowtown is still yours to walk. The next night has no new story yet.")

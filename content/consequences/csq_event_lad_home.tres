@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_n28ue"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_184p2"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_e0wy4"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_j8h53"]
+
+[sub_resource type="Resource" id="Resource_lsrjl"]
+script = ExtResource("4_j8h53")
+subject = &"flag_event_lad_home"
+
+[resource]
+script = ExtResource("3_e0wy4")
+id = &"csq_event_lad_home"
+story_effects = Array[ExtResource("4_j8h53")]([SubResource("Resource_lsrjl")])

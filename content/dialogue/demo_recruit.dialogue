@@ -1,0 +1,52 @@
+# M10 demo recruit (M10 plan E12). Demo content, not canon: it establishes nothing about the world, and the
+# recruit has no name, history or lore. Speakers are character ids (content/characters/character_registry.tres).
+# State is reached only through `story`, the StoryBridge: here recruit_state_is, loyalty_band_is, intel_tier_is and apply.
+# Every response carries [#approach=...]. Run --import and the dialogue lint (tests/m5/dialogue_lint_test.gd)
+# after editing.
+# The first talk meets the recruit (met). Either answer about the promised debt records a choice tag that the
+# loyalty rules read (kept_word raises loyalty for their `honesty` value, broke_deal lowers it), then makes
+# them a candidate. Recruiting, informed consent and turning are never in dialogue: only the recruitment flow
+# at the roster does them (Q-10, Q-53).
+# M11 (greybox): a candidate can be told what Adrian has learned of House Draven's test lieutenant, a response
+# shown only while his intelligence on Draven is reliable or excellent (story.intel_tier_is); it changes nothing.
+
+~ recruit
+if story.recruit_state_is("recruit_demo_recruit", "unknown"):
+	char_demo_recruit: You're the one who sent the note. Sit, if you like. I don't get up for strangers.
+	char_adrian: I need someone who reads old hands and older ledgers. I'm told that's you.
+	do story.apply("csq_demo_recruit_met")
+	=> recruit_deal
+elif story.recruit_state_is("recruit_demo_recruit", "met"):
+	=> recruit_deal
+elif story.recruit_state_is("recruit_demo_recruit", "candidate"):
+	char_demo_recruit: I said I'd hear your offer. Ask me properly when you're ready.
+	- I will. Not tonight. [#approach=diplomatic]
+		char_demo_recruit: Then I'll wait.
+	- I've been watching House Draven. Its lieutenant rules the soldiers by fear. [if story.intel_tier_is("family_draven", "reliable") or story.intel_tier_is("family_draven", "excellent") /] [#approach=investigative]
+		char_demo_recruit: Then you know more than most. Fear holds until the day it doesn't.
+elif story.recruit_state_is("recruit_demo_recruit", "transitioning"):
+	char_demo_recruit: Give me a few nights. I'm not myself yet.
+elif story.recruit_state_is("recruit_demo_recruit", "recruited") or story.recruit_state_is("recruit_demo_recruit", "active"):
+	if story.loyalty_band_is("recruit_demo_recruit", "wavering"):
+		char_demo_recruit: I'm still here. Don't make me sorry for it.
+	elif story.loyalty_band_is("recruit_demo_recruit", "devoted"):
+		char_demo_recruit: Whatever tonight needs, tell me.
+	else:
+		char_demo_recruit: The work goes well enough. Ask when you need me.
+else:
+	char_demo_recruit: We've said what we had to say.
+=> END
+
+# The deal: the note promised to settle the recruit's debt before they spoke. Reached on the first talk, or
+# again if the recruit is met but the answer was never given.
+~ recruit_deal
+char_demo_recruit: Your note said my debt to the lender would be settled before we spoke. Is it?
+- It's settled. I paid it tonight, as I said I would. [#approach=diplomatic]
+	char_demo_recruit: Then you keep your word. That's rarer than you'd think.
+	do story.apply("csq_demo_recruit_kept_word")
+- The lender agreed to wait. That's as good as paid, surely. [#approach=deceptive]
+	char_demo_recruit: That isn't what you promised. I'll remember it.
+	do story.apply("csq_demo_recruit_broke_deal")
+char_demo_recruit: All right. I'll hear what you want from me. Ask me properly when you're ready.
+do story.apply("csq_demo_recruit_candidate")
+=> END

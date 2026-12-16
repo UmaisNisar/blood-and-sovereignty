@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestRegistry" format=3]
+
+[ext_resource type="Script" path="res://systems/quests/quest_data.gd" id="1_quest"]
+[ext_resource type="Script" path="res://systems/quests/quest_registry.gd" id="2_registry"]
+[ext_resource type="Resource" path="res://content/quests/quest_demo_broken_seal.tres" id="3_broken_seal"]
+[ext_resource type="Resource" path="res://content/quests/quest_slice_factors_books.tres" id="m13_factors_books"]
+[ext_resource type="Resource" path="res://content/quests/quest_lead_grey_cart.tres" id="m14f4_quest_lead_grey_cart"]
+[ext_resource type="Resource" path="res://content/quests/quest_lead_watch_coin.tres" id="m14f4_quest_lead_watch_coin"]
+[ext_resource type="Resource" path="res://content/quests/quest_lead_nameless_boat.tres" id="m14f4_quest_lead_nameless_boat"]
+
+[resource]
+script = ExtResource("2_registry")
+quests = Array[ExtResource("1_quest")]([ExtResource("3_broken_seal"), ExtResource("m13_factors_books"), ExtResource("m14f4_quest_lead_grey_cart"), ExtResource("m14f4_quest_lead_watch_coin"), ExtResource("m14f4_quest_lead_nameless_boat")])

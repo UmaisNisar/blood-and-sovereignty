@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://54dhi25orsug"
+path="res://.godot/imported/demo_yard.dialogue-658feaf76318794192081a28d440c17c.tres"
+
+[deps]
+
+source_file="res://content/dialogue/demo_yard.dialogue"
+dest_files=["res://.godot/imported/demo_yard.dialogue-658feaf76318794192081a28d440c17c.tres"]
+
+[params]
+
+defaults=true

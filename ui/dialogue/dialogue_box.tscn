@@ -1,0 +1,114 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/dialogue/dialogue_box.gd" id="1_box"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_body"]
+bg_color = Color(0.078431375, 0.105882354, 0.1764706, 0.94)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab"]
+bg_color = Color(0.078431375, 0.105882354, 0.1764706, 0.94)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.043137256, 0.05490196, 0.101960786, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36078432, 0.3764706, 0.41960785, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[node name="DialogueBox" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -129.0
+offset_right = 304.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_box")
+
+[node name="Body" type="Panel" parent="."]
+layout_mode = 0
+offset_top = 17.0
+offset_right = 608.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_body")
+
+[node name="PortraitFrame" type="Panel" parent="Body"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 81.0
+offset_bottom = 81.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Portrait" type="TextureRect" parent="Body/PortraitFrame"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 65.0
+offset_bottom = 65.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Line" type="Label" parent="Body"]
+layout_mode = 0
+offset_left = 91.0
+offset_right = 598.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_none")
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 6
+
+[node name="NameTab" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 159.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tab")
+
+[node name="Name" type="Label" parent="NameTab"]
+layout_mode = 0
+offset_left = 6.0
+offset_right = 138.0
+offset_bottom = 17.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="HintTab" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 481.0
+offset_right = 593.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tab")
+
+[node name="Hint" type="Label" parent="HintTab"]
+layout_mode = 0
+offset_left = 6.0
+offset_right = 106.0
+offset_bottom = 17.0
+mouse_filter = 2
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

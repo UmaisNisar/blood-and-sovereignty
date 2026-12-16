@@ -1,0 +1,350 @@
+[gd_resource type="Resource" script_class="ConsequenceRegistry" format=3]
+
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="1_3ejg6"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="2_t03yt"]
+[ext_resource type="Script" path="res://core/content/consequence_registry.gd" id="3_wphjo"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_draven_watched.tres" id="m11_draven_watched"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_draven_glimpsed.tres" id="m11_draven_glimpsed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_soldiers_turned.tres" id="m11_lieutenant_soldiers_turned"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_soldiers_wavered.tres" id="m11_lieutenant_soldiers_wavered"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_compromised.tres" id="m11_lieutenant_compromised"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_killed_clean.tres" id="m11_lieutenant_killed_clean"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_killed_loud.tres" id="m11_lieutenant_killed_loud"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_ambush_failed.tres" id="m11_lieutenant_ambush_failed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_frame_morvane.tres" id="m11_frame_morvane"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_frame_morvane_sloppy.tres" id="m11_frame_morvane_sloppy"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_morvane_head_struck.tres" id="m11_morvane_head_struck"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_morvane_head_wounded.tres" id="m11_morvane_head_wounded"]
+[ext_resource type="Resource" path="res://content/consequences/csq_demo_lieutenant_replaced.tres" id="m11_lieutenant_replaced"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_new_game.tres" id="m13_slice_new_game"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_intel_read.tres" id="m13_slice_intel_read"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_op_start.tres" id="m13_slice_op_start"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_found_hatch.tres" id="m13_slice_found_hatch"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_tally_slip.tres" id="m13_slice_tally_slip"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_notebook_read.tres" id="m14_slice_notebook_read"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_briefed.tres" id="m14n_slice_briefed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_factor_met.tres" id="m14n_slice_factor_met"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_reunion_seen.tres" id="m14n_slice_reunion_seen"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ida_dusk_heard.tres" id="m14n_slice_ida_dusk_heard"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_quay_guard_a_fed.tres" id="m14_slice_quay_guard_a_fed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_quay_guard_a_fought.tres" id="m14_slice_quay_guard_a_fought"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_quay_guard_b_fed.tres" id="m14_slice_quay_guard_b_fed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_quay_guard_b_fought.tres" id="m14_slice_quay_guard_b_fought"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_quay_guard_fought.tres" id="m13_slice_quay_guard_fought"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_keeper_west_down.tres" id="m13_slice_keeper_west_down"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_keeper_east_down.tres" id="m13_slice_keeper_east_down"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_captives_freed.tres" id="m13_slice_captives_freed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_record_sneak.tres" id="m13_slice_record_sneak"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_record_fight.tres" id="m13_slice_record_fight"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_threatened_captives.tres" id="m13_slice_threatened_captives"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ida_met.tres" id="m13_slice_ida_met"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ida_told.tres" id="m13_slice_ida_told"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ida_candidate.tres" id="m13_slice_ida_candidate"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ida_refused.tres" id="m13_slice_ida_refused"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ida_left.tres" id="m13_slice_ida_left"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_promised.tres" id="m13_slice_promised"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_ledger_found.tres" id="m13_slice_ledger_found"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_blackmail.tres" id="m13_slice_blackmail"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_factor_deceived.tres" id="m13_slice_factor_deceived"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_frame_planted.tres" id="m13_slice_frame_planted"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_frame_clean.tres" id="m13_slice_frame_clean"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_frame_seen.tres" id="m13_slice_frame_seen"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_eliminate.tres" id="m13_slice_eliminate"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_eliminate_quiet.tres" id="m13_slice_eliminate_quiet"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_eliminate_loud.tres" id="m13_slice_eliminate_loud"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_promise_kept.tres" id="m13_slice_promise_kept"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_promise_broken.tres" id="m13_slice_promise_broken"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_approach_sneak.tres" id="m13_slice_approach_sneak"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_approach_fight.tres" id="m13_slice_approach_fight"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_night_partial.tres" id="m13_slice_night_partial"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_removal_by_contacts.tres" id="m13_slice_removal_by_contacts"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_dawn_marker.tres" id="m13_slice_dawn_marker"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_tallyman_down.tres" id="m14w_slice_tallyman_down"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_loader_down.tres" id="m14w_slice_loader_down"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_cart_looked.tres" id="m14f4_csq_lead_cart_looked"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_cart_chalk.tres" id="m14f4_csq_lead_cart_chalk"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_cart_asked.tres" id="m14f4_csq_lead_cart_asked"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_cart_watched.tres" id="m14f4_csq_lead_cart_watched"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_cart_broken.tres" id="m14f4_csq_lead_cart_broken"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_coin_heard.tres" id="m14f4_csq_lead_coin_heard"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_coin_proof.tres" id="m14f4_csq_lead_coin_proof"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_coin_leverage.tres" id="m14f4_csq_lead_coin_leverage"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_coin_exposed.tres" id="m14f4_csq_lead_coin_exposed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_boat_tip.tres" id="m14f4_csq_lead_boat_tip"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_boat_looked.tres" id="m14f4_csq_lead_boat_looked"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_boat_rings.tres" id="m14f4_csq_lead_boat_rings"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_boat_asked.tres" id="m14f4_csq_lead_boat_asked"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_boat_exposed.tres" id="m14f4_csq_lead_boat_exposed"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_boat_cut.tres" id="m14f4_csq_lead_boat_cut"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_cart_read.tres" id="m14f4_csq_event_cart_read"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_cart_pinned.tres" id="m14f4_csq_event_cart_pinned"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_debt_struck.tres" id="m14f4_csq_event_debt_struck"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_debt_read.tres" id="m14f4_csq_event_debt_read"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_lad_asked.tres" id="m14f4_csq_event_lad_asked"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_lad_home.tres" id="m14f4_csq_event_lad_home"]
+[ext_resource type="Resource" path="res://content/consequences/csq_event_lad_heard.tres" id="m14f4_csq_event_lad_heard"]
+
+[ext_resource type="Resource" path="res://content/consequences/csq_city_contact_hanne_mission.tres" id="f5_city_contact_hanne_mission"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_contact_bram_counts.tres" id="f5_city_contact_bram_counts"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_contact_bram_canal.tres" id="f5_city_contact_bram_canal"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_contact_ida_canal.tres" id="f5_city_contact_ida_canal"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_contact_quay_debts_paid.tres" id="f5_city_contact_quay_debts_paid"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_contact_hanne_refused.tres" id="f5_city_contact_hanne_refused"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_watchman_talks.tres" id="f5_city_watchman_talks"]
+[ext_resource type="Resource" path="res://content/consequences/csq_city_gate_watched.tres" id="f5_city_gate_watched"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_lookout_a_down.tres" id="m14f4_csq_slice_lookout_a_down"]
+[ext_resource type="Resource" path="res://content/consequences/csq_slice_lookout_b_down.tres" id="m14f4_csq_slice_lookout_b_down"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_cart_slate.tres" id="m14f4_csq_lead_cart_slate"]
+[ext_resource type="Resource" path="res://content/consequences/csq_lead_coin_roll.tres" id="m14f4_csq_lead_coin_roll"]
+[sub_resource type="Resource" id="Resource_t17wi"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_read_letter"
+
+[sub_resource type="Resource" id="Effect_letter_item"]
+script = ExtResource("2_t03yt")
+type = 4
+subject = &"item_demo_letter"
+
+[sub_resource type="Resource" id="Effect_letter_quest"]
+script = ExtResource("2_t03yt")
+type = 6
+subject = &"quest_demo_broken_seal"
+
+[sub_resource type="Resource" id="Resource_5prqt"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_read_letter"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Resource_t17wi"), SubResource("Effect_letter_item"), SubResource("Effect_letter_quest")])
+
+[sub_resource type="Resource" id="Resource_slqne"]
+script = ExtResource("2_t03yt")
+type = 2
+subject = &"char_demo_lamplighter"
+value = &"cooperative"
+
+[sub_resource type="Resource" id="Resource_mm7n6"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_lamplighter_reassured"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Resource_slqne")])
+
+[sub_resource type="Resource" id="Resource_vtfxa"]
+script = ExtResource("2_t03yt")
+type = 2
+subject = &"char_demo_lamplighter"
+value = &"fearful"
+
+[sub_resource type="Resource" id="Resource_rxntu"]
+script = ExtResource("2_t03yt")
+type = 3
+subject = &"threatened_innocent"
+
+[sub_resource type="Resource" id="Resource_eylh7"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_lamplighter_threatened"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Resource_vtfxa"), SubResource("Resource_rxntu")])
+
+[sub_resource type="Resource" id="Resource_r5f2a"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_ferryman_called"
+
+[sub_resource type="Resource" id="Resource_8m75j"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_ferryman_called"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Resource_r5f2a")])
+
+[sub_resource type="Resource" id="Effect_notebook_item"]
+script = ExtResource("2_t03yt")
+type = 4
+subject = &"item_demo_notebook"
+
+[sub_resource type="Resource" id="Csq_found_notebook"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_found_notebook"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_notebook_item")])
+
+[sub_resource type="Resource" id="Effect_page_item"]
+script = ExtResource("2_t03yt")
+type = 4
+subject = &"item_demo_torn_page"
+
+[sub_resource type="Resource" id="Csq_found_page"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_found_page"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_page_item")])
+
+[sub_resource type="Resource" id="Effect_deflected_flag"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_ferryman_deflected"
+
+[sub_resource type="Resource" id="Csq_ferryman_deflected"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_ferryman_deflected"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_deflected_flag")])
+
+[sub_resource type="Resource" id="Effect_told_flag"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_lamplighter_told"
+
+[sub_resource type="Resource" id="Effect_told_objective"]
+script = ExtResource("2_t03yt")
+type = 7
+subject = &"quest_demo_broken_seal"
+value = &"obj_demo_witness"
+
+[sub_resource type="Resource" id="Csq_lamplighter_told"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_lamplighter_told"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_told_flag"), SubResource("Effect_told_objective")])
+
+[sub_resource type="Resource" id="Effect_testimony_approach"]
+script = ExtResource("2_t03yt")
+type = 8
+subject = &"quest_demo_broken_seal"
+value = &"talk"
+
+[sub_resource type="Resource" id="Csq_seal_testimony"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_seal_testimony"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_testimony_approach")])
+
+[sub_resource type="Resource" id="Effect_evidence_approach"]
+script = ExtResource("2_t03yt")
+type = 8
+subject = &"quest_demo_broken_seal"
+value = &"investigate"
+
+[sub_resource type="Resource" id="Effect_evidence_objective"]
+script = ExtResource("2_t03yt")
+type = 7
+subject = &"quest_demo_broken_seal"
+value = &"obj_demo_evidence"
+
+[sub_resource type="Resource" id="Csq_seal_evidence"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_seal_evidence"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_evidence_approach"), SubResource("Effect_evidence_objective")])
+
+[sub_resource type="Resource" id="Effect_word_outcome"]
+script = ExtResource("2_t03yt")
+type = 9
+subject = &"quest_demo_broken_seal"
+value = &"word_given"
+
+[sub_resource type="Resource" id="Effect_word_settle"]
+script = ExtResource("2_t03yt")
+type = 7
+subject = &"quest_demo_broken_seal"
+value = &"obj_demo_settle"
+
+[sub_resource type="Resource" id="Csq_seal_word_given"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_seal_word_given"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_word_outcome"), SubResource("Effect_word_settle")])
+
+[sub_resource type="Resource" id="Effect_warned_threat"]
+script = ExtResource("2_t03yt")
+type = 3
+subject = &"threatened_innocent"
+
+[sub_resource type="Resource" id="Effect_warned_outcome"]
+script = ExtResource("2_t03yt")
+type = 9
+subject = &"quest_demo_broken_seal"
+value = &"warned_off"
+
+[sub_resource type="Resource" id="Effect_warned_settle"]
+script = ExtResource("2_t03yt")
+type = 7
+subject = &"quest_demo_broken_seal"
+value = &"obj_demo_settle"
+
+[sub_resource type="Resource" id="Csq_seal_warned_off"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_seal_warned_off"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_warned_threat"), SubResource("Effect_warned_outcome"), SubResource("Effect_warned_settle")])
+
+[sub_resource type="Resource" id="Effect_fed_on_enemy"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_fed_on_enemy"
+
+[sub_resource type="Resource" id="Csq_fed_on_enemy"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_fed_on_enemy"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_fed_on_enemy")])
+
+[sub_resource type="Resource" id="Effect_start_broken_seal"]
+script = ExtResource("2_t03yt")
+type = 6
+subject = &"quest_demo_broken_seal"
+
+[sub_resource type="Resource" id="Csq_start_broken_seal"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_start_broken_seal"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_start_broken_seal")])
+
+[sub_resource type="Resource" id="Effect_guard_taken_down"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_guard_taken_down"
+
+[sub_resource type="Resource" id="Effect_guard_fed_on"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_fed_on_enemy"
+
+[sub_resource type="Resource" id="Csq_guard_taken_down"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_guard_taken_down"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_guard_taken_down"), SubResource("Effect_guard_fed_on")])
+
+[sub_resource type="Resource" id="Effect_guard_defeated"]
+script = ExtResource("2_t03yt")
+subject = &"flag_demo_guard_taken_down"
+
+[sub_resource type="Resource" id="Csq_guard_defeated"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_guard_defeated"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_guard_defeated")])
+
+[sub_resource type="Resource" id="Effect_recruit_met"]
+script = ExtResource("2_t03yt")
+type = 11
+subject = &"recruit_demo_recruit"
+value = &"met"
+
+[sub_resource type="Resource" id="Csq_recruit_met"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_recruit_met"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_recruit_met")])
+
+[sub_resource type="Resource" id="Effect_recruit_candidate"]
+script = ExtResource("2_t03yt")
+type = 11
+subject = &"recruit_demo_recruit"
+value = &"candidate"
+
+[sub_resource type="Resource" id="Csq_recruit_candidate"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_recruit_candidate"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_recruit_candidate")])
+
+[sub_resource type="Resource" id="Effect_broke_deal"]
+script = ExtResource("2_t03yt")
+type = 3
+subject = &"broke_deal"
+
+[sub_resource type="Resource" id="Csq_broke_deal"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_recruit_broke_deal"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_broke_deal")])
+
+[sub_resource type="Resource" id="Effect_kept_word"]
+script = ExtResource("2_t03yt")
+type = 3
+subject = &"kept_word"
+
+[sub_resource type="Resource" id="Csq_kept_word"]
+script = ExtResource("1_3ejg6")
+id = &"csq_demo_recruit_kept_word"
+story_effects = Array[ExtResource("2_t03yt")]([SubResource("Effect_kept_word")])
+
+[resource]
+script = ExtResource("3_wphjo")
+consequences = Array[ExtResource("1_3ejg6")]([SubResource("Resource_5prqt"), SubResource("Resource_mm7n6"), SubResource("Resource_eylh7"), SubResource("Resource_8m75j"), SubResource("Csq_found_notebook"), SubResource("Csq_found_page"), SubResource("Csq_ferryman_deflected"), SubResource("Csq_lamplighter_told"), SubResource("Csq_seal_testimony"), SubResource("Csq_seal_evidence"), SubResource("Csq_seal_word_given"), SubResource("Csq_seal_warned_off"), SubResource("Csq_fed_on_enemy"), SubResource("Csq_start_broken_seal"), SubResource("Csq_guard_taken_down"), SubResource("Csq_guard_defeated"), SubResource("Csq_recruit_met"), SubResource("Csq_recruit_candidate"), SubResource("Csq_broke_deal"), SubResource("Csq_kept_word"), ExtResource("m11_draven_watched"), ExtResource("m11_draven_glimpsed"), ExtResource("m11_lieutenant_soldiers_turned"), ExtResource("m11_lieutenant_soldiers_wavered"), ExtResource("m11_lieutenant_compromised"), ExtResource("m11_lieutenant_killed_clean"), ExtResource("m11_lieutenant_killed_loud"), ExtResource("m11_lieutenant_ambush_failed"), ExtResource("m11_frame_morvane"), ExtResource("m11_frame_morvane_sloppy"), ExtResource("m11_morvane_head_struck"), ExtResource("m11_morvane_head_wounded"), ExtResource("m11_lieutenant_replaced"), ExtResource("m13_slice_new_game"), ExtResource("m13_slice_intel_read"), ExtResource("m13_slice_op_start"), ExtResource("m13_slice_found_hatch"), ExtResource("m13_slice_tally_slip"), ExtResource("m13_slice_quay_guard_fought"), ExtResource("m13_slice_keeper_west_down"), ExtResource("m13_slice_keeper_east_down"), ExtResource("m13_slice_captives_freed"), ExtResource("m13_slice_record_sneak"), ExtResource("m13_slice_record_fight"), ExtResource("m13_slice_threatened_captives"), ExtResource("m13_slice_ida_met"), ExtResource("m13_slice_ida_told"), ExtResource("m13_slice_ida_candidate"), ExtResource("m13_slice_ida_refused"), ExtResource("m13_slice_ida_left"), ExtResource("m13_slice_promised"), ExtResource("m13_slice_ledger_found"), ExtResource("m13_slice_blackmail"), ExtResource("m13_slice_factor_deceived"), ExtResource("m13_slice_frame_planted"), ExtResource("m13_slice_frame_clean"), ExtResource("m13_slice_frame_seen"), ExtResource("m13_slice_eliminate"), ExtResource("m13_slice_eliminate_quiet"), ExtResource("m13_slice_eliminate_loud"), ExtResource("m13_slice_promise_kept"), ExtResource("m13_slice_promise_broken"), ExtResource("m13_slice_approach_sneak"), ExtResource("m13_slice_approach_fight"), ExtResource("m13_slice_night_partial"), ExtResource("m13_slice_removal_by_contacts"), ExtResource("m13_slice_dawn_marker"), ExtResource("m14_slice_notebook_read"), ExtResource("m14_slice_quay_guard_a_fed"), ExtResource("m14_slice_quay_guard_a_fought"), ExtResource("m14_slice_quay_guard_b_fed"), ExtResource("m14_slice_quay_guard_b_fought"), ExtResource("m14w_slice_tallyman_down"), ExtResource("m14w_slice_loader_down"), ExtResource("m14n_slice_briefed"), ExtResource("m14n_slice_factor_met"), ExtResource("m14n_slice_reunion_seen"), ExtResource("m14n_slice_ida_dusk_heard"), ExtResource("m14f4_csq_lead_cart_looked"), ExtResource("m14f4_csq_lead_cart_chalk"), ExtResource("m14f4_csq_lead_cart_asked"), ExtResource("m14f4_csq_lead_cart_watched"), ExtResource("m14f4_csq_lead_cart_broken"), ExtResource("m14f4_csq_lead_coin_heard"), ExtResource("m14f4_csq_lead_coin_proof"), ExtResource("m14f4_csq_lead_coin_leverage"), ExtResource("m14f4_csq_lead_coin_exposed"), ExtResource("m14f4_csq_lead_boat_tip"), ExtResource("m14f4_csq_lead_boat_looked"), ExtResource("m14f4_csq_lead_boat_rings"), ExtResource("m14f4_csq_lead_boat_asked"), ExtResource("m14f4_csq_lead_boat_exposed"), ExtResource("m14f4_csq_lead_boat_cut"), ExtResource("m14f4_csq_event_cart_read"), ExtResource("m14f4_csq_event_cart_pinned"), ExtResource("m14f4_csq_event_debt_struck"), ExtResource("m14f4_csq_event_debt_read"), ExtResource("m14f4_csq_event_lad_asked"), ExtResource("m14f4_csq_event_lad_home"), ExtResource("m14f4_csq_event_lad_heard"), ExtResource("f5_city_contact_hanne_mission"), ExtResource("f5_city_contact_bram_counts"), ExtResource("f5_city_contact_bram_canal"), ExtResource("f5_city_contact_ida_canal"), ExtResource("f5_city_contact_quay_debts_paid"), ExtResource("f5_city_contact_hanne_refused"), ExtResource("f5_city_watchman_talks"), ExtResource("f5_city_gate_watched"), ExtResource("m14f4_csq_slice_lookout_a_down"), ExtResource("m14f4_csq_slice_lookout_b_down"), ExtResource("m14f4_csq_lead_cart_slate"), ExtResource("m14f4_csq_lead_coin_roll")])

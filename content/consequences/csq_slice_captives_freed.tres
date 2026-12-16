@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_ublw5"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_jfdeo"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_mj6ca"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_64hyd"]
+
+[sub_resource type="Resource" id="Resource_we2k4"]
+script = ExtResource("4_64hyd")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_gs0ta"]
+script = ExtResource("4_64hyd")
+subject = &"flag_slice_captives_freed"
+
+[sub_resource type="Resource" id="Resource_vh4t4"]
+script = ExtResource("4_64hyd")
+type = 1
+subject = &"flag_slice_work_pending"
+
+[sub_resource type="Resource" id="Resource_o08ns"]
+script = ExtResource("4_64hyd")
+type = 1
+subject = &"flag_slice_briefing_pending"
+
+[sub_resource type="Resource" id="Resource_l62x0"]
+script = ExtResource("4_64hyd")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_hanne"
+
+[sub_resource type="Resource" id="Resource_2sjy2"]
+script = ExtResource("4_64hyd")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_free_captives"
+
+[resource]
+script = ExtResource("3_mj6ca")
+id = &"csq_slice_captives_freed"
+story_effects = Array[ExtResource("4_64hyd")]([SubResource("Resource_we2k4"), SubResource("Resource_gs0ta"), SubResource("Resource_vh4t4"), SubResource("Resource_o08ns"), SubResource("Resource_l62x0"), SubResource("Resource_2sjy2")])

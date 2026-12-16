@@ -1,0 +1,228 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://world/location/location.gd" id="1_n2w3t"]
+[ext_resource type="PackedScene" path="res://world/lighting/ambient_interior.tscn" id="2_kor0o"]
+[ext_resource type="TileSet" path="res://world/tilesets/interior.tres" id="3_c2ond"]
+[ext_resource type="PackedScene" path="res://world/props/prop.tscn" id="4_nvh4d"]
+[ext_resource type="Script" path="res://world/components/senses_highlight.gd" id="5_ts762"]
+[ext_resource type="Script" path="res://world/components/inspectable.gd" id="6_xqcnf"]
+[ext_resource type="Script" path="res://world/components/senses_reveal.gd" id="7_kfqc6"]
+[ext_resource type="Script" path="res://world/components/save_point.gd" id="8_6todn"]
+[ext_resource type="PackedScene" path="res://world/lighting/candle_light.tscn" id="9_yrxak"]
+[ext_resource type="PackedScene" path="res://world/lighting/window_moonlight.tscn" id="10_8v027"]
+[ext_resource type="Script" path="res://world/location/spawn_point.gd" id="11_ro3iu"]
+[ext_resource type="Script" path="res://world/components/door.gd" id="12_2xs0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_id3di"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w5qp"]
+size = Vector2(30, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vn24t"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1esr"]
+size = Vector2(26, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85mhe"]
+size = Vector2(26, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bneem"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebdaj"]
+size = Vector2(20, 16)
+
+[node name="DemoStudy" type="Node2D" unique_id=575773912]
+script = ExtResource("1_n2w3t")
+location_id = &"loc_demo_study"
+bounds = Rect2i(0, 0, 400, 208)
+
+[node name="CanvasModulate" parent="." unique_id=338820707 instance=ExtResource("2_kor0o")]
+
+[node name="Void" type="Polygon2D" parent="." unique_id=2097893786]
+light_mask = 0
+color = Color(0.043137256, 0.05490196, 0.101960786, 1)
+polygon = PackedVector2Array(-480, -480, 880, -480, 880, 688, -480, 688)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1329454659]
+tile_map_data = PackedByteArray("AAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAABAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAABAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAABAAAAAAAVAAMAAAABAAAAAAAWAAMAAAAAAAAAAAAXAAMAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAABAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAABAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAABAAAAAAAQAAQAAAABAAAAAAARAAQAAAABAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAABAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAAAAAAAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAABAAAAAAAHAAUAAAABAAAAAAAIAAUAAAABAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAABAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAABAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAABAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAUAAUAAAABAAAAAAAVAAUAAAAAAAAAAAAWAAUAAAAAAAAAAAAXAAUAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAABAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAABAAAAAAARAAYAAAABAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAUAAYAAAAAAAAAAAAVAAYAAAAAAAAAAAAWAAYAAAAAAAAAAAAXAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAABAAAAAAADAAcAAAABAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAABAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAABAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAABAAAAAAALAAcAAAAAAAAAAAAMAAcAAAABAAAAAAANAAcAAAABAAAAAAAOAAcAAAABAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAABAAAAAAASAAcAAAABAAAAAAATAAcAAAAAAAAAAAAUAAcAAAAAAAAAAAAVAAcAAAABAAAAAAAWAAcAAAAAAAAAAAAXAAcAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAABAAAAAAAHAAgAAAABAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAABAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAABAAAAAAARAAgAAAABAAAAAAASAAgAAAABAAAAAAATAAgAAAABAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAAAAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAABAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAABAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAABAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAABAAAAAAAMAAkAAAAAAAAAAAANAAkAAAABAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAABAAAAAAAQAAkAAAABAAAAAAARAAkAAAABAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAUAAkAAAAAAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAAAAAAAAAAXAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAABAAAAAAAHAAoAAAABAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAABAAAAAAALAAoAAAABAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAABAAAAAAAQAAoAAAAAAAAAAAARAAoAAAABAAAAAAASAAoAAAABAAAAAAATAAoAAAAAAAAAAAAUAAoAAAABAAAAAAAVAAoAAAABAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAsAAAAAAAAAAAADAAsAAAABAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAABAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAABAAAAAAAKAAsAAAABAAAAAAALAAsAAAABAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAABAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAAAAAAAAAAXAAsAAAAAAAAAAAA=")
+tile_set = ExtResource("3_c2ond")
+
+[node name="GroundDetail" type="TileMapLayer" parent="." unique_id=1696646129]
+tile_map_data = PackedByteArray("AAANAAgAAAAFAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAAGAAAAAAAQAAgAAAAGAAAAAAARAAgAAAAGAAAAAAASAAgAAAABAAEAAAANAAkAAAAAAAEAAAAOAAkAAAAHAAAAAAAPAAkAAAAHAAAAAAAQAAkAAAAHAAAAAAARAAkAAAAHAAAAAAASAAkAAAACAAEAAAANAAoAAAAFAAAAACAOAAoAAAAGAAAAACAPAAoAAAAGAAAAACAQAAoAAAAGAAAAACARAAoAAAAGAAAAACASAAoAAAABAAEAACA=")
+tile_set = ExtResource("3_c2ond")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=899790199]
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAEABAAAAAAAEAAAAAAACAAAAAAAEAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAAHAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAAEAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAEAAAAAAAOAAAAAAAEAAAAAAAPAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAARAAAAAAAEAAAAAAASAAAAAAAEAAAAAAATAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAVAAAAAAAEAAAAAAAWAAAAAAAEAAAAAAAXAAAAAAAEAAAAAAAYAAAAAAAEAAAAAFAAAAEAAAAEAAAAAEABAAEAAAACAAAAAAACAAEAAAACAAAAAAADAAEAAAACAAAAAAAEAAEAAAACAAAAAAAFAAEAAAACAAAAAAAGAAEAAAACAAAAAAAHAAEAAAACAAAAAAAIAAEAAAACAAAAAAAJAAEAAAACAAAAAAAKAAEAAAACAAAAAAALAAEAAAACAAAAAAAMAAEAAAACAAAAAAANAAEAAAACAAAAAAAOAAEAAAACAAAAAAAPAAEAAAACAAAAAAAQAAEAAAACAAAAAAARAAEAAAACAAAAAAASAAEAAAACAAAAAAATAAEAAAACAAAAAAAUAAEAAAACAAAAAAAVAAEAAAACAAAAAAAWAAEAAAACAAAAAAAXAAEAAAACAAAAAAAYAAEAAAAEAAAAAFAAAAIAAAAEAAAAAEABAAIAAAADAAAAAAACAAIAAAADAAAAAAADAAIAAAADAAAAAAAEAAIAAAADAAAAAAAFAAIAAAADAAAAAAAGAAIAAAADAAAAAAAHAAIAAAADAAAAAAAIAAIAAAADAAAAAAAJAAIAAAADAAAAAAAKAAIAAAADAAAAAAALAAIAAAADAAAAAAAMAAIAAAADAAAAAAANAAIAAAADAAAAAAAOAAIAAAADAAAAAAAPAAIAAAADAAAAAAAQAAIAAAADAAAAAAARAAIAAAADAAAAAAASAAIAAAADAAAAAAATAAIAAAADAAAAAAAUAAIAAAADAAAAAAAVAAIAAAADAAAAAAAWAAIAAAADAAAAAAAXAAIAAAADAAAAAAAYAAIAAAAEAAAAAFAAAAMAAAAEAAAAAEAYAAMAAAAEAAAAAFAAAAQAAAAEAAAAAEAYAAQAAAAEAAAAAFAAAAUAAAAEAAAAAEAYAAUAAAAEAAAAAFAAAAYAAAAEAAAAAEAYAAYAAAAEAAAAAFAAAAcAAAAEAAAAAEAYAAcAAAAEAAAAAFAAAAgAAAAEAAAAAEAYAAgAAAAEAAAAAFAAAAkAAAAEAAAAAEAYAAkAAAAEAAAAAFAAAAoAAAAEAAAAAEAYAAoAAAAEAAAAAFAAAAsAAAAEAAAAAEAYAAsAAAAEAAAAAFAAAAwAAAAEAAAAAEABAAwAAAAEAAAAACACAAwAAAAEAAAAACADAAwAAAAEAAAAACAEAAwAAAAEAAAAACAFAAwAAAAEAAAAACAGAAwAAAAEAAAAACAHAAwAAAAEAAAAACAIAAwAAAAEAAAAACAJAAwAAAAEAAAAACAKAAwAAAAEAAAAACALAAwAAAAEAAAAACAMAAwAAAAEAAAAACANAAwAAAAEAAAAACAOAAwAAAAEAAAAACAPAAwAAAAEAAAAACAQAAwAAAAEAAAAACARAAwAAAAEAAAAACASAAwAAAAEAAAAACATAAwAAAAEAAAAACAUAAwAAAAEAAAAACAVAAwAAAAEAAAAACAWAAwAAAAEAAAAACAXAAwAAAAEAAAAACAYAAwAAAAEAAAAAFA=")
+tile_set = ExtResource("3_c2ond")
+
+[node name="FloorProps" type="Node2D" parent="." unique_id=1060154486]
+
+[node name="Letter" parent="FloorProps" unique_id=1449084711 instance=ExtResource("4_nvh4d")]
+position = Vector2(252, 160)
+index = 11
+footprint = Rect2i(0, 0, 0, 0)
+
+[node name="SensesHighlight" type="Node" parent="FloorProps/Letter" unique_id=935491131]
+script = ExtResource("5_ts762")
+
+[node name="SensesPage" type="Node2D" parent="FloorProps" unique_id=888772318]
+position = Vector2(206, 121)
+
+[node name="Page" parent="FloorProps/SensesPage" unique_id=350263095 instance=ExtResource("4_nvh4d")]
+index = 11
+footprint = Rect2i(0, 0, 0, 0)
+
+[node name="InspectPage" type="Area2D" parent="FloorProps/SensesPage" unique_id=759863102]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_xqcnf")
+lines = PackedStringArray("A page torn from a pocket notebook, damp at the edges.", "Small, hard handwriting. Someone stood at this desk tonight.")
+consequence = &"csq_demo_found_page"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorProps/SensesPage/InspectPage" unique_id=1684077170]
+shape = SubResource("RectangleShape2D_id3di")
+
+[node name="SensesReveal" type="Node" parent="FloorProps/SensesPage" unique_id=1807865739]
+script = ExtResource("7_kfqc6")
+
+[node name="Sorted" type="Node2D" parent="." unique_id=1260098511]
+y_sort_enabled = true
+
+[node name="Bookshelf" parent="Sorted" unique_id=364950367 instance=ExtResource("4_nvh4d")]
+position = Vector2(40, 56)
+index = 7
+footprint = Rect2i(-13, -8, 26, 8)
+
+[node name="Bookshelf2" parent="Sorted" unique_id=1527503922 instance=ExtResource("4_nvh4d")]
+position = Vector2(72, 56)
+index = 7
+footprint = Rect2i(-13, -8, 26, 8)
+
+[node name="Chair" parent="Sorted" unique_id=649956788 instance=ExtResource("4_nvh4d")]
+position = Vector2(100, 82)
+index = 10
+footprint = Rect2i(-7, -6, 14, 6)
+
+[node name="Window" parent="Sorted" unique_id=827452442 instance=ExtResource("4_nvh4d")]
+position = Vector2(152, 51)
+index = 6
+footprint = Rect2i(0, 0, 0, 0)
+
+[node name="StreetDoor" parent="Sorted" unique_id=1721622740 instance=ExtResource("4_nvh4d")]
+position = Vector2(328, 48)
+index = 3
+footprint = Rect2i(0, 0, 0, 0)
+
+[node name="Desk" parent="Sorted" unique_id=1764960648 instance=ExtResource("4_nvh4d")]
+position = Vector2(232, 112)
+index = 8
+footprint = Rect2i(-15, -10, 30, 10)
+
+[node name="Candelabra" parent="Sorted/Desk" unique_id=1835568606 instance=ExtResource("4_nvh4d")]
+position = Vector2(-6, -16)
+index = 9
+footprint = Rect2i(0, 0, 0, 0)
+
+[node name="Chair2" parent="Sorted" unique_id=1916632133 instance=ExtResource("4_nvh4d")]
+position = Vector2(266, 114)
+index = 10
+footprint = Rect2i(-7, -6, 14, 6)
+
+[node name="Barrel" parent="Sorted" unique_id=57030864 instance=ExtResource("4_nvh4d")]
+position = Vector2(348, 186)
+index = 2
+footprint = Rect2i(-7, -7, 14, 7)
+
+[node name="Crate" parent="Sorted" unique_id=113253946 instance=ExtResource("4_nvh4d")]
+position = Vector2(366, 189)
+
+[node name="InspectDesk" type="Area2D" parent="Sorted" unique_id=1009793345]
+position = Vector2(232, 114)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_xqcnf")
+lines = PackedStringArray("A writing desk, its varnish worn pale where wrists have rested.", "The candles were lit not long ago.")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sorted/InspectDesk" unique_id=1821339048]
+shape = SubResource("RectangleShape2D_8w5qp")
+
+[node name="InspectLetter" type="Area2D" parent="Sorted" unique_id=1607279888]
+position = Vector2(252, 160)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_xqcnf")
+lines = PackedStringArray("A letter, folded once and left face down.", "The seal is already broken.")
+consequence = &"csq_demo_read_letter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sorted/InspectLetter" unique_id=484469972]
+shape = SubResource("RectangleShape2D_vn24t")
+
+[node name="InspectBookshelf" type="Area2D" parent="Sorted" unique_id=6943276]
+position = Vector2(40, 58)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_xqcnf")
+lines = PackedStringArray("Ledgers and almanacs, their spines cracked from use.", "Dust on every shelf but the lowest.")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sorted/InspectBookshelf" unique_id=664460374]
+shape = SubResource("RectangleShape2D_a1esr")
+
+[node name="InspectBookshelf2" type="Area2D" parent="Sorted" unique_id=1837249420]
+position = Vector2(72, 58)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("6_xqcnf")
+lines = PackedStringArray("A row of sermons nobody has opened.", "The bindings have faded to the colour of weak tea.")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sorted/InspectBookshelf2" unique_id=312788534]
+shape = SubResource("RectangleShape2D_85mhe")
+
+[node name="SavePoint" type="Area2D" parent="Sorted" unique_id=952079465]
+position = Vector2(100, 86)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("8_6todn")
+spawn_id = &"rest"
+verb = "Rest"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sorted/SavePoint" unique_id=943002501]
+shape = SubResource("RectangleShape2D_bneem")
+
+[node name="Overhead" type="TileMapLayer" parent="." unique_id=1432238875]
+tile_set = ExtResource("3_c2ond")
+
+[node name="Lights" type="Node2D" parent="." unique_id=780762141]
+
+[node name="Candelabra" parent="Lights" unique_id=395625269 instance=ExtResource("9_yrxak")]
+position = Vector2(226, 80)
+
+[node name="WindowMoon" parent="Lights" unique_id=1842525783 instance=ExtResource("10_8v027")]
+position = Vector2(152, 66)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=659538588]
+
+[node name="from_street" type="Marker2D" parent="SpawnPoints" unique_id=412027229]
+position = Vector2(328, 76)
+script = ExtResource("11_ro3iu")
+
+[node name="rest" type="Marker2D" parent="SpawnPoints" unique_id=1508406736]
+position = Vector2(100, 116)
+script = ExtResource("11_ro3iu")
+facing = Vector2i(0, -1)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1385261115]
+
+[node name="DoorToStreet" type="Area2D" parent="Exits" unique_id=1633932910]
+position = Vector2(328, 48)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("12_2xs0m")
+target_location = &"loc_demo_street"
+target_spawn = &"from_study"
+verb = "Open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/DoorToStreet" unique_id=810180670]
+shape = SubResource("RectangleShape2D_ebdaj")

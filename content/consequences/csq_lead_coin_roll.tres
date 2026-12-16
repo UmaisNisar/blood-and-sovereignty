@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_ku4yn"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_53tfa"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_2666a"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_eus1j"]
+
+[sub_resource type="Resource" id="Resource_yxk0k"]
+script = ExtResource("4_eus1j")
+type = 6
+subject = &"quest_lead_watch_coin"
+
+[sub_resource type="Resource" id="Resource_7t8ne"]
+script = ExtResource("4_eus1j")
+subject = &"flag_lead_watch_coin_roll"
+
+[sub_resource type="Resource" id="Resource_7n1ur"]
+script = ExtResource("4_eus1j")
+type = 7
+subject = &"quest_lead_watch_coin"
+value = &"obj_lead_coin_roll"
+
+[resource]
+script = ExtResource("3_2666a")
+id = &"csq_lead_coin_roll"
+story_effects = Array[ExtResource("4_eus1j")]([SubResource("Resource_yxk0k"), SubResource("Resource_7t8ne"), SubResource("Resource_7n1ur")])

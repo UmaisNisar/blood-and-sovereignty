@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_v6yi6"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_6t1xb"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_35rd3"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_uqjft"]
+
+[sub_resource type="Resource" id="Resource_jnrqs"]
+script = ExtResource("2_6t1xb")
+type = 5
+subject = &"kf_slice_factor"
+
+[sub_resource type="Resource" id="Resource_tn4ml"]
+script = ExtResource("2_6t1xb")
+type = 13
+family = &"family_sable"
+value = &"unknown"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_c1lb1"]
+script = ExtResource("2_6t1xb")
+type = 4
+subject = &"ghost"
+amount = 2
+
+[sub_resource type="Resource" id="Resource_51x3e"]
+script = ExtResource("4_uqjft")
+type = 6
+subject = &"quest_slice_factors_books"
+
+[sub_resource type="Resource" id="Resource_apwag"]
+script = ExtResource("4_uqjft")
+type = 9
+subject = &"quest_slice_factors_books"
+value = &"eliminate"
+
+[sub_resource type="Resource" id="Resource_yr7nc"]
+script = ExtResource("4_uqjft")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_hear_hanne"
+
+[sub_resource type="Resource" id="Resource_jfpre"]
+script = ExtResource("4_uqjft")
+type = 7
+subject = &"quest_slice_factors_books"
+value = &"obj_slice_deal_with_factor"
+
+[sub_resource type="Resource" id="Resource_nou34"]
+script = ExtResource("4_uqjft")
+subject = &"flag_slice_factor_dead"
+
+[resource]
+script = ExtResource("3_35rd3")
+id = &"csq_slice_removal_by_contacts"
+story_effects = Array[ExtResource("4_uqjft")]([SubResource("Resource_51x3e"), SubResource("Resource_apwag"), SubResource("Resource_yr7nc"), SubResource("Resource_jfpre"), SubResource("Resource_nou34")])
+political_effects = Array[ExtResource("2_6t1xb")]([SubResource("Resource_jnrqs"), SubResource("Resource_tn4ml"), SubResource("Resource_c1lb1")])

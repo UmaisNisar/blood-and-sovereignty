@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="HintData" format=3]
+
+[ext_resource type="Script" path="res://systems/guidance/hint_data.gd" id="1_hint"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_condition"]
+
+[sub_resource type="Resource" id="Condition_0"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Condition_1"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_found_hatch"
+
+[resource]
+script = ExtResource("1_hint")
+id = &"hint_hatch"
+text = "The canal hatch drops into the warehouse hold.
+The gate guards never watch the water side."
+trigger = 0
+conditions = Array[ExtResource("2_condition")]([SubResource("Condition_0"), SubResource("Condition_1")])

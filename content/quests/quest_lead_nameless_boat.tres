@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quests/approach_data.gd" id="1_l4pua"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_oqfpl"]
+[ext_resource type="Script" path="res://systems/quests/objective_data.gd" id="3_fgmgn"]
+[ext_resource type="Script" path="res://systems/quests/quest_data.gd" id="4_8c5ls"]
+
+[sub_resource type="Resource" id="Resource_tn1iu"]
+script = ExtResource("3_fgmgn")
+id = &"obj_lead_boat_look"
+description = "Look at the boat moored off the Sable gate."
+map_place = &"place_quay"
+
+[sub_resource type="Resource" id="Resource_jkxdy"]
+script = ExtResource("3_fgmgn")
+id = &"obj_lead_boat_rings"
+description = "Look into her hold. Senses may show who has used her, and when."
+map_place = &"place_quay"
+
+[sub_resource type="Resource" id="Resource_r8l5n"]
+script = ExtResource("3_fgmgn")
+id = &"obj_lead_boat_ask"
+description = "Ask who knows her: the freed men at the Anchor, or whoever counts the boats."
+map_place = &"place_anchor"
+
+[sub_resource type="Resource" id="Resource_feb37"]
+script = ExtResource("3_fgmgn")
+id = &"obj_lead_boat_decide"
+description = "Decide what to do with Sable's snare."
+map_place = &"place_quay"
+
+[sub_resource type="Resource" id="Resource_gants"]
+script = ExtResource("2_oqfpl")
+subject = &"flag_slice_active"
+
+[resource]
+script = ExtResource("4_8c5ls")
+id = &"quest_lead_nameless_boat"
+title = "The boat with no name"
+summary = "The boat meant for Sable's next lot, and whether it ever sails."
+kind = &"lead"
+lead_heard = "Word on the quay since the dawn: the boat meant for Sable's next lot is moored off the yard, and sails any night."
+lead_why = "If it's true, more people are about to vanish. If it isn't, someone wants the quay to believe it."
+lead_where = "The boat off the Sable gate. The people who were nearly put aboard her might know her."
+outcome_words = Dictionary[StringName, String]({
+&"cut_loose": "Disproved: she was Sable's snare. I cut her loose and the tide took her out.",
+&"exposed": "Disproved: no one sails in her. She's Sable's snare, and now the quay knows it."
+})
+main_story = false
+start_conditions = Array[ExtResource("2_oqfpl")]([SubResource("Resource_gants")])
+objectives = Array[ExtResource("3_fgmgn")]([SubResource("Resource_tn1iu"), SubResource("Resource_jkxdy"), SubResource("Resource_r8l5n"), SubResource("Resource_feb37")])
+outcomes = Array[StringName]([&"exposed", &"cut_loose"])

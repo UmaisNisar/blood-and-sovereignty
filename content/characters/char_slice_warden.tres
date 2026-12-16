@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_3212j"]
+
+[resource]
+script = ExtResource("1_3212j")
+id = &"char_slice_warden"
+display_name = "Mission warden"
+description = "The seamen's mission's night warden, worried for the coal lad. An innocent human, unnamed. Night events (M14 §4G, F4), [PROPOSED]."

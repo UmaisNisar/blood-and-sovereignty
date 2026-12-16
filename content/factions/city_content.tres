@@ -1,0 +1,684 @@
+[gd_resource type="Resource" script_class="CityContent" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/district_change_data.gd" id="1_olhof"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_m88vt"]
+[ext_resource type="Script" path="res://systems/factions/political_condition_data.gd" id="3_o4fsq"]
+[ext_resource type="Script" path="res://systems/factions/dawn_notice_data.gd" id="4_m88vt"]
+[ext_resource type="Script" path="res://systems/factions/informant_post_data.gd" id="4_riiyc"]
+[ext_resource type="Script" path="res://systems/factions/informant_danger_data.gd" id="5_8yrv8"]
+[ext_resource type="Script" path="res://systems/factions/informant_report_data.gd" id="6_onyoq"]
+[ext_resource type="Script" path="res://systems/factions/safehouse_data.gd" id="7_mbyuw"]
+[ext_resource type="Script" path="res://systems/factions/city_content.gd" id="8_uciq3"]
+
+[sub_resource type="Resource" id="Resource_1mpwb"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_x3l3i"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_8k0su"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_captives_freed"
+
+[sub_resource type="Resource" id="Resource_8auve"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_hold_empty"
+district = &"dist_lowtown"
+priority = 10
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_1mpwb"), SubResource("Resource_x3l3i"), SubResource("Resource_8k0su")])
+note = "The Sable hold stands empty, and the quay talks about the people who came home."
+report_text = "The people from the Sable hold came home to the quay. Hanne Toller lit every lamp on her stretch of the water."
+
+[sub_resource type="Resource" id="Resource_jndas"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_iyhrp"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_yej8g"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_aecus"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_squeezed"
+district = &"dist_lowtown"
+priority = 20
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_jndas"), SubResource("Resource_iyhrp"), SubResource("Resource_yej8g")])
+note = "Sable's counting-house is squeezing the quay to cover the Factor's losses. Nobody here is selling news."
+report_text = "The lightermen are paying Sable's debts out of their wages. Even your letter-writer with the fish has gone quiet."
+
+[sub_resource type="Resource" id="Resource_gmt2e"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_twrcs"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_tmio6"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_kxhpq"]
+script = ExtResource("2_m88vt")
+subject = &"flag_contact_quay_debts_paid"
+
+[sub_resource type="Resource" id="Resource_g61lc"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_debts_paid"
+district = &"dist_lowtown"
+priority = 25
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_gmt2e"), SubResource("Resource_twrcs"), SubResource("Resource_tmio6"), SubResource("Resource_kxhpq")])
+note = "The quay's small debts to Sable are paid, and nobody will say by whom. People nod to you on the quay."
+report_text = "Someone paid the quay's debts at Sable's counting-house. A packet with a drawn fish came under your door: \"heard who paid. i owe you one. neither of us says.\""
+
+[sub_resource type="Resource" id="Resource_huf02"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_uur02"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_4w1d8"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_rpykm"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_frame_seen"
+negate = true
+
+[sub_resource type="Resource" id="Resource_3lkn1"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_burned"
+district = &"dist_lowtown"
+priority = 20
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_huf02"), SubResource("Resource_uur02"), SubResource("Resource_4w1d8"), SubResource("Resource_rpykm")])
+note = "Draven's watch box on the quay is ash. The watch walks in pairs now, and Sable's men laugh at them."
+report_text = "The quay woke to the smell of Draven's burned watch box. People step round the ashes and say nothing to the watch."
+
+[sub_resource type="Resource" id="Resource_jrger"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_8ehkh"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_vshvb"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_d1euw"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_frame_seen"
+
+[sub_resource type="Resource" id="Resource_ko2al"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_doubted"
+district = &"dist_lowtown"
+priority = 20
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_jrger"), SubResource("Resource_8ehkh"), SubResource("Resource_vshvb"), SubResource("Resource_d1euw")])
+note = "Sable's men are asking who was at the gate the night of the fight. They aren't asking Draven."
+report_text = "Sable's watchers are on the quay, asking who was at the gate the night of the fight."
+
+[sub_resource type="Resource" id="Resource_ael4w"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_arqeh"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_bw6y3"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_ple3w"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_hunted"
+district = &"dist_lowtown"
+priority = 20
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_ael4w"), SubResource("Resource_arqeh"), SubResource("Resource_bw6y3")])
+note = "Sable has a price on its Factor's killer. Doors shut early on the quay, and a new face gets asked its business."
+report_text = "Doors on the quay shut early now, and the Anchor's back room is full of Sable men with nothing to drink."
+
+[sub_resource type="Resource" id="Resource_fu4fl"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_dbqqd"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_g0ntc"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_kgiwo"]
+script = ExtResource("2_m88vt")
+type = 9
+subject = &"family_sable"
+values = Array[StringName]([&"reliable", &"excellent"])
+
+[sub_resource type="Resource" id="Resource_mpiaj"]
+script = ExtResource("3_o4fsq")
+type = 6
+subject = &"kf_slice_factor"
+values = Array[StringName]([&"present"])
+
+[sub_resource type="Resource" id="Resource_vedh5"]
+script = ExtResource("1_olhof")
+id = &"dc_lowtown_new_factor"
+district = &"dist_lowtown"
+priority = 30
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_fu4fl"), SubResource("Resource_dbqqd"), SubResource("Resource_g0ntc"), SubResource("Resource_kgiwo")])
+political_conditions = Array[ExtResource("3_o4fsq")]([SubResource("Resource_mpiaj")])
+note = "A new hand keeps Sable's books at the warehouse. The hunt for the old Factor's killer has gone quiet."
+report_text = "Sable has a new Factor at the warehouse desk, and the quay's hunt for a killer has gone quiet."
+
+[sub_resource type="Resource" id="Resource_hssqc"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_q4nto"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_dawn_passed"
+
+[sub_resource type="Resource" id="Resource_ybwht"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_d81jj"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_frame_seen"
+negate = true
+
+[sub_resource type="Resource" id="Resource_l8ucj"]
+script = ExtResource("1_olhof")
+id = &"dc_garrison_blames_sable"
+district = &"dist_garrison"
+priority = 20
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_hssqc"), SubResource("Resource_q4nto"), SubResource("Resource_ybwht"), SubResource("Resource_d81jj")])
+note = "Draven's men blame Sable for the watch box burned on the Lowtown quay."
+
+[sub_resource type="Resource" id="Resource_o4fsq"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_riiyc"]
+script = ExtResource("2_m88vt")
+subject = &"flag_event_cart_read"
+
+[sub_resource type="Resource" id="Resource_8yrv8"]
+script = ExtResource("4_m88vt")
+id = &"dn_cart_read"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_o4fsq"), SubResource("Resource_riiyc")])
+text = "The order from the lampless cart named a house with a blue lamp in the Heights. Someone in Veyr's hill still buys from Sable."
+
+[sub_resource type="Resource" id="Resource_onyoq"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_mbyuw"]
+script = ExtResource("2_m88vt")
+subject = &"flag_event_cart_pinned"
+
+[sub_resource type="Resource" id="Resource_uciq3"]
+script = ExtResource("4_m88vt")
+id = &"dn_cart_pinned"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_onyoq"), SubResource("Resource_mbyuw")])
+text = "The lampless cart's driver walked home with nothing. Whoever sent him will be asking what Sable's word is worth now."
+
+[sub_resource type="Resource" id="Resource_x35ba"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_shb51"]
+script = ExtResource("2_m88vt")
+subject = &"flag_event_debt_struck"
+
+[sub_resource type="Resource" id="Resource_ar6y2"]
+script = ExtResource("4_m88vt")
+id = &"dn_debt_struck"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_x35ba"), SubResource("Resource_shb51")])
+text = "Marta Brink's stall is off Sable's book. She told the whole fish market by breakfast, and nobody told her to stop."
+
+[sub_resource type="Resource" id="Resource_fv758"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_vfnvo"]
+script = ExtResource("2_m88vt")
+subject = &"flag_event_debt_read"
+
+[sub_resource type="Resource" id="Resource_amcid"]
+script = ExtResource("4_m88vt")
+id = &"dn_debt_read"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_fv758"), SubResource("Resource_vfnvo")])
+text = "The collector's book showed how far Sable's squeeze goes: half the quay owes the counting-house. Marta paid hers."
+
+[sub_resource type="Resource" id="Resource_oo3dy"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_7snn3"]
+script = ExtResource("2_m88vt")
+subject = &"flag_event_lad_home"
+
+[sub_resource type="Resource" id="Resource_vdnqp"]
+script = ExtResource("4_m88vt")
+id = &"dn_lad_home"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_oo3dy"), SubResource("Resource_7snn3")])
+text = "The mission's coal lad slept by the stove last night. The warden kept a lamp in the window anyway."
+
+[sub_resource type="Resource" id="Resource_noqq4"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_df0y4"]
+script = ExtResource("2_m88vt")
+subject = &"flag_event_lad_heard"
+
+[sub_resource type="Resource" id="Resource_n8bcg"]
+script = ExtResource("4_m88vt")
+id = &"dn_lad_heard"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_noqq4"), SubResource("Resource_df0y4")])
+text = "The coal lad is home and won't stop talking about Sable's men and the boat off their gate. The warden has shut him in with his soup."
+
+[sub_resource type="Resource" id="Resource_jvcyj"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_0rh1g"]
+script = ExtResource("2_m88vt")
+subject = &"flag_lead_grey_cart_watched"
+
+[sub_resource type="Resource" id="Resource_l1t42"]
+script = ExtResource("4_m88vt")
+id = &"dn_cart_watched"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_jvcyj"), SubResource("Resource_0rh1g")])
+text = "Sable's grey cart went out before first light with your chalk under its tail-board."
+
+[sub_resource type="Resource" id="Resource_0y362"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_vbins"]
+script = ExtResource("2_m88vt")
+subject = &"flag_lead_grey_cart_broken"
+
+[sub_resource type="Resource" id="Resource_he7b8"]
+script = ExtResource("4_m88vt")
+id = &"dn_cart_broken"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_0y362"), SubResource("Resource_vbins")])
+text = "Sable's grey cart lost a wheel at the first corner past the gate. It is still there, and Sable's men are arguing over whose fault it is."
+
+[sub_resource type="Resource" id="Resource_bqwuk"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_731h6"]
+script = ExtResource("2_m88vt")
+subject = &"flag_lead_watch_coin_leverage"
+
+[sub_resource type="Resource" id="Resource_n4jgu"]
+script = ExtResource("4_m88vt")
+id = &"dn_coin_leverage"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_bqwuk"), SubResource("Resource_731h6")])
+text = "Draven's watchman was at his box early this morning, and sober. He looked straight past your door twice."
+
+[sub_resource type="Resource" id="Resource_hv4r8"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_7iyik"]
+script = ExtResource("2_m88vt")
+subject = &"flag_lead_watch_coin_exposed"
+
+[sub_resource type="Resource" id="Resource_1bucd"]
+script = ExtResource("4_m88vt")
+id = &"dn_coin_exposed"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_hv4r8"), SubResource("Resource_7iyik")])
+text = "Draven's sergeant found a Sable tag hanging on the watch box. The watchman was walked off the quay before breakfast."
+
+[sub_resource type="Resource" id="Resource_1lf88"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_xexkd"]
+script = ExtResource("2_m88vt")
+subject = &"flag_lead_nameless_boat_exposed"
+
+[sub_resource type="Resource" id="Resource_76b4q"]
+script = ExtResource("4_m88vt")
+id = &"dn_boat_exposed"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_1lf88"), SubResource("Resource_xexkd")])
+text = "The freed men told the Anchor about the boat that never sails. Nobody on the quay will go near her now."
+
+[sub_resource type="Resource" id="Resource_1r1yb"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_r0tda"]
+script = ExtResource("2_m88vt")
+subject = &"flag_lead_nameless_boat_cut"
+
+[sub_resource type="Resource" id="Resource_21gfv"]
+script = ExtResource("4_m88vt")
+id = &"dn_boat_cut"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_1r1yb"), SubResource("Resource_r0tda")])
+text = "The dark boat was found in the harbour mouth at first light, drifting with her lamp still out. Sable's watchers have nothing left to watch."
+
+[sub_resource type="Resource" id="Resource_mfl1a"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_xwh8i"]
+script = ExtResource("3_o4fsq")
+type = 6
+subject = &"kf_slice_factor"
+values = Array[StringName]([&"vacant"])
+
+[sub_resource type="Resource" id="Resource_ymm7h"]
+script = ExtResource("5_8yrv8")
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_mfl1a")])
+political_conditions = Array[ExtResource("3_o4fsq")]([SubResource("Resource_xwh8i")])
+risk_text = "Sable has a price on its Factor's killer, and its men are asking every new face on the quay its business. {who} would be noticed within a night or two, unless there is somewhere safe to sleep there."
+warning_text = "{who} sends word: Sable's men are asking every clerk on the quay where they were the night the Factor died. Recall {who} at dusk, or find a bolt-hole on the quay."
+warned_status = "{who} is on the quay while Sable's men ask questions. Recall {who}, or {who} will be seen."
+exposure_text = "{who} was recognised: a Sable man asked for {who} by name at the fish market. {who} walked, didn't run, and came home unhurt. The quay is closed to {who} for a few nights."
+shelter_text = "Sable is hunting the Factor's killer. {who} sleeps in the back room at the seamen's mission now and keeps to the lanes; the listening goes on."
+sheltered_status = "{who} listens on the quay from the mission's back room while Sable hunts the Factor's killer."
+
+[sub_resource type="Resource" id="Resource_xl051"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_2gh3a"]
+script = ExtResource("3_o4fsq")
+type = 2
+family = &"family_sable"
+values = Array[StringName]([&"watchful", &"hostile", &"at_war"])
+
+[sub_resource type="Resource" id="Resource_ojsmr"]
+script = ExtResource("5_8yrv8")
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_xl051")])
+political_conditions = Array[ExtResource("3_o4fsq")]([SubResource("Resource_2gh3a")])
+risk_text = "Sable knows you struck it, and it watches the quay for anyone of yours. {who} would be seen within a night or two without a bolt-hole there."
+warning_text = "{who} sends word: Sable knows who struck it, and its men watch everyone who comes and goes from your door. Recall {who} at dusk, or find a bolt-hole on the quay."
+warned_status = "{who} is on the quay while Sable watches for your people. Recall {who}, or {who} will be seen."
+exposure_text = "{who} was seen leaving your door and followed as far as the canal, lost them at the bridges, and came home unhurt. The quay is closed to {who} for a few nights."
+shelter_text = "Sable is watching the quay for your people. {who} sleeps in the back room at the seamen's mission now and comes and goes by the canal; the listening goes on."
+sheltered_status = "{who} listens on the quay from the mission's back room while Sable watches for your people."
+
+[sub_resource type="Resource" id="Resource_ku1ao"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_183ei"]
+script = ExtResource("2_m88vt")
+subject = &"flag_visited_loc_slice_docks"
+
+[sub_resource type="Resource" id="Resource_ippcw"]
+script = ExtResource("4_riiyc")
+district = &"dist_lowtown"
+family = &"family_sable"
+place_name = "the Lowtown quay"
+purpose = "Listen on the quay for Sable's trade: who comes and goes after the bell, who owes the counting-house, who goes missing."
+open_conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_ku1ao"), SubResource("Resource_183ei")])
+closed_text = "Adrian doesn't know the quay well enough yet to send anyone there."
+suited_roles = Array[StringName]([&"broker", &"infiltrator", &"scholar"])
+unsuited_text = "{who} would stand out on the quay like a lit lamp. This needs someone who listens without being noticed."
+risk_text = "Quiet for now. If Sable starts hunting your people, {who} will hear of it first, and so will you, at dawn."
+recruit_risk = Dictionary[StringName, String]({
+&"recruit_slice_ida": "Ida knows every ledger and lighterman on the quay. Sable knows her face too. Quiet for now; if Sable starts asking after its clerks, she will be the first they look for."
+})
+dangers = Array[ExtResource("5_8yrv8")]([SubResource("Resource_ymm7h"), SubResource("Resource_ojsmr")])
+listening_text = "{who} is listening on the Lowtown quay. The first word comes at dawn."
+reporting_text = "{who} is listening on the Lowtown quay and brings word at every dawn."
+exposed_status = "{who} was seen on the Lowtown quay and came home. Sable knows that face now; give it a few nights."
+cooldown_text = "{who} was seen on the quay only lately. Sable would know that face; give it a few nights."
+
+[sub_resource type="Resource" id="Resource_tlgyy"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_first"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+priority = 100
+text = "Ida, from memory: \"Sable's tally still runs after the bell, and its lighters do the carrying. Bram Toller counts every load on this quay. Ask him.\""
+
+[sub_resource type="Resource" id="Resource_vebcq"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_q2nqx"]
+script = ExtResource("3_o4fsq")
+type = 6
+subject = &"kf_slice_factor"
+values = Array[StringName]([&"present"])
+
+[sub_resource type="Resource" id="Resource_8nodn"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_new_factor"
+district = &"dist_lowtown"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_vebcq")])
+political_conditions = Array[ExtResource("3_o4fsq")]([SubResource("Resource_q2nqx")])
+priority = 95
+text = "{who}: \"There's a new hand at the Factor's desk, and the hunt for the old one's killer has gone quiet. The quay is safe enough to work again.\""
+
+[sub_resource type="Resource" id="Resource_wba7t"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_8k24d"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_squeeze"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_wba7t")])
+priority = 90
+text = "Ida: \"The Factor is covering his loss out of the lightermen. Debit them, credit him. Pay off their small debts and the quay will talk to you again.\""
+
+[sub_resource type="Resource" id="Resource_di6lj"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_b8ejg"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_frame_seen"
+negate = true
+
+[sub_resource type="Resource" id="Resource_gpyv3"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_frame"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_di6lj"), SubResource("Resource_b8ejg")])
+priority = 90
+text = "Ida: \"Sable is sure it was Draven, and it's laughing about the watch box. Keep it sure. Stay away from that box for a while.\""
+
+[sub_resource type="Resource" id="Resource_b5kvk"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"frame"])
+
+[sub_resource type="Resource" id="Resource_2rubi"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_frame_seen"
+
+[sub_resource type="Resource" id="Resource_hxnrv"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_frame_seen"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_b5kvk"), SubResource("Resource_2rubi")])
+priority = 90
+text = "Ida: \"Sable's tallyman is asking who was at the gate the night of the fight. Draven isn't in his column. Find your people somewhere to sleep that isn't your door.\""
+
+[sub_resource type="Resource" id="Resource_g5bq2"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"eliminate"])
+
+[sub_resource type="Resource" id="Resource_0pqqo"]
+script = ExtResource("3_o4fsq")
+type = 6
+subject = &"kf_slice_factor"
+values = Array[StringName]([&"vacant"])
+
+[sub_resource type="Resource" id="Resource_3i58x"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_empty_chair"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_g5bq2")])
+political_conditions = Array[ExtResource("3_o4fsq")]([SubResource("Resource_0pqqo")])
+priority = 90
+text = "Ida: \"There's a price on the Factor's killer until somebody sits in his chair. Keep your people off the main quay till then, or give them a bolt-hole.\""
+
+[sub_resource type="Resource" id="Resource_o5n41"]
+script = ExtResource("2_m88vt")
+type = 6
+subject = &"quest_slice_factors_books"
+values = Array[StringName]([&"blackmail"])
+
+[sub_resource type="Resource" id="Resource_4lsod"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_canal"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_o5n41")])
+priority = 85
+min_nights = 2
+text = "Ida: \"The trade has moved, not stopped. Lighters go up the canal empty after the bell. That dark boat off their gate never moves. Look at her.\""
+consequence = &"csq_city_contact_ida_canal"
+
+[sub_resource type="Resource" id="Resource_lvlb6"]
+script = ExtResource("2_m88vt")
+type = 8
+subject = &"recruit_slice_ida"
+values = Array[StringName]([&"wavering"])
+
+[sub_resource type="Resource" id="Resource_ehfnl"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_wavering"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_lvlb6")])
+priority = 80
+text = "Ida's report comes late, and short. \"You'll have what I heard, not what I think of it. Sable's gate changes its men at the bell now.\""
+
+[sub_resource type="Resource" id="Resource_lmx77"]
+script = ExtResource("2_m88vt")
+subject = &"flag_contact_bram_counts"
+
+[sub_resource type="Resource" id="Resource_4uj1b"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_bram"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_lmx77")])
+priority = 70
+text = "Ida: \"Bram counts Sable's lighters with me now. He taps them out on the rail. His count waits at the mission for whoever you send.\""
+
+[sub_resource type="Resource" id="Resource_dihvw"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_quiet"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+once = false
+text = "Ida: \"Quiet. Sable's gate is lit and the tally hasn't changed. Give me something to listen for, and I'll listen for it.\""
+
+[sub_resource type="Resource" id="Resource_l5eg7"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_quiet"
+district = &"dist_lowtown"
+priority = -1
+once = false
+text = "{who}: \"The quay's quiet. Sable's gate is lit, and nothing new came through it.\""
+
+[sub_resource type="Resource" id="Resource_enfee"]
+script = ExtResource("2_m88vt")
+type = 4
+subject = &"quest_lead_watch_coin"
+values = Array[StringName]([&"completed", &"failed"])
+negate = true
+
+[sub_resource type="Resource" id="Resource_sfo3l"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_anchor"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_enfee")])
+priority = 60
+text = "Ida: \"Draven's watchman drinks at the Anchor with a Sable man most nights. Look through the window after the bell. Money changes hands.\""
+
+[sub_resource type="Resource" id="Resource_3b62f"]
+script = ExtResource("2_m88vt")
+type = 4
+subject = &"quest_lead_grey_cart"
+values = Array[StringName]([&"completed", &"failed"])
+negate = true
+
+[sub_resource type="Resource" id="Resource_5deiv"]
+script = ExtResource("6_onyoq")
+id = &"ir_lowtown_ida_cart"
+district = &"dist_lowtown"
+recruit = &"recruit_slice_ida"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_3b62f")])
+priority = 55
+text = "Ida: \"Sable's grey cart sleeps in the yard with clean straw in its bed. Somebody chalks its trips on the axle. Look closely.\""
+
+[sub_resource type="Resource" id="Resource_gpctf"]
+script = ExtResource("2_m88vt")
+subject = &"flag_slice_active"
+
+[sub_resource type="Resource" id="Resource_6mqw8"]
+script = ExtResource("2_m88vt")
+subject = &"flag_contact_hanne_mission"
+
+[sub_resource type="Resource" id="Resource_ctipp"]
+script = ExtResource("7_mbyuw")
+place = &"place_mission"
+district = &"dist_lowtown"
+conditions = Array[ExtResource("2_m88vt")]([SubResource("Resource_gpctf"), SubResource("Resource_6mqw8")])
+note = "Your safehouse: a back room with a bolt on the inside. Your people can go to ground here, and Bram Toller leaves his counts with the warden."
+
+[resource]
+script = ExtResource("8_uciq3")
+posts = Array[ExtResource("4_riiyc")]([SubResource("Resource_ippcw")])
+reports = Array[ExtResource("6_onyoq")]([SubResource("Resource_tlgyy"), SubResource("Resource_8nodn"), SubResource("Resource_8k24d"), SubResource("Resource_gpyv3"), SubResource("Resource_hxnrv"), SubResource("Resource_3i58x"), SubResource("Resource_4lsod"), SubResource("Resource_ehfnl"), SubResource("Resource_4uj1b"), SubResource("Resource_dihvw"), SubResource("Resource_l5eg7"), SubResource("Resource_sfo3l"), SubResource("Resource_5deiv")])
+districts = Array[ExtResource("1_olhof")]([SubResource("Resource_8auve"), SubResource("Resource_aecus"), SubResource("Resource_g61lc"), SubResource("Resource_3lkn1"), SubResource("Resource_ko2al"), SubResource("Resource_ple3w"), SubResource("Resource_vedh5"), SubResource("Resource_l8ucj")])
+safehouses = Array[ExtResource("7_mbyuw")]([SubResource("Resource_ctipp")])
+notices = Array[ExtResource("4_m88vt")]([SubResource("Resource_8yrv8"), SubResource("Resource_uciq3"), SubResource("Resource_ar6y2"), SubResource("Resource_amcid"), SubResource("Resource_vdnqp"), SubResource("Resource_n8bcg"), SubResource("Resource_l1t42"), SubResource("Resource_he7b8"), SubResource("Resource_n4jgu"), SubResource("Resource_1bucd"), SubResource("Resource_76b4q"), SubResource("Resource_21gfv")])

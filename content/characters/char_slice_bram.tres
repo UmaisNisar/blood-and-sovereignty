@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/content/character_data.gd" id="1_character"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_bram.png" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_bram_afraid.png" id="3_bram_afraid"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_bram_warm.png" id="4_bram_warm"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_bram_angry.png" id="5_bram_angry"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_bram_grim.png" id="6_bram_grim"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_bram_startled.png" id="7_bram_startled"]
+
+[resource]
+script = ExtResource("1_character")
+id = &"char_slice_bram"
+display_name = "Bram"
+portrait = ExtResource("2_portrait")
+expressions = Dictionary[StringName, Texture2D]({
+&"afraid": ExtResource("3_bram_afraid"),
+&"warm": ExtResource("4_bram_warm"),
+&"startled": ExtResource("7_bram_startled"),
+&"angry": ExtResource("5_bram_angry"),
+&"grim": ExtResource("6_bram_grim")
+})
+description = "Bram Toller, a lighterman held in the Sable warehouse; Hanne's brother. Innocent human. Vertical slice, [PROPOSED]."

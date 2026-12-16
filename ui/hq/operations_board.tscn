@@ -1,0 +1,143 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/hq/operations_board.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.18039216, 0.11764706, 0.101960786, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.2901961, 0.1882353, 0.14901961, 1)
+anti_aliasing = false
+
+[node name="OperationsBoard" type="Control"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Box" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -170.0
+offset_right = 300.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Surface" type="TextureRect" parent="Box"]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 596.0
+offset_bottom = 336.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 300.0
+offset_bottom = 25.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Resources" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 10.0
+offset_right = 588.0
+offset_bottom = 24.0
+mouse_filter = 2
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Explain" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 26.0
+offset_right = 588.0
+offset_bottom = 54.0
+mouse_filter = 2
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 2
+
+[node name="Choices" type="ScrollContainer" parent="Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 58.0
+offset_right = 240.0
+offset_bottom = 304.0
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="List" type="VBoxContainer" parent="Box/Choices"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Divider" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 60.0
+offset_right = 248.0
+offset_bottom = 302.0
+mouse_filter = 2
+color = Color(0.41960785, 0.27450982, 0.21176471, 1)
+
+[node name="Dossier" type="ScrollContainer" parent="Box"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 58.0
+offset_right = 588.0
+offset_bottom = 304.0
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="List" type="VBoxContainer" parent="Box/Dossier"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 306.0
+offset_right = 448.0
+offset_bottom = 320.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Hint" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 320.0
+offset_right = 448.0
+offset_bottom = 334.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3

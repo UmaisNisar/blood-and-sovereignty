@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropAtlas" format=3]
+
+[ext_resource type="Script" path="res://world/props/prop_atlas.gd" id="1_srcxa"]
+[ext_resource type="Texture2D" path="res://assets/props/slice_large_props.png" id="2_s715h"]
+
+[resource]
+script = ExtResource("1_srcxa")
+texture = ExtResource("2_s715h")
+cell = Vector2i(64, 64)
+columns = 4
+emissive = Array[int]([1, 4, 5, 7])

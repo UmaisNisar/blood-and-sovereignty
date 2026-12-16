@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LocationRegistry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/location/location_registry.gd" id="1_registry"]
+
+[resource]
+script = ExtResource("1_registry")
+scenes = Dictionary[StringName, String]({
+&"loc_router_a": "res://tests/m4/fixtures/router_room_a.tscn",
+&"loc_router_b": "res://tests/m4/fixtures/router_room_b.tscn",
+&"loc_router_not_location": "res://tests/m4/fixtures/router_not_location.tscn",
+&"loc_router_no_file": "res://tests/m4/fixtures/router_does_not_exist.tscn"
+})

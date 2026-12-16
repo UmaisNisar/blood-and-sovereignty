@@ -1,0 +1,19 @@
+{
+	"game_state": {
+		"night": 0,
+		"choices": [
+			{"night": 0, "source": "qa_hand_edit", "tag": "threatened_innocent"}
+		],
+		"attitudes": {"char_demo_lamplighter": "fearful"},
+		"items": [],
+		"counters": {},
+		"flags": ["flag_demo_read_letter", "flag_demo_ferryman_called"],
+		"qa_unknown_entry": "ignored"
+	},
+	"qa_note": "Hand-edited by QA: sections reordered, unknown keys added at three levels.",
+	"checkpoint": {"spawn_id": "rest", "qa_extra": 1, "location_id": "loc_demo_study"},
+	"playtime_seconds": 754,
+	"saved_at": "2026-10-30T18:40:00Z",
+	"game_version": "0.1.0",
+	"save_version": 1
+}

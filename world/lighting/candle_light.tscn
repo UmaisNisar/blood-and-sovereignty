@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://world/lighting/light_radial.tres" id="1_0p1h0"]
+[ext_resource type="Script" path="res://world/lighting/flicker_light.gd" id="2_ieuuk"]
+
+[node name="CandleLight" type="PointLight2D" unique_id=1166198552]
+color = Color(1, 0.6901961, 0.3137255, 1)
+energy = 1.5
+texture = ExtResource("1_0p1h0")
+texture_scale = 2.0
+script = ExtResource("2_ieuuk")
+amount = 0.08

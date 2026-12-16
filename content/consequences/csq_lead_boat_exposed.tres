@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ConsequenceData" format=3]
+
+[ext_resource type="Script" path="res://systems/factions/harm_event_data.gd" id="1_isddu"]
+[ext_resource type="Script" path="res://systems/factions/political_effect_data.gd" id="2_atyd0"]
+[ext_resource type="Script" path="res://core/state/consequence_data.gd" id="3_2ddca"]
+[ext_resource type="Script" path="res://core/state/story_effect_data.gd" id="4_8ninq"]
+
+[sub_resource type="Resource" id="Resource_44h2y"]
+script = ExtResource("2_atyd0")
+type = 1
+family = &"family_sable"
+subject = &"influence"
+amount = 1
+nights = 2
+
+[sub_resource type="Resource" id="Resource_fi6rq"]
+script = ExtResource("2_atyd0")
+type = 4
+subject = &"architect"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_v5cel"]
+script = ExtResource("4_8ninq")
+subject = &"flag_lead_nameless_boat_exposed"
+
+[sub_resource type="Resource" id="Resource_mm26k"]
+script = ExtResource("4_8ninq")
+type = 9
+subject = &"quest_lead_nameless_boat"
+value = &"exposed"
+
+[sub_resource type="Resource" id="Resource_o7m2l"]
+script = ExtResource("4_8ninq")
+type = 7
+subject = &"quest_lead_nameless_boat"
+value = &"obj_lead_boat_decide"
+
+[resource]
+script = ExtResource("3_2ddca")
+id = &"csq_lead_boat_exposed"
+story_effects = Array[ExtResource("4_8ninq")]([SubResource("Resource_v5cel"), SubResource("Resource_mm26k"), SubResource("Resource_o7m2l")])
+political_effects = Array[ExtResource("2_atyd0")]([SubResource("Resource_44h2y"), SubResource("Resource_fi6rq")])

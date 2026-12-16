@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HintData" format=3]
+
+[ext_resource type="Script" path="res://systems/guidance/hint_data.gd" id="1_hint"]
+[ext_resource type="Script" path="res://core/state/condition_data.gd" id="2_condition"]
+
+[sub_resource type="Resource" id="Condition_0"]
+script = ExtResource("2_condition")
+subject = &"flag_slice_active"
+
+[resource]
+script = ExtResource("1_hint")
+id = &"hint_move"
+text = "{move_up} {move_left} {move_down} {move_right} to walk.
+{interact} to read, open or talk when a prompt shows."
+trigger = 0
+conditions = Array[ExtResource("2_condition")]([SubResource("Condition_0")])

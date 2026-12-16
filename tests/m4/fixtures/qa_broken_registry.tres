@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LocationRegistry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/location/location_registry.gd" id="1_registry"]
+
+[resource]
+script = ExtResource("1_registry")
+scenes = Dictionary[StringName, String]({
+&"loc_qa_broken": "res://tests/m4/fixtures/qa_broken_location.tscn",
+&"loc_qa_wrong_id": "res://tests/m4/fixtures/qa_broken_location.tscn",
+&"loc_qa_bare": "res://tests/m4/fixtures/qa_broken_bare.tscn",
+&"loc_qa_not_a_location": "res://tests/m4/fixtures/qa_not_location.tscn",
+&"loc_qa_missing_file": "res://tests/m4/fixtures/qa_does_not_exist.tscn"
+})

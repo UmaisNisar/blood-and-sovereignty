@@ -1,0 +1,111 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/menus/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://ui/menus/load_menu.tscn" id="2_load"]
+[ext_resource type="PackedScene" path="res://ui/menus/confirm_box.tscn" id="3_confirm"]
+[ext_resource type="PackedScene" path="res://ui/menus/audio_settings_screen.tscn" id="4_audio"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.078431375, 0.105882354, 0.1764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7254902, 0.68235296, 0.59607846, 1)
+anti_aliasing = false
+
+[node name="PauseMenu" type="Control"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_pause")
+
+[node name="Box" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -56.0
+offset_right = 104.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 200.0
+offset_bottom = 22.0
+mouse_filter = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Hint" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 90.0
+offset_right = 200.0
+offset_bottom = 107.0
+mouse_filter = 2
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CornerTopLeft" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerTopRight" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 0.0
+offset_right = 208.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerBottomLeft" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 110.0
+offset_right = 2.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="CornerBottomRight" type="ColorRect" parent="Box"]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 110.0
+offset_right = 208.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.54901963, 0.101960786, 0.16862746, 1)
+
+[node name="LoadMenu" parent="." instance=ExtResource("2_load")]
+layout_mode = 1
+
+[node name="Confirm" parent="." instance=ExtResource("3_confirm")]
+layout_mode = 1
+offset_top = -22.0
+offset_bottom = 74.0
+
+[node name="AudioSettings" parent="." instance=ExtResource("4_audio")]
+layout_mode = 1

@@ -1,0 +1,42 @@
+{
+	"checkpoint": {
+		"location_id": "loc_demo_hq",
+		"spawn_id": "rest"
+	},
+	"game_state": {
+		"attitudes": {},
+		"choices": [],
+		"counters": {},
+		"flags": [],
+		"items": [],
+		"night": 1
+	},
+	"game_version": "0.1.0",
+	"headquarters": {
+		"blood_reserve": 20,
+		"facilities": [
+			"facility_map_room"
+		],
+		"money": 40,
+		"notoriety": 10
+	},
+	"night_cycle": {
+		"clock": {
+			"running": false,
+			"seconds_left": 480
+		},
+		"phase": "dusk",
+		"plan": {
+			"assignment": "op_demo_copy_ledger",
+			"operation": "op_demo_broken_seal"
+		},
+		"records": {}
+	},
+	"playtime_seconds": 2,
+	"quests": {},
+	"save_version": 4,
+	"saved_at": "2026-11-02T22:17:35Z",
+	"vitals": {
+		"blood": 100
+	}
+}
